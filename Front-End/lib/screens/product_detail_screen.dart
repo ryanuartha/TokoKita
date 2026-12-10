@@ -166,7 +166,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       if (!mounted) return;
       setState(() {
         _isLoadingCustomerReviews = false;
-        _customerReviewsError = 'Ulasan belum dapat dimuat. Silakan coba lagi.';
+        _customerReviewsError = 'Ulasan gagal dimuat. Coba lagi.';
       });
     }
   }
@@ -325,7 +325,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           ],
         );
       } on Exception catch (error) {
-        if (mounted) _showSnackBar('Ongkir belum dapat dihitung: $error');
+        if (mounted) _showSnackBar('Ongkir tidak bisa dihitung: $error');
         return;
       }
     }
@@ -1151,7 +1151,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  'Perkiraan ongkir Rp10.000. Pilihan kurir dan biaya akhir belum tersedia.',
+                                  'Perkiraan ongkir Rp10.000. Pilihan kurir dan biaya sebenarnya belum tersedia dalam mode demo.',
                                   style: TextStyle(
                                     color: AppColors.textSecondary,
                                     fontSize: 12,
@@ -1195,7 +1195,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  'Ajukan retur dalam 7 hari setelah pesanan diterima. Permohonan dari aplikasi belum diteruskan ke tim layanan pelanggan.',
+                                  'Ajukan retur maksimal 7 hari setelah pesanan diterima. Pengajuan dari aplikasi belum diteruskan ke tim toko.',
                                   style: TextStyle(
                                     color: AppColors.textSecondary,
                                     fontSize: 12,
@@ -1427,7 +1427,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         )
                       else if (_customerReviews.isEmpty)
                         Text(
-                          'Ulasan pelanggan belum tersedia untuk produk ini.',
+                          'Belum ada ulasan untuk produk ini.',
                           style: TextStyle(
                             color: AppColors.textSecondary,
                             fontSize: 12,
@@ -1622,14 +1622,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       product.formattedPrice,
       product.category,
       product.detailDescription,
-      'Dibagikan dari TokoKita. Tautan halaman produk belum tersedia di demo ini.',
+      'Produk ini dibagikan dari TokoKita. Tautan produk belum tersedia dalam mode demo.',
     ].join('\n');
 
     Navigator.pop(sheetContext);
     try {
       if (label == 'Salin Detail') {
         await Clipboard.setData(ClipboardData(text: message));
-        if (mounted) _showSnackBar('Rincian produk berhasil disalin.');
+        if (mounted) _showSnackBar('Rincian produk disalin.');
         return;
       }
 
@@ -1644,7 +1644,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         } else {
           await Clipboard.setData(ClipboardData(text: message));
           _showSnackBar(
-            'WhatsApp tidak tersedia. Rincian produk disalin sebagai gantinya.',
+            'WhatsApp tidak tersedia, jadi rincian produk sudah disalin.',
           );
         }
         return;
@@ -1659,10 +1659,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       );
     } on PlatformException catch (error) {
       if (mounted) {
-        _showSnackBar(error.message ?? 'Tidak dapat membagikan produk.');
+        _showSnackBar(error.message ?? 'Produk tidak bisa dibagikan.');
       }
     } on Exception {
-      if (mounted) _showSnackBar('Tidak dapat membagikan produk.');
+      if (mounted) _showSnackBar('Produk tidak bisa dibagikan.');
     }
   }
 

@@ -118,10 +118,7 @@ void main() {
             .height,
         48,
       );
-      expect(
-        find.text('Belum ada pesanan dengan status "Semua".'),
-        findsOneWidget,
-      );
+      expect(find.text('Belum ada pesanan berstatus "Semua".'), findsOneWidget);
 
       await _pumpInTheme(
         tester,
@@ -232,16 +229,12 @@ void main() {
           const NotificationScreen(orders: []),
         );
         _expectStandardAppBarBackButton(tester);
-        expect(find.text('Belum ada pembaruan'), findsOneWidget);
+        expect(find.text('Belum ada notifikasi'), findsOneWidget);
         expect(find.byKey(const ValueKey('empty-state-action')), findsNothing);
         expect(find.byKey(const ValueKey('empty-state-icon')), findsNothing);
         expect(
           tester
-              .widget<Text>(
-                find.text(
-                  'Informasi terbaru tentang pesanan Anda akan muncul di sini.',
-                ),
-              )
+              .widget<Text>(find.text('Pembaruan pesanan akan muncul di sini.'))
               .style
               ?.color,
           AppColors.textSecondaryHighContrast,
@@ -375,7 +368,7 @@ void main() {
           tester
               .widget<Text>(
                 find.text(
-                  'Masuk untuk melanjutkan belanja dan melihat pesanan Anda.',
+                  'Masuk untuk melanjutkan belanja dan memantau pesanan.',
                 ),
               )
               .style
@@ -402,8 +395,8 @@ void main() {
           AppColors.errorTextHighContrast,
         );
         expect(loginDecorations.map((decoration) => decoration.hintText), [
-          'Masukkan email Anda.',
-          'Masukkan kata sandi Anda.',
+          'Masukkan email.',
+          'Masukkan kata sandi.',
         ]);
         for (final decoration in loginDecorations) {
           expect(
@@ -446,11 +439,11 @@ void main() {
             .toList();
         expect(
           loginDecorationsAfterInvalidEmail[0].errorText,
-          'Periksa kembali alamat email Anda.',
+          'Alamat email belum valid. Periksa kembali.',
         );
         expect(
           loginDecorationsAfterInvalidEmail[1].hintText,
-          'Masukkan kata sandi Anda.',
+          'Masukkan kata sandi.',
         );
         await tester.enterText(
           find.byType(TextFormField).first,
@@ -466,7 +459,7 @@ void main() {
         expect(loginDecorationsAfterInvalidEmail[0].errorText, isNull);
         expect(
           loginDecorationsAfterInvalidEmail[1].errorText,
-          'Kata sandi harus terdiri dari minimal 6 karakter.',
+          'Kata sandi harus berisi minimal 6 karakter.',
         );
         tester.testTextInput.hide();
         await tester.pumpAndSettle();
@@ -548,10 +541,10 @@ void main() {
             .toList();
         expect(registerDecorations, hasLength(4));
         expect(registerDecorations.map((decoration) => decoration.hintText), [
-          'Masukkan nama lengkap Anda.',
-          'Masukkan email Anda.',
-          'Masukkan kata sandi Anda.',
-          'Ulangi kata sandi Anda.',
+          'Masukkan nama lengkap.',
+          'Masukkan email.',
+          'Masukkan kata sandi.',
+          'Ulangi kata sandi.',
         ]);
         for (final decoration in registerDecorations) {
           expect(
@@ -576,11 +569,11 @@ void main() {
             .widgetList<InputDecorator>(find.byType(InputDecorator))
             .map((field) => field.decoration)
             .toList();
-        expect(registerDecorationsAfterTap[0].hintText, 'Nama lengkap Anda');
+        expect(registerDecorationsAfterTap[0].hintText, 'Nama lengkap');
         expect(
           registerDecorationsAfterTap.map((decoration) => decoration.hintText),
           [
-            'Nama lengkap Anda',
+            'Nama lengkap',
             'nama@domain.com',
             'Minimal 6 karakter',
             'Ulangi kata sandi',
@@ -822,8 +815,14 @@ void main() {
         .widgetList<InputDecorator>(find.byType(InputDecorator))
         .map((field) => field.decoration)
         .toList();
-    expect(decorations[1].errorText, 'Periksa kembali alamat email Anda.');
-    expect(decorations[2].errorText, 'Gunakan kata sandi minimal 6 karakter.');
+    expect(
+      decorations[1].errorText,
+      'Alamat email belum valid. Periksa kembali.',
+    );
+    expect(
+      decorations[2].errorText,
+      'Kata sandi harus berisi minimal 6 karakter.',
+    );
     expect(decorations[3].errorText, isNull);
 
     await tester.enterText(fields.at(1), 'ravel@example.com');
@@ -835,12 +834,12 @@ void main() {
         .map((field) => field.decoration)
         .toList();
     expect(decorations[2].errorText, isNull);
-    expect(decorations[3].errorText, 'Kata sandi belum sama.');
+    expect(decorations[3].errorText, 'Kedua kata sandi belum cocok.');
 
     await tester.enterText(fields.at(3), 'secure123');
     await tester.pumpAndSettle();
     expect(
-      find.text('Setujui syarat dan ketentuan untuk membuat akun.'),
+      find.text('Setujui syarat dan ketentuan untuk melanjutkan.'),
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);

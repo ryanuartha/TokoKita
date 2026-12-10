@@ -34,9 +34,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         _dismissedValidationErrors.contains('email')) {
       return null;
     }
-    if (_emailController.text.trim().isEmpty) return 'Masukkan email Anda.';
+    if (_emailController.text.trim().isEmpty) return 'Masukkan email.';
     if (!isValidAuthEmail(_emailController.text)) {
-      return 'Periksa kembali alamat email Anda.';
+      return 'Alamat email belum valid. Periksa kembali.';
     }
     return null;
   }
@@ -47,10 +47,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       return null;
     }
     if (_passwordController.text.isEmpty) {
-      return 'Masukkan kata sandi Anda.';
+      return 'Masukkan kata sandi.';
     }
     if (_passwordController.text.length < 6) {
-      return 'Kata sandi harus terdiri dari minimal 6 karakter.';
+      return 'Kata sandi harus berisi minimal 6 karakter.';
     }
     return null;
   }
@@ -84,7 +84,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       );
       final user = response.user;
       if (user == null || response.session == null) {
-        throw const AuthException('Sesi login tidak berhasil dibuat.');
+        throw const AuthException('Sesi masuk tidak berhasil dibuat.');
       }
       final metadataName = user.userMetadata?['full_name'];
       final userName = metadataName is String && metadataName.trim().isNotEmpty
@@ -105,8 +105,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         SnackBar(
           content: Text(
             error.code == 'email_not_confirmed'
-                ? 'Konfirmasi email Anda sebelum masuk.'
-                : 'Email atau kata sandi tidak cocok. Periksa kembali.',
+                ? 'Konfirmasi email dulu sebelum masuk.'
+                : 'Email atau kata sandi salah. Coba periksa lagi.',
           ),
         ),
       );
@@ -213,7 +213,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       AppMotion.showSnackBar(
         context,
         const SnackBar(
-          content: Text('Jika akun tersedia, tautan pemulihan akan dikirim.'),
+          content: Text(
+            'Jika email terdaftar, kami akan mengirim tautan untuk mengatur ulang kata sandi.',
+          ),
         ),
       );
     } on AuthException {
@@ -221,7 +223,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       AppMotion.showSnackBar(
         context,
         const SnackBar(
-          content: Text('Tautan pemulihan belum dapat dikirim. Coba lagi.'),
+          content: Text('Tautan pemulihan gagal dikirim. Coba lagi.'),
         ),
       );
     }
@@ -292,7 +294,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                               children: [
                                 const AuthHeader(
                                   title: 'Selamat datang kembali',
-                                  subtitle: 'Masuk untuk melanjutkan belanja dan melihat pesanan Anda.',
+                                  subtitle: 'Masuk untuk melanjutkan belanja dan memantau pesanan.',
                                   logoAbove: true,
                                 ),
                                 const SizedBox(height: AppSpacing.largeSpacing),

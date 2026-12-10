@@ -282,8 +282,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
     } on Exception {
       if (!mounted) return;
       setState(
-        () =>
-            _paymentError = 'Pesanan belum dapat disiapkan. Silakan coba lagi.',
+        () => _paymentError = 'Pesanan tidak bisa disiapkan. Coba lagi.',
       );
     } on StateError catch (error) {
       if (!mounted) return;
@@ -527,22 +526,19 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
       if (!mounted) return;
       setState(() {
         _isChangingAddress = false;
-        _paymentError =
-            'Alamat pesanan belum dapat diperbarui. Silakan coba lagi.';
+        _paymentError = 'Alamat pesanan tidak bisa diperbarui. Coba lagi.';
       });
     } on Exception {
       if (!mounted) return;
       setState(() {
         _isChangingAddress = false;
-        _paymentError =
-            'Alamat pesanan belum dapat diperbarui. Silakan coba lagi.';
+        _paymentError = 'Alamat pesanan tidak bisa diperbarui. Coba lagi.';
       });
     } on StateError {
       if (!mounted) return;
       setState(() {
         _isChangingAddress = false;
-        _paymentError =
-            'Alamat pesanan belum dapat diperbarui. Silakan coba lagi.';
+        _paymentError = 'Alamat pesanan tidak bisa diperbarui. Coba lagi.';
       });
     }
   }
@@ -555,13 +551,13 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
     } on Exception {
       if (mounted) {
         setState(
-          () => _paymentError = 'Sesi pembayaran belum dapat diperbarui.',
+          () => _paymentError = 'Status pembayaran tidak bisa diperbarui.',
         );
       }
     } on StateError {
       if (mounted) {
         setState(
-          () => _paymentError = 'Sesi pembayaran belum dapat diperbarui.',
+          () => _paymentError = 'Status pembayaran tidak bisa diperbarui.',
         );
       }
     }
@@ -614,9 +610,9 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
             setState(() {
               _isVerifying = false;
               _paymentError = _backendStatus == 'Belum Bayar'
-                  ? 'Pembayaran belum terkonfirmasi. Selesaikan pembayaran di Midtrans lalu periksa kembali.'
+                  ? 'Pembayaran belum terkonfirmasi. Selesaikan pembayaran di Midtrans, lalu cek kembali.'
                   : _backendStatus == 'Perlu Penanganan'
-                  ? 'Pembayaran terkonfirmasi, tetapi stok pesanan perlu diperiksa oleh toko. Hubungi layanan pelanggan dengan nomor pesanan ini.'
+                  ? 'Pembayaran terkonfirmasi, tetapi stok pesanan perlu dicek oleh toko. Hubungi layanan pelanggan dan sertakan nomor pesanan ini.'
                   : 'Status pembayaran: $_backendStatus.';
             });
             return;
@@ -642,15 +638,14 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
         setState(() {
           _isVerifying = false;
           _paymentError = isCod
-              ? 'Stok mungkin berubah. Pesanan COD belum dikonfirmasi; silakan coba lagi atau hubungi toko.'
-              : 'Status pesanan belum dapat dikonfirmasi. Silakan coba lagi.';
+              ? 'Stok mungkin berubah. Pesanan COD belum dikonfirmasi. Coba lagi atau hubungi toko.'
+              : 'Status pesanan tidak bisa dikonfirmasi. Coba lagi.';
         });
       } on StateError {
         if (!mounted) return;
         setState(() {
           _isVerifying = false;
-          _paymentError =
-              'Status pesanan belum dapat dikonfirmasi. Silakan coba lagi.';
+          _paymentError = 'Status pesanan tidak bisa dikonfirmasi. Coba lagi.';
         });
       }
       return;
@@ -685,19 +680,19 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
       if (!mounted) return;
       setState(() {
         _isVerifying = false;
-        _paymentError = 'Stok produk berubah. Periksa kembali keranjang Anda.';
+        _paymentError = 'Stok produk berubah. Periksa kembali keranjang.';
       });
     } on Exception {
       if (!mounted) return;
       setState(() {
         _isVerifying = false;
-        _paymentError = 'Pesanan belum dapat dikonfirmasi. Silakan coba lagi.';
+        _paymentError = 'Pesanan tidak bisa dikonfirmasi. Coba lagi.';
       });
     } on StateError {
       if (!mounted) return;
       setState(() {
         _isVerifying = false;
-        _paymentError = 'Pesanan belum dapat dikonfirmasi. Silakan coba lagi.';
+        _paymentError = 'Pesanan tidak bisa dikonfirmasi. Coba lagi.';
       });
     }
   }
@@ -709,18 +704,17 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
       if (!mounted) return;
       setState(() {
         _isPaymentFailed = true;
-        _paymentError =
-            'Pembayaran belum berhasil. Anda dapat mencoba kembali.';
+        _paymentError = 'Pembayaran belum berhasil. Coba lagi.';
       });
     } on Exception {
       if (!mounted) return;
       setState(
-        () => _paymentError = 'Status pembayaran belum dapat diperbarui.',
+        () => _paymentError = 'Status pembayaran tidak bisa diperbarui.',
       );
     } on StateError {
       if (!mounted) return;
       setState(
-        () => _paymentError = 'Status pembayaran belum dapat diperbarui.',
+        () => _paymentError = 'Status pembayaran tidak bisa diperbarui.',
       );
     }
   }
@@ -757,20 +751,17 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
     } on InsufficientStockException {
       if (!mounted) return;
       setState(
-        () => _paymentError =
-            'Stok produk berubah. Periksa kembali keranjang Anda.',
+        () => _paymentError = 'Stok produk berubah. Periksa kembali keranjang.',
       );
     } on Exception {
       if (!mounted) return;
       setState(
-        () => _paymentError =
-            'Pembayaran belum dapat disiapkan. Silakan coba lagi.',
+        () => _paymentError = 'Pembayaran tidak bisa disiapkan. Coba lagi.',
       );
     } on StateError {
       if (!mounted) return;
       setState(
-        () => _paymentError =
-            'Pembayaran belum dapat disiapkan. Silakan coba lagi.',
+        () => _paymentError = 'Pembayaran tidak bisa disiapkan. Coba lagi.',
       );
     }
   }
@@ -787,7 +778,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
     if (!opened && mounted) {
       setState(
         () => _paymentError =
-            'Halaman pembayaran tidak dapat dibuka di perangkat ini.',
+            'Halaman pembayaran tidak bisa dibuka di perangkat ini.',
       );
     }
   }
@@ -801,7 +792,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
         AlertDialog(
           title: const Text('Batalkan pesanan?'),
           content: const Text(
-            'Pesanan ini akan dibatalkan. Anda dapat membuat pesanan baru kapan saja.',
+            'Pesanan ini akan dibatalkan. Buat pesanan baru kapan saja.',
           ),
           actions: [
             TextButton(
@@ -837,14 +828,12 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
     } on Exception {
       if (!mounted) return;
       setState(
-        () => _paymentError =
-            'Pesanan belum dapat dibatalkan. Silakan coba lagi.',
+        () => _paymentError = 'Pesanan tidak bisa dibatalkan. Coba lagi.',
       );
     } on StateError {
       if (!mounted) return;
       setState(
-        () => _paymentError =
-            'Pesanan belum dapat dibatalkan. Silakan coba lagi.',
+        () => _paymentError = 'Pesanan tidak bisa dibatalkan. Coba lagi.',
       );
     }
   }
@@ -980,8 +969,8 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                             Expanded(
                               child: Text(
                                 isCod
-                                    ? 'MODE SIMULASI: pesanan COD hanya mengubah status dan stok lokal. Tidak ada kurir yang menerima pesanan.'
-                                    : 'MODE SIMULASI: konfirmasi di bawah mencatat pembayaran berhasil secara lokal. Tidak ada uang yang diproses.',
+                                    ? 'Mode simulasi: pesanan COD hanya mengubah status dan stok di perangkat. Tidak ada kurir yang menerima pesanan.'
+                                    : 'Mode simulasi: tombol di bawah hanya mencatat pembayaran berhasil di perangkat. Tidak ada uang yang ditagihkan.',
                                 style: TextStyle(
                                   color: AppColors.textPrimary,
                                   fontSize: 12,
@@ -1244,7 +1233,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          'QR ini hanya ilustrasi dan tidak dapat dipindai. Gunakan tombol simulasi di bawah untuk menguji alur pesanan.',
+                          'QR ini hanya ilustrasi dan tidak bisa dipindai. Gunakan tombol di bawah untuk mencoba alur pesanan.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 12,
@@ -1285,7 +1274,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                               ),
                               const SizedBox(height: 12),
                               Text(
-                                'Nomor VA DEMO-${_transactionId.substring(0, min(8, _transactionId.length))} (simulasi). Jangan gunakan untuk transfer.',
+                                'Nomor VA demo: ${_transactionId.substring(0, min(8, _transactionId.length))}. Jangan gunakan untuk transfer.',
                                 style: TextStyle(
                                   fontSize: 12,
                                   height: 1.4,
@@ -1338,7 +1327,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                               ),
                               const SizedBox(height: 12),
                               Text(
-                                'Kartu DEMO • Tidak ada data kartu yang diminta atau disimpan.',
+                                'Kartu demo. Kami tidak meminta atau menyimpan data kartu.',
                                 style: TextStyle(
                                   fontSize: 12,
                                   height: 1.4,
@@ -1350,7 +1339,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          'Gunakan tombol simulasi untuk menguji status berhasil atau gagal. Tidak ada tagihan yang dibuat.',
+                          'Gunakan tombol di bawah untuk mencoba alur pembayaran. Tidak ada tagihan yang dibuat.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 12,
@@ -1385,7 +1374,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                               ),
                               const SizedBox(height: 6),
                               Text(
-                                'Pesanan dicatat sebagai COD simulasi. Tidak ada kurir yang menerima atau menagih pesanan ini.',
+                                'Pesanan COD ini hanya simulasi. Tidak ada kurir yang menerima atau menagih pesanan.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1433,7 +1422,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                               AppMotion.showSnackBar(
                                 context,
                                 const SnackBar(
-                                  content: Text('ID Transaksi disalin!'),
+                                  content: Text('Nomor transaksi disalin.'),
                                 ),
                               );
                             },
@@ -1499,7 +1488,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                               : Text(
                                   !_isOrderReady
                                       ? _paymentError == null
-                                            ? 'Menyiapkan pesanan...'
+                                            ? 'Menyiapkan pesanan…'
                                             : widget.useSupabaseBackend
                                             ? 'Coba siapkan pembayaran lagi'
                                             : 'Pesanan belum siap'
@@ -1510,10 +1499,10 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                                       : isCod
                                       ? widget.useSupabaseBackend
                                             ? 'Konfirmasi pesanan COD'
-                                            : 'Konfirmasi pesanan COD (simulasi)'
+                                            : 'Konfirmasi pesanan COD (demo)'
                                       : widget.useSupabaseBackend
                                       ? 'Buka pembayaran Midtrans'
-                                      : 'Simulasikan pembayaran berhasil',
+                                      : 'Tandai pembayaran berhasil (demo)',
                                   style: AppTypography.authButtonLabel.copyWith(
                                     color: AppColors.primaryForeground,
                                   ),
@@ -1524,7 +1513,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                     if (_isExpired && _isOrderReady)
                       TextButton(
                         onPressed: _retryPayment,
-                        child: const Text('Mulai konfirmasi baru'),
+                        child: const Text('Mulai pembayaran baru'),
                       ),
                     if (widget.useSupabaseBackend && !isCod && _isOrderReady)
                       TextButton(
@@ -1540,7 +1529,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                         onPressed: _isVerifying
                             ? null
                             : _simulatePaymentFailure,
-                        child: const Text('Simulasikan pembayaran gagal'),
+                        child: const Text('Tandai pembayaran gagal (demo)'),
                       ),
                     if (_isOrderReady && !_isVerifying)
                       TextButton(

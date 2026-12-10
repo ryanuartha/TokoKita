@@ -34,7 +34,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       _showValidationErrors &&
           !_dismissedValidationErrors.contains('name') &&
           _nameController.text.trim().isEmpty
-      ? 'Masukkan nama lengkap Anda.'
+      ? 'Masukkan nama lengkap.'
       : null;
 
   String? get _emailError {
@@ -43,10 +43,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return null;
     }
     if (_emailController.text.trim().isEmpty) {
-      return 'Masukkan email Anda.';
+      return 'Masukkan email.';
     }
     if (!isValidAuthEmail(_emailController.text)) {
-      return 'Periksa kembali alamat email Anda.';
+      return 'Alamat email belum valid. Periksa kembali.';
     }
     return null;
   }
@@ -57,10 +57,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return null;
     }
     if (_passwordController.text.isEmpty) {
-      return 'Masukkan kata sandi Anda.';
+      return 'Masukkan kata sandi.';
     }
     if (_passwordController.text.length < 6) {
-      return 'Gunakan kata sandi minimal 6 karakter.';
+      return 'Kata sandi harus berisi minimal 6 karakter.';
     }
     return null;
   }
@@ -71,10 +71,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return null;
     }
     if (_confirmPasswordController.text.isEmpty) {
-      return 'Ulangi kata sandi Anda.';
+      return 'Ulangi kata sandi.';
     }
     if (_confirmPasswordController.text != _passwordController.text) {
-      return 'Kata sandi belum sama.';
+      return 'Kedua kata sandi belum cocok.';
     }
     return null;
   }
@@ -89,7 +89,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         _confirmPasswordError != null) {
       return null;
     }
-    return 'Setujui syarat dan ketentuan untuk membuat akun.';
+    return 'Setujui syarat dan ketentuan untuk melanjutkan.';
   }
 
   @override
@@ -138,7 +138,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             AlertDialog(
               title: const Text('Konfirmasi email'),
               content: Text(
-                'Buka tautan konfirmasi yang dikirim ke ${email.trim()}. Setelah itu, masuk menggunakan akun Anda.',
+                'Kami mengirim tautan konfirmasi ke ${email.trim()}. Buka tautannya untuk mengaktifkan akun, lalu masuk.',
               ),
               actions: [
                 TextButton(
@@ -158,7 +158,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         context,
         const SnackBar(
           content: Text(
-            'Akun belum berhasil dibuat. Periksa email atau coba kata sandi lain.',
+            'Akun belum bisa dibuat. Periksa kembali data yang dimasukkan, lalu coba lagi.',
           ),
         ),
       );
@@ -206,10 +206,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
           ),
           content: SingleChildScrollView(
             child: Text(
-              '1. Informasi akun dikelola melalui layanan backend TokoKita.\n\n'
-              '2. Pastikan alamat email dan nomor telepon yang Anda masukkan aktif dan benar.\n\n'
-              '3. Ajukan retur dalam 7 hari setelah pesanan diterima.\n\n'
-              '4. Gunakan kata sandi yang kuat dan berbeda dari akun lainnya.',
+              '1. Data akun digunakan untuk menjalankan layanan TokoKita.\n\n'
+              '2. Gunakan alamat email dan nomor telepon yang aktif.\n\n'
+              '3. Ajukan retur maksimal 7 hari setelah pesanan diterima.\n\n'
+              '4. Buat kata sandi yang kuat dan jangan gunakan kembali kata sandi dari akun lain.',
               style: AppTypography.authSupporting,
             ),
           ),
@@ -301,7 +301,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                           decoration: authInputDecoration(
                                             hint:
                                                 _nameError ??
-                                                'Nama lengkap Anda',
+                                                'Nama lengkap',
                                             icon: Icons.person_outline_rounded,
                                             hasError: _nameError != null,
                                           ),

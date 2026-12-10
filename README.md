@@ -1,6 +1,6 @@
 # TokoKita
 
-Aplikasi katalog dan belanja berbasis Flutter dengan antarmuka Material 3. Aplikasi mencakup beranda, pencarian dan kategori produk, detail produk, favorit, keranjang, checkout, profil, riwayat pesanan, pelacakan, serta pusat bantuan.
+TokoKita adalah aplikasi belanja Flutter dengan tampilan Material 3. Anda bisa mencari dan melihat detail produk, menyimpan favorit, mengelola keranjang, melakukan checkout, mengatur profil, melacak pesanan, serta menghubungi pusat bantuan.
 
 ## Struktur repository
 

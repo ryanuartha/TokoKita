@@ -85,8 +85,8 @@ class NotificationScreen extends StatelessWidget {
                   constraints: const BoxConstraints(maxWidth: 960),
                   child: const EmptyStateView(
                     icon: Icons.notifications_none_rounded,
-                    title: 'Belum ada pembaruan',
-                    message: 'Informasi terbaru tentang pesanan Anda akan muncul di sini.',
+                    title: 'Belum ada notifikasi',
+                    message: 'Pembaruan pesanan akan muncul di sini.',
                     showIcon: false,
                   ),
                 ),

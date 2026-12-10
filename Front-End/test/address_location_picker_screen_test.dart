@@ -26,7 +26,7 @@ void main() {
     await tester.pump();
 
     expect(
-      find.text('Aktifkan layanan lokasi perangkat, lalu coba lagi.'),
+      find.text('Aktifkan lokasi di perangkat, lalu coba lagi.'),
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
@@ -50,7 +50,7 @@ void main() {
 
     expect(
       find.text(
-        'Sinyal lokasi belum didapat. Coba lagi di area terbuka atau pilih titik langsung di peta.',
+        'Lokasi belum ditemukan. Coba pindah ke area terbuka atau pilih titik di peta.',
       ),
       findsOneWidget,
     );
@@ -76,9 +76,7 @@ void main() {
     await tester.pump();
 
     expect(
-      find.text(
-        'Izin lokasi diblokir. Aktifkan izin lokasi TokoKita di Pengaturan.',
-      ),
+      find.text('Izin lokasi diblokir. Aktifkan izin TokoKita di Pengaturan.'),
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
@@ -140,7 +138,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
 
-    expect(find.text('Lokasi berhasil dipilih.'), findsOneWidget);
+    expect(find.text('Lokasi sudah dipilih.'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('address-location-confirm')));
     await tester.pumpAndSettle();
 

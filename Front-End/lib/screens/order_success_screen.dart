@@ -107,7 +107,7 @@ class OrderSuccessScreen extends StatelessWidget {
                                     ? paymentMethod.contains('COD')
                                           ? 'Pesanan berhasil dikonfirmasi'
                                           : 'Pembayaran berhasil'
-                                    : 'Simulasi pesanan berhasil',
+                                    : 'Pesanan demo berhasil dibuat',
                                 style: TextStyle(
                                   color: AppColors.textPrimary,
                                   fontSize: 18,
@@ -118,9 +118,9 @@ class OrderSuccessScreen extends StatelessWidget {
                               Text(
                                 isBackendOrder
                                     ? paymentMethod.contains('COD')
-                                          ? 'Pesanan COD #$orderId tersimpan di akun dan akan diproses. Pembayaran dilakukan saat pesanan diterima.'
-                                          : 'Pembayaran Sandbox untuk pesanan #$orderId terkonfirmasi. Pantau status dan pengiriman di Riwayat Pesanan.'
-                                    : 'Pesanan simulasi tersimpan di perangkat dengan nomor #$orderId. Tidak ada pembayaran yang diproses atau barang yang dikirim.',
+                                          ? 'Pesanan COD #$orderId tersimpan di akun dan akan diproses. Bayar saat pesanan diterima.'
+                                          : 'Pembayaran untuk pesanan #$orderId sudah dikonfirmasi di lingkungan uji. Cek status pengiriman di Riwayat Pesanan.'
+                                    : 'Pesanan demo #$orderId tersimpan di perangkat. Tidak ada pembayaran yang diproses atau barang yang dikirim.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   color: AppColors.textSecondary,
@@ -146,7 +146,7 @@ class OrderSuccessScreen extends StatelessWidget {
                                     Divider(color: AppColors.border),
                                     const SizedBox(height: 12),
                                     _buildSummaryRow(
-                                      'Metode yang dipilih',
+                                      'Metode pembayaran',
                                       paymentMethod,
                                     ),
                                     const SizedBox(height: 12),

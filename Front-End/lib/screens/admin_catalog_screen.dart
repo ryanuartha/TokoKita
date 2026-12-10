@@ -86,7 +86,7 @@ class _AdminCatalogScreenState extends State<AdminCatalogScreen> {
       if (!mounted) return;
       setState(() {
         _isLoading = false;
-        _error = 'Data belum dapat dimuat: $error';
+        _error = 'Katalog tidak bisa dimuat: $error';
       });
     }
   }
@@ -587,7 +587,7 @@ class _AdminCatalogScreenState extends State<AdminCatalogScreen> {
       }
     } on Exception catch (error) {
       if (!mounted) return;
-      setState(() => _error = 'Stok SKU belum dapat diperbarui: $error');
+      setState(() => _error = 'Stok varian tidak bisa diperbarui: $error');
     }
   }
 
@@ -630,7 +630,7 @@ class _AdminCatalogScreenState extends State<AdminCatalogScreen> {
         await _loadRecords();
       } on Exception catch (error) {
         if (mounted) {
-          setState(() => _error = 'Produk belum dapat dinonaktifkan: $error');
+          setState(() => _error = 'Produk tidak bisa dinonaktifkan: $error');
         }
       }
       return;
@@ -660,7 +660,7 @@ class _AdminCatalogScreenState extends State<AdminCatalogScreen> {
           .eq(_primaryKey, record[_primaryKey]);
       await _loadRecords();
     } on Exception catch (error) {
-      if (mounted) setState(() => _error = 'Data belum dapat dihapus: $error');
+      if (mounted) setState(() => _error = 'Data tidak bisa dihapus: $error');
     }
   }
 
@@ -714,7 +714,7 @@ class _AdminCatalogScreenState extends State<AdminCatalogScreen> {
                 )
               : _visibleRecords.isEmpty
               ? const Center(
-                  child: Text('Belum ada data. Tambahkan data baru.'),
+                  child: Text('Belum ada data. Tambahkan data pertama.'),
                 )
               : ListView.separated(
                   padding: const EdgeInsets.all(16),

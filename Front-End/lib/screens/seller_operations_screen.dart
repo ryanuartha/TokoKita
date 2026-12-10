@@ -74,7 +74,7 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
       setState(() {
         _isLoading = false;
         _isUpdating = false;
-        _error = 'Data pesanan belum dapat dimuat. Coba lagi.';
+        _error = 'Pesanan tidak bisa dimuat. Coba lagi.';
       });
     }
   }
@@ -106,7 +106,7 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
       if (!mounted) return;
       setState(() {
         _isUpdating = false;
-        _error = 'Status pengiriman belum dapat diperbarui.';
+        _error = 'Status pengiriman tidak bisa diperbarui.';
       });
     }
   }
@@ -126,7 +126,7 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
       if (!mounted) return;
       setState(() {
         _isUpdating = false;
-        _error = 'Pengiriman Biteship Sandbox belum dapat dibuat: $error';
+        _error = 'Pengiriman tidak bisa dibuat di mode uji Biteship: $error';
       });
     }
   }
@@ -149,7 +149,7 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
       if (!mounted) return;
       setState(() {
         _isUpdating = false;
-        _error = 'Keputusan retur belum dapat disimpan.';
+        _error = 'Keputusan retur tidak bisa disimpan.';
       });
     }
   }
@@ -158,9 +158,9 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
     final approved = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Proses refund Sandbox?'),
+        title: const Text('Proses pengembalian dana di mode uji?'),
         content: const Text(
-          'Midtrans akan diminta mengembalikan seluruh nilai pesanan. Ini hanya menggunakan transaksi Sandbox dan tidak dapat dibatalkan setelah diterima.',
+          'Midtrans akan diminta mengembalikan seluruh nilai pesanan melalui transaksi uji. Setelah permintaan diterima, proses ini tidak bisa dibatalkan.',
         ),
         actions: [
           TextButton(
@@ -169,7 +169,7 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Proses refund'),
+            child: const Text('Proses pengembalian dana'),
           ),
         ],
       ),
@@ -189,7 +189,7 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
       if (!mounted) return;
       setState(() {
         _isUpdating = false;
-        _error = 'Refund belum terkonfirmasi. Periksa status transaksi sebelum mencoba lagi.';
+        _error = 'Pengembalian dana belum terkonfirmasi. Periksa status transaksi sebelum mencoba lagi.';
       });
     }
   }
@@ -229,7 +229,7 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
       if (!mounted) return;
       setState(() {
         _isUpdating = false;
-        _error = 'Status pengembalian belum dapat diperbarui.';
+        _error = 'Status pengembalian tidak bisa diperbarui.';
       });
     }
   }

@@ -30,7 +30,12 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Apakah produk ini tersedia?'), findsOneWidget);
-    expect(find.textContaining('Stok dan katalog saat ini'), findsOneWidget);
+    expect(
+      find.textContaining(
+        'Katalog dan stok yang tampil di mode demo hanya contoh.',
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.byTooltip('Buka pesan masuk'));
     await tester.pumpAndSettle();
     await tester.tap(

@@ -2842,9 +2842,8 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 1600));
       await tester.pump(const Duration(milliseconds: 500));
-      expect(find.textContaining('MODE SIMULASI'), findsOneWidget);
-
-      Navigator.of(tester.element(find.textContaining('MODE SIMULASI'))).pop();
+      expect(find.textContaining('Mode simulasi:'), findsOneWidget);
+      Navigator.of(tester.element(find.textContaining('Mode simulasi:'))).pop();
       await tester.pumpAndSettle();
       await tester.pumpAndSettle();
       expect(
@@ -2860,13 +2859,13 @@ void main() {
       await tester.pump(const Duration(milliseconds: 1600));
       await tester.pump(const Duration(milliseconds: 500));
 
-      final confirmSimulation = find.text('Simulasikan pembayaran berhasil');
+      final confirmSimulation = find.text('Tandai pembayaran berhasil (demo)');
       await tester.ensureVisible(confirmSimulation);
       await tester.tap(confirmSimulation);
       await tester.pump();
       await tester.pump(const Duration(seconds: 2));
       await tester.pump(const Duration(milliseconds: 500));
-      expect(find.text('Simulasi pesanan berhasil'), findsOneWidget);
+      expect(find.text('Pesanan demo berhasil dibuat'), findsOneWidget);
       final savedOrder = OrderStore.orders.firstWhere(
         (order) => order['isLocalOrder'] == true,
       );

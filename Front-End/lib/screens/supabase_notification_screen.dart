@@ -109,11 +109,12 @@ class _SupabaseNotificationScreenState
         _isLoading = false;
         _error = null;
       });
-    } on Exception catch (error) {
+    } on Exception catch (error, stackTrace) {
+      debugPrint('Could not load notifications: $error\n$stackTrace');
       if (!mounted) return;
       setState(() {
         _isLoading = false;
-        _error = 'Notifikasi belum dapat dimuat: $error';
+        _error = 'Notifikasi gagal dimuat. Coba lagi.';
       });
     }
   }
@@ -174,10 +175,11 @@ class _SupabaseNotificationScreenState
           ),
         ),
       );
-    } on Exception catch (error) {
+    } on Exception catch (error, stackTrace) {
+      debugPrint('Could not open order from notification: $error\n$stackTrace');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Pesanan belum dapat dibuka: $error')),
+        const SnackBar(content: Text('Pesanan tidak bisa dibuka. Coba lagi.')),
       );
     }
   }
@@ -333,8 +335,8 @@ class _SupabaseNotificationScreenState
                   constraints: const BoxConstraints(maxWidth: 960),
                   child: const EmptyStateView(
                     icon: Icons.notifications_none_rounded,
-                    title: 'Belum ada pembaruan',
-                    message: 'Notifikasi pesanan, promo, dan chat akan muncul di sini.',
+                    title: 'Belum ada notifikasi',
+                    message: 'Pembaruan pesanan, promo, dan chat akan muncul di sini.',
                     showIcon: false,
                   ),
                 ),

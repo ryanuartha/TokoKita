@@ -104,7 +104,7 @@ class _ChatAdminScreenState extends State<ChatAdminScreen> {
       if (!mounted) return;
       setState(() {
         _isLoading = false;
-        _error = 'Pesan belum dapat dimuat. Silakan coba lagi.';
+        _error = 'Pesan tidak bisa dimuat. Coba lagi.';
       });
     } on StateError catch (error) {
       if (!mounted) return;
@@ -145,7 +145,7 @@ class _ChatAdminScreenState extends State<ChatAdminScreen> {
         .subscribe((status, error) {
           if (status == RealtimeSubscribeStatus.channelError && mounted) {
             setState(() {
-              _error = 'Koneksi chat realtime terputus. Muat ulang pesan.';
+              _error = 'Koneksi chat terputus. Muat ulang untuk melihat pesan terbaru.';
             });
           }
         });
@@ -172,7 +172,7 @@ class _ChatAdminScreenState extends State<ChatAdminScreen> {
     } on Exception {
       if (!mounted) return;
       setState(() {
-        _error = 'Pesan baru belum dapat dimuat. Coba muat ulang.';
+        _error = 'Pesan terbaru tidak bisa dimuat. Coba muat ulang.';
       });
     }
   }
@@ -252,13 +252,13 @@ class _ChatAdminScreenState extends State<ChatAdminScreen> {
       if (!mounted) return;
       setState(() {
         _isSending = false;
-        _error = 'Pesan belum terkirim. Silakan coba lagi.';
+        _error = 'Pesan tidak terkirim. Coba lagi.';
       });
     } on StateError {
       if (!mounted) return;
       setState(() {
         _isSending = false;
-        _error = 'Pesan belum terkirim. Silakan coba lagi.';
+        _error = 'Pesan tidak terkirim. Coba lagi.';
       });
     }
   }
@@ -326,7 +326,7 @@ class _ChatAdminScreenState extends State<ChatAdminScreen> {
       if (!mounted) return;
       setState(() {
         _isSending = false;
-        _error = 'Kartu produk belum dapat dikirim: $error';
+        _error = 'Kartu produk tidak bisa dikirim: $error';
       });
     }
   }
@@ -393,10 +393,10 @@ class _ChatAdminScreenState extends State<ChatAdminScreen> {
                   width: double.infinity,
                   child: Text(
                     _usesRemoteSupport
-                        ? 'Pesan tersimpan di akun Anda. Petugas akan membalas melalui chat ini.'
+                        ? 'Pesan tersimpan di akun. Petugas akan membalas lewat chat ini.'
                         : widget.isAdmin
-                        ? 'Inbox demo: percakapan pelanggan hanya tersimpan di perangkat ini.'
-                        : 'Asisten Demo membalas otomatis. Pesan hanya tersimpan di perangkat.',
+                        ? 'Inbox demo: pesan pelanggan hanya tersimpan di perangkat ini.'
+                        : 'Asisten demo siap membantu. Pesan hanya tersimpan di perangkat.',
                     style: TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 12,
@@ -616,8 +616,8 @@ class _ChatAdminScreenState extends State<ChatAdminScreen> {
                     const SizedBox(height: 4),
                     Text(
                       _usesRemoteSupport
-                          ? 'Kirim pertanyaan Anda. Petugas akan membalas melalui akun ini.'
-                          : 'Asisten Demo dapat membantu pertanyaan umum tentang produk, pembayaran, pengiriman, dan retur.',
+                          ? 'Kirim pertanyaan. Petugas akan membalas lewat chat ini.'
+                          : 'Asisten demo bisa membantu menjawab pertanyaan tentang produk, pembayaran, pengiriman, dan retur.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: AppColors.textSecondary,
@@ -809,7 +809,7 @@ class _AdminChatInboxScreenState extends State<AdminChatInboxScreen> {
       if (!mounted) return;
       setState(() {
         _isLoading = false;
-        _error = 'Pesan pelanggan belum dapat dimuat. Silakan coba lagi.';
+        _error = 'Pesan pelanggan tidak bisa dimuat. Coba lagi.';
       });
     } on StateError catch (error) {
       if (!mounted) return;
@@ -890,7 +890,7 @@ class _AdminChatInboxScreenState extends State<AdminChatInboxScreen> {
                     child: Text(
                       _error == null
                           ? 'Belum ada pesan pelanggan.'
-                          : 'Percakapan pelanggan belum dapat dimuat.',
+                          : 'Percakapan pelanggan tidak bisa dimuat.',
                       style: TextStyle(
                         color: AppColors.textSecondary,
                         fontSize: 12,

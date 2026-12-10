@@ -83,7 +83,7 @@ class _AddressLocationPickerScreenState
     String? errorMessage;
     try {
       if (!await Geolocator.isLocationServiceEnabled()) {
-        errorMessage = 'Aktifkan layanan lokasi perangkat, lalu coba lagi.';
+        errorMessage = 'Aktifkan lokasi di perangkat, lalu coba lagi.';
       } else {
         var permission = await Geolocator.checkPermission();
         if (permission == LocationPermission.denied) {
@@ -91,10 +91,10 @@ class _AddressLocationPickerScreenState
         }
 
         if (permission == LocationPermission.deniedForever) {
-          errorMessage = 'Izin lokasi diblokir. Aktifkan izin lokasi TokoKita di Pengaturan.';
+          errorMessage = 'Izin lokasi diblokir. Aktifkan izin TokoKita di Pengaturan.';
         } else if (permission == LocationPermission.denied) {
           errorMessage =
-              'Izin lokasi diperlukan untuk menemukan posisi perangkat.';
+              'TokoKita memerlukan izin lokasi untuk menemukan posisi perangkat.';
         } else {
           final position = await Geolocator.getCurrentPosition(
             locationSettings: const LocationSettings(
@@ -112,15 +112,15 @@ class _AddressLocationPickerScreenState
         }
       }
     } on TimeoutException {
-      errorMessage = 'Sinyal lokasi belum didapat. Coba lagi di area terbuka atau pilih titik langsung di peta.';
+      errorMessage = 'Lokasi belum ditemukan. Coba pindah ke area terbuka atau pilih titik di peta.';
     } on LocationServiceDisabledException {
       errorMessage =
-          'Layanan lokasi perangkat nonaktif. Aktifkan lokasi, lalu coba lagi.';
+          'Lokasi perangkat sedang mati. Aktifkan lokasi, lalu coba lagi.';
     } on PermissionDeniedException {
-      errorMessage = 'Izin lokasi belum diberikan. Aktifkan izin lokasi TokoKita di Pengaturan.';
+      errorMessage = 'Izin lokasi belum diberikan. Aktifkan izin TokoKita di Pengaturan.';
     } on Exception catch (error, stackTrace) {
       debugPrint('Unable to get the current location: $error\n$stackTrace');
-      errorMessage = 'Posisi perangkat belum dapat ditentukan. Anda tetap bisa memilih titik langsung di peta.';
+      errorMessage = 'Lokasi perangkat tidak terbaca. Pilih titik secara manual di peta.';
     }
 
     if (!mounted) return;
@@ -139,7 +139,7 @@ class _AddressLocationPickerScreenState
       AppMotion.showSnackBar(
         context,
         const SnackBar(
-          content: Text('Halaman atribusi peta tidak dapat dibuka.'),
+          content: Text('Informasi sumber peta tidak bisa dibuka.'),
         ),
       );
     }
@@ -159,7 +159,7 @@ class _AddressLocationPickerScreenState
         toolbarHeight: AppBackButton.toolbarHeight,
         leadingWidth: AppBackButton.leadingWidth,
         title: Text(
-          'Pilih Titik Lokasi',
+          'Pilih lokasi',
           style: TextStyle(
             color: AppColors.appBarForeground,
             fontSize: 16,
@@ -179,7 +179,7 @@ class _AddressLocationPickerScreenState
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Text(
-                  'Geser peta untuk memilih titik alamat. Lengkapi detail alamat jalan sebelum menyimpan.',
+                  'Geser peta untuk memilih titik alamat, lalu lengkapi alamat jalan sebelum menyimpan.',
                   style: TextStyle(
                     color: AppColors.textSecondary,
                     fontSize: 12,
@@ -282,7 +282,7 @@ class _AddressLocationPickerScreenState
                               children: [
                                 if (_hasTileLoadError) ...[
                                   Text(
-                                    'Peta belum dapat dimuat. Periksa koneksi internet lalu coba lagi.',
+                                    'Peta tidak bisa dimuat. Periksa koneksi internet, lalu coba lagi.',
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       color: AppColors.textPrimary,
@@ -305,7 +305,7 @@ class _AddressLocationPickerScreenState
                                   ),
                                   const SizedBox(height: 8),
                                   Text(
-                                    'Memuat peta...',
+                                    'Memuat peta…',
                                     style: TextStyle(
                                       color: AppColors.textPrimary,
                                       fontSize: 12,
@@ -357,7 +357,7 @@ class _AddressLocationPickerScreenState
                         Text(
                           selectedLocation == null
                               ? 'Ketuk peta untuk memilih lokasi.'
-                              : 'Lokasi berhasil dipilih.',
+                              : 'Lokasi sudah dipilih.',
                           key: const ValueKey('address-selected-coordinates'),
                           style: TextStyle(
                             color: AppColors.textSecondary,

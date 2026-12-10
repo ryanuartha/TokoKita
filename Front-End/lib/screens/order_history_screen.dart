@@ -226,7 +226,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
       if (!mounted) return;
       setState(() {
         _isLoadingOrders = false;
-        _loadError = 'Riwayat pesanan belum dapat dimuat. Silakan coba lagi.';
+        _loadError = 'Riwayat pesanan gagal dimuat. Coba lagi.';
       });
     }
   }
@@ -367,7 +367,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                                     ),
                                     const SizedBox(height: 12),
                                     Text(
-                                      'Belum ada pesanan dengan status "$_selectedFilter".',
+                                      'Belum ada pesanan berstatus "$_selectedFilter".',
                                       style: TextStyle(
                                         color: AppColors.textSecondary,
                                         fontSize: 12,

@@ -19,19 +19,19 @@ class HelpCenterScreen extends StatelessWidget {
     final List<Map<String, String>> faqs = [
       {
         'q': 'Bagaimana cara melihat status pesanan?',
-        'a': 'Buka Profil, lalu pilih Riwayat Pesanan. Ketuk salah satu pesanan untuk melihat rincian dan pembaruan statusnya.',
+        'a': 'Buka Profil, pilih Riwayat Pesanan, lalu ketuk pesanan yang ingin dilihat.',
       },
       {
         'q': 'Metode pembayaran apa saja yang tersedia?',
-        'a': 'GoPay / QRIS, transfer BCA, dan kartu tersedia melalui Midtrans Sandbox. COD dicatat di akun dan diproses manual.',
+        'a': 'Kamu bisa membayar dengan GoPay/QRIS, transfer BCA, kartu, atau COD. Pembayaran online memakai Midtrans Sandbox.',
       },
       {
         'q': 'Bagaimana cara mengajukan pengembalian barang?',
-        'a': 'Buka rincian pesanan yang sudah selesai dan ajukan retur maksimal 7 hari. Pengajuan tersimpan di akun dan ditinjau petugas.',
+        'a': 'Buka rincian pesanan, lalu ajukan retur maksimal 7 hari setelah pesanan diterima. Pengajuan akan ditinjau oleh tim toko.',
       },
       {
         'q': 'Bagaimana mengetahui keaslian dan garansi produk?',
-        'a': 'Periksa informasi pada halaman produk. Gunakan chat bantuan untuk menghubungi petugas.',
+        'a': 'Cek keterangan pada halaman produk. Jika masih ada yang ingin ditanyakan, hubungi tim toko lewat chat bantuan.',
       },
     ];
 
@@ -102,10 +102,10 @@ class HelpCenterScreen extends StatelessWidget {
                             const SizedBox(height: 2),
                             Text(
                               remoteSupportAvailable
-                                  ? 'Pesan tersimpan pada akun Anda dan dapat dibalas petugas.'
+                                  ? 'Pesan tersimpan di akun dan akan dibalas lewat chat ini.'
                                   : isSupabaseConfigured
-                                  ? 'Masuk untuk menghubungi petugas melalui chat.'
-                                  : 'Asisten Demo menjawab pertanyaan umum secara otomatis. Chat belum terhubung ke petugas.',
+                                  ? 'Masuk untuk menghubungi tim toko lewat chat.'
+                                  : 'Mode demo: jawaban otomatis hanya membantu pertanyaan umum. Pesan belum diteruskan ke tim toko.',
                               style: TextStyle(
                                 color: AppColors.textSecondary,
                                 fontSize: 12,
@@ -132,10 +132,10 @@ class HelpCenterScreen extends StatelessWidget {
                   icon: const Icon(Icons.chat_bubble_outline_rounded),
                   label: Text(
                     remoteSupportAvailable
-                        ? 'Chat dengan petugas'
+                        ? 'Chat dengan tim toko'
                         : isSupabaseConfigured
                         ? 'Masuk untuk chat'
-                        : 'Tanya Asisten Demo',
+                        : 'Tanya di mode demo',
                   ),
                 ),
                 const SizedBox(height: 20),

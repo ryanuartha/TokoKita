@@ -12,24 +12,24 @@ class LocalSupportResponder {
     if (normalized.contains('bayar') ||
         normalized.contains('pembayaran') ||
         normalized.contains('qris')) {
-      return 'Untuk demo, pembayaran hanya simulasi lokal. Tidak ada uang yang diproses. Pilih metode di Keranjang lalu lanjutkan ke halaman konfirmasi.';
+      return 'Pembayaran di mode demo hanya simulasi, tidak ada uang yang ditagihkan. Pilih metode pembayaran di Keranjang untuk melihat langkah berikutnya.';
     }
     if (normalized.contains('kirim') ||
         normalized.contains('resi') ||
         normalized.contains('lacak')) {
-      return 'Pelacakan demo tersedia di Profil > Riwayat Pesanan. Status dan resi simulasi dimajukan manual; belum terhubung ke kurir.';
+      return 'Buka Profil > Riwayat Pesanan untuk melihat pelacakan demo. Status dan nomor resi hanya simulasi; paket tidak dikirim ke kurir.';
     }
     if (normalized.contains('retur') ||
         normalized.contains('refund') ||
         normalized.contains('kembali')) {
-      return 'Pengajuan retur demo tersedia pada rincian pesanan selesai hingga 7 hari. Persetujuan dan refund hanya simulasi lokal.';
+      return 'Di mode demo, pengajuan retur tersedia pada rincian pesanan selama 7 hari. Persetujuan dan pengembalian dana hanya simulasi.';
     }
     if (normalized.contains('stok') ||
         normalized.contains('tersedia') ||
         normalized.contains('produk')) {
-      return 'Stok dan katalog saat ini merupakan data demo di perangkat. Periksa halaman produk untuk melihat pilihan dan stok simulasi.';
+      return 'Katalog dan stok yang tampil di mode demo hanya contoh. Buka halaman produk untuk melihat pilihan yang tersedia.';
     }
 
-    return 'Terima kasih sudah menghubungi TokoKita. Ini balasan otomatis demo; pesan tersimpan di perangkat dan belum diteruskan ke petugas. Anda dapat bertanya tentang produk, pembayaran, pengiriman, atau retur.';
+    return 'Pesan ini dijawab otomatis dalam mode demo dan tidak diteruskan ke tim toko. Kamu bisa bertanya tentang produk, pembayaran, pengiriman, atau retur.';
   }
 }

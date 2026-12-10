@@ -418,7 +418,7 @@ class _ProductDashboardState extends State<ProductDashboard>
         _catalogLoadError = 'Katalog belum tersinkron dengan server.';
         _isCatalogLoading = false;
       });
-      _showSnackBar('Katalog server belum dapat dimuat. Coba muat ulang.');
+      _showSnackBar('Katalog tidak bisa dimuat. Coba muat ulang.');
       return false;
     } on StateError {
       if (!mounted) return false;
@@ -426,7 +426,7 @@ class _ProductDashboardState extends State<ProductDashboard>
         _catalogLoadError = 'Katalog belum tersinkron dengan server.';
         _isCatalogLoading = false;
       });
-      _showSnackBar('Katalog server belum dapat dimuat. Coba muat ulang.');
+      _showSnackBar('Katalog tidak bisa dimuat. Coba muat ulang.');
       return false;
     }
   }
@@ -508,7 +508,7 @@ class _ProductDashboardState extends State<ProductDashboard>
       if (mounted) setState(() {});
       await _refreshNotificationStatus();
     } catch (_) {
-      if (mounted) _showSnackBar('Riwayat pesanan belum dapat dimuat.');
+      if (mounted) _showSnackBar('Riwayat pesanan tidak bisa dimuat.');
     }
   }
 
@@ -580,7 +580,7 @@ class _ProductDashboardState extends State<ProductDashboard>
             );
           } on Exception {
             avatarSyncError =
-                'Foto profil cloud belum dapat dimuat. Coba muat ulang.';
+                'Foto profil dari akun tidak bisa dimuat. Coba muat ulang.';
           }
         }
         final remoteAddress = await supabaseClient
@@ -676,7 +676,7 @@ class _ProductDashboardState extends State<ProductDashboard>
     } on Exception {
       if (!mounted) return;
       setState(() => _selectedAddress = null);
-      _showSnackBar('Profil belum dapat dimuat. Silakan coba lagi.');
+      _showSnackBar('Profil tidak bisa dimuat. Coba lagi.');
     }
   }
 
@@ -1724,7 +1724,7 @@ class _ProductDashboardState extends State<ProductDashboard>
         _photoSearchProductIds = null;
         _isSearchingByPhoto = false;
       });
-      _showSnackBar('Foto tidak dapat dianalisis. Coba pilih foto lain.');
+      _showSnackBar('Foto tidak bisa dianalisis. Coba pilih foto lain.');
     }
   }
 
@@ -1930,7 +1930,7 @@ class _ProductDashboardState extends State<ProductDashboard>
       _showSnackBar('Foto profil berhasil dihapus.');
     } on Exception {
       if (!mounted) return;
-      _showSnackBar('Foto profil belum dapat dihapus. Silakan coba lagi.');
+      _showSnackBar('Foto profil tidak bisa dihapus. Coba lagi.');
     }
   }
 
@@ -1975,7 +1975,7 @@ class _ProductDashboardState extends State<ProductDashboard>
       });
       if (mounted) setState(() => _hasUnreadNotifications = hasUnread);
     } on Exception {
-      if (mounted) _showSnackBar('Pembaruan pesanan belum dapat dimuat.');
+      if (mounted) _showSnackBar('Pembaruan pesanan tidak bisa dimuat.');
     }
   }
 
@@ -2003,13 +2003,13 @@ class _ProductDashboardState extends State<ProductDashboard>
         DateTime.now().toIso8601String(),
       );
       if (!saved && mounted) {
-        _showSnackBar('Status notifikasi belum dapat diperbarui.');
+        _showSnackBar('Status notifikasi tidak bisa diperbarui.');
       } else if (mounted) {
         setState(() => _hasUnreadNotifications = false);
       }
     } on Exception {
       if (mounted) {
-        _showSnackBar('Status notifikasi belum dapat diperbarui.');
+        _showSnackBar('Status notifikasi tidak bisa diperbarui.');
       }
     }
     if (!mounted) return;
@@ -2222,7 +2222,7 @@ class _ProductDashboardState extends State<ProductDashboard>
           items: orderItems,
         );
       } on Exception catch (error) {
-        if (mounted) _showSnackBar('Ongkir belum dapat dihitung: $error');
+        if (mounted) _showSnackBar('Ongkir tidak bisa dihitung: $error');
         return;
       }
     }
@@ -2476,7 +2476,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                                           shippingQuotes = const [];
                                           selectedShippingQuote = null;
                                           shippingRateError =
-                                              'Ongkir belum dapat dihitung: $error';
+                                              'Ongkir tidak bisa dihitung: $error';
                                         }
                                       }
                                       if (ctx.mounted) {
@@ -5458,7 +5458,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                 Text(
                   _isSearchingByPhoto
                       ? 'Membandingkan kemiripan warna dengan katalog perangkat.'
-                      : '$resultCount produk diurutkan berdasarkan kemiripan warna. Hasil ini simulasi lokal, bukan AI.',
+                      : '$resultCount produk ditemukan berdasarkan kemiripan warna. Pencarian dilakukan di perangkat, bukan dengan AI.',
                   style: TextStyle(
                     color: AppColors.textSecondary,
                     fontSize: 12,
@@ -7224,7 +7224,7 @@ class _ProductDashboardState extends State<ProductDashboard>
       );
     } on AuthException {
       if (!mounted) return;
-      _showSnackBar('Belum berhasil keluar. Silakan coba lagi.');
+      _showSnackBar('Gagal keluar dari akun. Coba lagi.');
     }
   }
 

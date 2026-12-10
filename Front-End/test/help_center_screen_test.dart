@@ -21,7 +21,9 @@ void main() {
 
     expect(find.text('Chat Admin'), findsOneWidget);
     expect(
-      find.textContaining('Asisten Demo membalas otomatis'),
+      find.textContaining(
+        'Asisten demo siap membantu. Pesan hanya tersimpan di perangkat.',
+      ),
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);

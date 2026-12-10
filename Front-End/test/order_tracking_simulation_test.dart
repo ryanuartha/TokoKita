@@ -57,7 +57,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.textContaining('Mode simulasi lokal: status pengiriman'),
+      find.textContaining(
+        'Mode simulasi: status pengiriman bisa diubah manual.',
+      ),
       findsOneWidget,
     );
     await tester.drag(find.byType(ListView), const Offset(0, -240));

@@ -85,7 +85,7 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
       setState(() => _isLoading = false);
       AppMotion.showSnackBar(
         context,
-        const SnackBar(content: Text('Profil belum dapat dimuat.')),
+        const SnackBar(content: Text('Profil tidak bisa dimuat. Coba lagi.')),
       );
     }
   }
@@ -121,7 +121,7 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
           setState(() => _isSaving = false);
           AppMotion.showSnackBar(
             context,
-            const SnackBar(content: Text('Masuk untuk mengubah profil akun.')),
+            const SnackBar(content: Text('Masuk dulu untuk mengubah profil.')),
           );
         }
         return;
@@ -153,7 +153,7 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
       if (!mounted) return;
       AppMotion.showSnackBar(
         context,
-        const SnackBar(content: Text('Profil berhasil diperbarui.')),
+        const SnackBar(content: Text('Profil berhasil disimpan.')),
       );
       Navigator.pop(context);
     } on Exception {
@@ -162,7 +162,7 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
       AppMotion.showSnackBar(
         context,
         const SnackBar(
-          content: Text('Perubahan profil belum tersimpan. Silakan coba lagi.'),
+          content: Text('Perubahan belum tersimpan. Coba lagi.'),
         ),
       );
     }
@@ -207,7 +207,7 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
             ? const Center(
                 child: Padding(
                   padding: EdgeInsets.all(24),
-                  child: Text('Masuk untuk mengelola profil akun Anda.'),
+                  child: Text('Masuk untuk mengelola profil.'),
                 ),
               )
             : SingleChildScrollView(
@@ -301,7 +301,7 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
                                     filled: true,
                                     fillColor: AppColors.inputSurface,
                                     helperText:
-                                        'Alamat email akun tidak dapat diubah.',
+                                        'Alamat email tidak bisa diubah dari sini.',
                                     contentPadding: const EdgeInsets.symmetric(
                                       horizontal: 14,
                                       vertical: 12,

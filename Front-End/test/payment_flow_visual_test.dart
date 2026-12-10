@@ -252,10 +252,10 @@ void main() {
 
     expect(find.text('Pembayaran berhasil'), findsOneWidget);
     expect(
-      find.textContaining('Pantau status dan pengiriman di Riwayat Pesanan.'),
+      find.textContaining('Cek status pengiriman di Riwayat Pesanan.'),
       findsOneWidget,
     );
-    expect(find.text('Simulasi pesanan berhasil'), findsNothing);
+    expect(find.text('Pesanan demo berhasil dibuat'), findsNothing);
   });
 
   testWidgets('Payment confirmation card and CTA follow shared tokens', (
@@ -319,14 +319,14 @@ void main() {
       expect(ctaDecoration.boxShadow, isNull);
       expect(
         tester
-            .widget<Text>(find.text('Simulasikan pembayaran berhasil'))
+            .widget<Text>(find.text('Tandai pembayaran berhasil (demo)'))
             .style
             ?.fontSize,
         12,
       );
       expect(
         tester
-            .widget<Text>(find.text('Simulasikan pembayaran berhasil'))
+            .widget<Text>(find.text('Tandai pembayaran berhasil (demo)'))
             .style
             ?.color,
         AppColors.primaryForeground,
@@ -357,21 +357,21 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.textContaining('MODE SIMULASI'), findsOneWidget);
+      expect(find.textContaining('Mode simulasi:'), findsOneWidget);
       if (method.contains('Transfer')) {
-        expect(find.textContaining('Nomor VA DEMO-'), findsOneWidget);
+        expect(find.textContaining('Nomor VA demo:'), findsOneWidget);
         expect(
           find.textContaining('Jangan gunakan untuk transfer'),
           findsOneWidget,
         );
       } else if (method.contains('Kartu')) {
-        expect(find.textContaining('Kartu DEMO'), findsOneWidget);
+        expect(find.textContaining('Kartu demo.'), findsOneWidget);
         expect(find.textContaining('Tidak ada tagihan'), findsOneWidget);
       } else if (method.contains('COD')) {
-        expect(find.text('Konfirmasi pesanan COD (simulasi)'), findsOneWidget);
+        expect(find.text('Konfirmasi pesanan COD (demo)'), findsOneWidget);
       } else {
         expect(find.text('QR SIMULASI'), findsOneWidget);
-        expect(find.text('Simulasikan pembayaran berhasil'), findsOneWidget);
+        expect(find.text('Tandai pembayaran berhasil (demo)'), findsOneWidget);
       }
       expect(tester.takeException(), isNull);
     }
@@ -444,7 +444,7 @@ void main() {
     );
     expect(order['status'], 'Menunggu Pembayaran (Simulasi)');
 
-    await tester.tap(find.text('Simulasikan pembayaran gagal'));
+    await tester.tap(find.text('Tandai pembayaran gagal (demo)'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     expect(
@@ -457,7 +457,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('Simulasi pesanan berhasil'), findsOneWidget);
+    expect(find.text('Pesanan demo berhasil dibuat'), findsOneWidget);
     expect(
       OrderStore.orderFor(order['orderId'] as String)!['status'],
       'Sedang Dikemas (Simulasi)',

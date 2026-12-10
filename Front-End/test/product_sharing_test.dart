@@ -52,7 +52,10 @@ void main() {
 
     expect(copiedText, contains(product.name));
     expect(copiedText, contains(product.formattedPrice));
-    expect(copiedText, contains('Tautan halaman produk belum tersedia'));
+    expect(
+      copiedText,
+      contains('Tautan produk belum tersedia dalam mode demo.'),
+    );
     expect(tester.takeException(), isNull);
   });
 }

@@ -147,7 +147,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
       if (!mounted) return;
       setState(() {
         _isLoading = false;
-        _loadError = 'Alamat belum dapat dimuat. Silakan coba lagi.';
+        _loadError = 'Alamat tidak bisa dimuat. Coba lagi.';
       });
     }
   }
@@ -463,7 +463,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
                             context,
                             const SnackBar(
                               content: Text(
-                                'Label, nama penerima, dan alamat lengkap wajib diisi.',
+                                'Isi label, nama penerima, dan alamat lengkap.',
                               ),
                             ),
                           );
@@ -487,7 +487,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
                             context,
                             const SnackBar(
                               content: Text(
-                                'Masukkan kode pos tujuan 5 digit.',
+                                'Masukkan kode pos tujuan yang terdiri dari 5 angka.',
                               ),
                             ),
                           );
@@ -555,7 +555,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
                             context,
                             const SnackBar(
                               content: Text(
-                                'Alamat belum tersimpan. Silakan coba lagi.',
+                                'Alamat belum tersimpan. Coba lagi.',
                               ),
                             ),
                           );
@@ -565,7 +565,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
                             context,
                             const SnackBar(
                               content: Text(
-                                'Alamat belum tersimpan. Silakan coba lagi.',
+                                'Alamat belum tersimpan. Coba lagi.',
                               ),
                             ),
                           );
@@ -674,7 +674,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
                             borderRadius: BorderRadius.circular(AppRadii.card),
                           ),
                           child: Text(
-                            'Belum ada alamat tersimpan. Tambahkan alamat penerima sebelum checkout.',
+                            'Belum ada alamat tersimpan. Tambahkan alamat penerima untuk checkout.',
                             style: TextStyle(
                               color: AppColors.textSecondary,
                               fontSize: 12,
@@ -860,14 +860,14 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
       );
       AppMotion.showSnackBar(
         context,
-        const SnackBar(content: Text('Alamat utama berhasil diperbarui.')),
+        const SnackBar(content: Text('Alamat utama sudah diperbarui.')),
       );
     } on Exception {
       if (!mounted) return;
       AppMotion.showSnackBar(
         context,
         const SnackBar(
-          content: Text('Alamat belum tersimpan. Silakan coba lagi.'),
+          content: Text('Alamat belum tersimpan. Coba lagi.'),
         ),
       );
     } on StateError {
@@ -875,7 +875,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
       AppMotion.showSnackBar(
         context,
         const SnackBar(
-          content: Text('Alamat belum tersimpan. Silakan coba lagi.'),
+          content: Text('Alamat belum tersimpan. Coba lagi.'),
         ),
       );
     }
@@ -934,14 +934,14 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
       }
       AppMotion.showSnackBar(
         context,
-        const SnackBar(content: Text('Alamat berhasil dihapus.')),
+        const SnackBar(content: Text('Alamat sudah dihapus.')),
       );
     } on Exception {
       if (!mounted) return;
       AppMotion.showSnackBar(
         context,
         const SnackBar(
-          content: Text('Alamat belum dapat dihapus. Silakan coba lagi.'),
+          content: Text('Alamat tidak bisa dihapus. Coba lagi.'),
         ),
       );
     } on StateError {
@@ -949,7 +949,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
       AppMotion.showSnackBar(
         context,
         const SnackBar(
-          content: Text('Alamat belum dapat dihapus. Silakan coba lagi.'),
+          content: Text('Alamat tidak bisa dihapus. Coba lagi.'),
         ),
       );
     }

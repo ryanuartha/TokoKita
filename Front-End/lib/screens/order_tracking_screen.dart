@@ -184,11 +184,10 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
           'reviewedProductIds': reviews,
         };
       });
-    } on Exception catch (error) {
+    } on Exception catch (error, stackTrace) {
+      debugPrint('Could not load the latest order status: $error\n$stackTrace');
       if (!mounted) return;
-      setState(
-        () => _actionError = 'Status terbaru belum dapat dimuat: $error',
-      );
+      setState(() => _actionError = 'Status pesanan gagal dimuat. Coba lagi.');
     }
   }
 
@@ -259,7 +258,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Bagaimana pengalaman Anda?'),
+                const Text('Bagaimana pengalaman Anda berbelanja?'),
                 const SizedBox(height: 8),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -291,8 +290,8 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 ),
                 Text(
                   _isBackendOrder
-                      ? 'Ulasan disimpan pada akun Anda dan diverifikasi berdasarkan pesanan.'
-                      : 'Ulasan tersimpan lokal dan ditandai sebagai pembelian terverifikasi.',
+                      ? 'Ulasan tersimpan di akun dan diverifikasi berdasarkan pesanan.'
+                      : 'Ulasan demo tersimpan di perangkat.',
                   style: const TextStyle(fontSize: 12),
                 ),
               ],
@@ -365,8 +364,8 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
         SnackBar(
           content: Text(
             _isBackendOrder
-                ? 'Ulasan berhasil disimpan ke akun.'
-                : 'Ulasan berhasil disimpan di perangkat.',
+                ? 'Ulasan berhasil dikirim.'
+                : 'Ulasan demo tersimpan di perangkat.',
           ),
         ),
       );
@@ -380,10 +379,11 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
   }
 
   void _showReviewSaveError(Object error) {
+    debugPrint('Could not save product review: $error');
     if (!mounted) return;
     setState(() {
       _isUpdating = false;
-      _actionError = 'Ulasan belum dapat disimpan: $error';
+      _actionError = 'Ulasan tidak bisa disimpan. Coba lagi.';
     });
   }
 
@@ -420,8 +420,8 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
           const SizedBox(height: 6),
           Text(
             _isBackendOrder
-                ? 'Beri rating untuk produk yang Anda terima. Ulasan diverifikasi dari pesanan akun Anda.'
-                : 'Beri rating untuk produk yang Anda terima. Ulasan ini tersimpan lokal dalam simulasi.',
+                ? 'Beri penilaian untuk produk yang Anda terima. Ulasan hanya bisa dikirim untuk pesanan yang sudah selesai.'
+                : 'Beri penilaian untuk produk yang Anda terima. Ulasan hanya tersimpan di perangkat dalam mode demo.',
             style: TextStyle(
               color: AppColors.textSecondary,
               fontSize: 12,
@@ -500,15 +500,13 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
       if (!mounted) return;
       setState(() {
         _isUpdating = false;
-        _actionError =
-            'Status pesanan belum dapat diperbarui. Silakan coba lagi.';
+        _actionError = 'Status pesanan tidak bisa diperbarui. Coba lagi.';
       });
     } on StateError {
       if (!mounted) return;
       setState(() {
         _isUpdating = false;
-        _actionError =
-            'Status pesanan belum dapat diperbarui. Silakan coba lagi.';
+        _actionError = 'Status pesanan tidak bisa diperbarui. Coba lagi.';
       });
     }
   }
@@ -534,11 +532,12 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
         };
         _isUpdating = false;
       });
-    } on Exception catch (error) {
+    } on Exception catch (error, stackTrace) {
+      debugPrint('Could not confirm order receipt: $error\n$stackTrace');
       if (!mounted) return;
       setState(() {
         _isUpdating = false;
-        _actionError = 'Konfirmasi penerimaan belum tersimpan: $error';
+        _actionError = 'Konfirmasi penerimaan belum tersimpan. Coba lagi.';
       });
     }
   }
@@ -552,7 +551,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
           title: const Text('Batalkan pesanan?'),
           content: Text(
             _status.toLowerCase().contains('dikemas')
-                ? 'Pesanan akan dibatalkan sebelum dikirim. Pengembalian dana belum tersedia melalui aplikasi.'
+                ? 'Pesanan akan dibatalkan sebelum dikirim. Pengembalian dana belum bisa diproses lewat aplikasi.'
                 : 'Pesanan ini akan dibatalkan dan tidak diteruskan ke proses berikutnya.',
           ),
           actions: [
@@ -600,13 +599,13 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
       if (!mounted) return;
       setState(() {
         _isUpdating = false;
-        _actionError = 'Pesanan belum dapat dibatalkan. Silakan coba lagi.';
+        _actionError = 'Pesanan tidak bisa dibatalkan. Coba lagi.';
       });
     } on StateError {
       if (!mounted) return;
       setState(() {
         _isUpdating = false;
-        _actionError = 'Pesanan belum dapat dibatalkan. Silakan coba lagi.';
+        _actionError = 'Pesanan tidak bisa dibatalkan. Coba lagi.';
       });
     }
   }
@@ -735,11 +734,12 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
         };
         _isUpdating = false;
       });
-    } on Exception catch (error) {
+    } on Exception catch (error, stackTrace) {
+      debugPrint('Could not submit return request: $error\n$stackTrace');
       if (!mounted) return;
       setState(() {
         _isUpdating = false;
-        _actionError = 'Pengajuan retur belum tersimpan: $error';
+        _actionError = 'Pengajuan retur belum tersimpan. Coba lagi.';
       });
     }
   }
@@ -777,10 +777,11 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
         _actionError = 'Data retur lokal tidak valid: ${error.message}';
       });
     } on Exception catch (error) {
+      debugPrint('Could not complete return action: $error');
       if (!mounted) return;
       setState(() {
         _isUpdating = false;
-        _actionError = 'Pengajuan retur gagal: $error';
+        _actionError = 'Pengajuan retur tidak berhasil. Coba lagi.';
       });
     }
   }
@@ -819,8 +820,8 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
           const SizedBox(height: 8),
           Text(
             _isBackendOrder
-                ? 'Ajukan retur maksimal 7 hari setelah pesanan selesai. Pengajuan tersimpan di server; keputusan dan pengembalian dana ditangani penjual.'
-                : 'Ajukan retur dalam 7 hari setelah pesanan diterima. Seluruh tahap retur di halaman ini hanya simulasi lokal.',
+                ? 'Ajukan retur maksimal 7 hari setelah pesanan selesai. Tim toko akan meninjau pengajuan dan memproses pengembalian dana.'
+                : 'Ajukan retur maksimal 7 hari setelah pesanan diterima. Proses retur di halaman ini hanya simulasi.',
             style: TextStyle(
               color: AppColors.textSecondary,
               fontSize: 12,
@@ -1210,7 +1211,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                 if (mounted) {
                                   setState(
                                     () => _actionError =
-                                        'Tautan pelacakan belum dapat dibuka.',
+                                        'Tautan pelacakan tidak bisa dibuka.',
                                   );
                                 }
                                 return;
@@ -1230,7 +1231,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 if (_isLocalOrder) ...[
                   const SizedBox(height: 12),
                   _buildNotice(
-                    'Mode simulasi lokal: status pengiriman dapat dimajukan manual. Belum ada kurir sungguhan yang menerima pesanan.',
+                    'Mode simulasi: status pengiriman bisa diubah manual. Pesanan belum diteruskan ke kurir.',
                   ),
                 ],
                 if (_order['cancellationNote'] is String) ...[
@@ -1273,7 +1274,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                       const SizedBox(height: 16),
                       if (timelineSteps.isEmpty)
                         Text(
-                          'Belum ada riwayat status.',
+                          'Belum ada pembaruan status.',
                           style: TextStyle(
                             color: AppColors.textSecondary,
                             fontSize: 12,

@@ -381,10 +381,7 @@ void main() {
       expect(find.byTooltip('Simpan ke Favorit'), findsOneWidget);
       expect(find.byType(Divider), findsOneWidget);
       expect(find.text('Budi Santoso'), findsNothing);
-      expect(
-        find.text('Ulasan pelanggan belum tersedia untuk produk ini.'),
-        findsOneWidget,
-      );
+      expect(find.text('Belum ada ulasan untuk produk ini.'), findsOneWidget);
       final productTitle = tester.widget<Text>(
         find.text(products.first.name).first,
       );
@@ -532,10 +529,7 @@ void main() {
             .color,
         Colors.white,
       );
-      expect(
-        find.text('Ulasan pelanggan belum tersedia untuk produk ini.'),
-        findsOneWidget,
-      );
+      expect(find.text('Belum ada ulasan untuk produk ini.'), findsOneWidget);
       expect(
         tester.widget<Icon>(find.byIcon(Icons.star_rounded)).color,
         AppColors.ratingStar,

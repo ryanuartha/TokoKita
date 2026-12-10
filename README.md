@@ -1,68 +1,151 @@
-# TokoKita — E-Commerce & Lifestyle Platform
+# TokoKita
 
-TokoKita adalah aplikasi katalog dan belanja online berbasis Flutter yang dirancang dengan standar desain profesional, antarmuka yang bersih, serta pengalaman pengguna yang responsif.
+Aplikasi katalog dan belanja berbasis Flutter dengan antarmuka Material 3. Aplikasi mencakup beranda, pencarian dan kategori produk, detail produk, favorit, keranjang, checkout, profil, riwayat pesanan, pelacakan, serta pusat bantuan.
 
-## Fitur Utama
+## Fitur
 
-- **Layar Masuk (Welcome Screen)**: Autentikasi selamat datang dengan sapaan personal menggunakan nama lengkap pengguna.
-- **Beranda & Katalog Produk**: 
-  - Karosel promo interaktif dan pencarian produk cerdas (*smart multi-token search*).
-  - Filter kategori produk (Elektronik, Pakaian, Aksesoris) dengan penyusunan katalog beranda yang dinamis.
-  - Kartu produk dalam bentuk *Grid* dan *List* yang dilengkapi lencana mall dan diskon.
-- **Detail Produk**: Galeri gambar, pilihan varian ukuran & warna, ulasan pengguna, dan panel aksi cepat (*Beli Sekarang* & *Keranjang*).
-- **Keranjang & Checkout**: Pengelolaan kuantitas barang, pemilihan item, dan simulasi pembayaran instan.
-- **Konfirmasi Pesanan Sukses**: Layar ringkasan transaksi dengan nomor referensi pesanan.
+- Supabase Auth untuk sesi akun, pendaftaran, masuk, dan pemulihan kata sandi; nama, telepon, serta foto profil akun disimpan di Supabase.
+- Pencarian teks, pencarian foto lokal berdasarkan kemiripan warna, filter kategori/harga/rating/stok, urutan produk, promo, dan produk favorit.
+- Berbagi detail produk melalui menu berbagi perangkat, WhatsApp, atau clipboard. Tautan halaman produk belum tersedia.
+- Keranjang, favorit, riwayat dilihat, alamat, profil, dan preferensi tema tersimpan di Supabase per akun. Tamu dapat menjelajah katalog, tetapi harus masuk untuk menyimpan data atau membuat pesanan; data lokal lama hanya diimpor sekali saat login.
+- Katalog aktif dibaca dari Supabase untuk pelanggan masuk maupun tamu saat backend dikonfigurasi; gambar produk mendukung aset aplikasi dan URL Storage publik.
+- Checkout dengan ongkir Biteship yang divalidasi server, voucher, reservasi stok Supabase, dan pembayaran Midtrans Snap Sandbox.
+- Buku alamat Supabase, pemilihan pin alamat di peta jalan OpenStreetMap, serta opsi memakai lokasi perangkat.
+- Chat Supabase pelanggan/admin memakai Realtime; tamu harus masuk sebelum membuka chat.
+- Banner promo dan voucher checkout dikelola di Supabase; diskon, minimum belanja, masa aktif, dan metode bayar divalidasi server.
+- Riwayat pesanan dari server, termasuk ulasan pembelian terverifikasi, rating produk, dan pengajuan retur untuk pesanan selesai.
+- Operasional admin untuk produk, stok per varian/SKU, kategori, berat produk, banner, kuota voucher, pesanan, chat, pengiriman Biteship Testing, retur, dan refund Midtrans Sandbox yang didukung.
+- Tipografi Plus Jakarta Sans lokal dengan bobot Regular 400, Medium 500, SemiBold 600, dan Bold 700 pada kedua tema.
+- Tema terang dan gelap.
 
-## Panduan Menjalankan Aplikasi
+## Backend Supabase dan Midtrans
 
-Pastikan Flutter SDK sudah terinstal di komputer Anda. Buka terminal pada folder proyek, lalu jalankan perintah berikut:
+Supabase Auth menangani pendaftaran, masuk, pemulihan kata sandi, dan sesi akun. Checkout membuat `orders` serta `order_items` dalam satu RPC dan menyimpan status awal menunggu pembayaran; stok direservasi untuk mencegah overselling. Edge Function membuat Snap Token Sandbox. Webhook dengan signature valid mengubah status pembayaran, mengesahkan reservasi stok, dan memperbarui jumlah terjual. Status fulfillment aplikasi tetap terpisah (`Belum Bayar`, `Dikemas`, dan seterusnya). Katalog, profil, foto profil, keranjang, favorit, alamat, chat, banner, voucher, riwayat produk, ulasan, notifikasi, dan rating produk tersimpan atau dibaca dari Supabase. Chat memakai tabel `support_conversations` dan `support_messages` yang terdaftar pada Realtime. Foto profil memakai bucket privat per akun; gambar katalog dapat menggunakan bucket publik `product-images`. Riwayat dan keranjang/favorit tamu digabung saat akun pertama kali login. Migration mencatat waktu pesanan selesai agar pengajuan retur dibatasi maksimal tujuh hari.
 
-```bash
-# Mengunduh dependensi
+Ongkir checkout dihitung oleh Edge Function `biteship-rates` dari kode pos gudang, kode pos tujuan, berat produk (gram), dan layanan kurir yang tersedia. Quote tervalidasi memuat metode pickup/drop-off. Setelah pembayaran terkonfirmasi dan admin mengemas pesanan, admin dapat membuat pengiriman memakai Biteship Order API dalam Testing Mode; webhook memperbarui status kurir dan resi. Biteship Testing tidak memicu pickup kurir sungguhan. Stok tersedia dan dipesan per SKU ukuran/warna; `products.stock` hanya merupakan total varian aktif.
+
+Project Supabase yang dikonfigurasi: `rqvsmcxykcmwzepaumzu`. Terapkan seluruh migration dalam urutan nama file melalui Supabase CLI atau SQL Editor. Migration varian terbaru wajib diterapkan sebelum versi aplikasi yang membacanya digunakan. Untuk CLI:
+
+```sh
+supabase login
+supabase link --project-ref rqvsmcxykcmwzepaumzu
+supabase db push
+```
+
+Migration `20261210010000_promotions_recent_views_realtime_admin.sql` membuat tabel `promotions`, `vouchers`, dan `recently_viewed_products`; menambahkan `profiles.role` yang hanya disinkronkan dari `admin_users`; menambahkan RLS admin produk/promosi/voucher; mendaftarkan tabel chat ke Supabase Realtime; dan mengganti validasi voucher checkout agar membaca konfigurasi voucher aktif di database. Migration `20261210013000_restrict_recent_views_rpc.sql` membatasi RPC riwayat produk ke pengguna terautentikasi. Voucher dan banner awal dimasukkan oleh migration. Setelah migration berhasil, jalankan isi `supabase/seed.sql` satu kali di SQL Editor untuk memasukkan katalog. Jangan mengulang seed tanpa menghapus katalog terlebih dahulu.
+
+Urutan seluruh migration SQL:
+
+1. `20261209220000_initial_schema.sql` — tabel inti, RLS, dan RPC dasar.
+2. `20261209230000_midtrans_snap.sql` — checkout, reservasi stok, dan rekonsiliasi Midtrans.
+3. `20261209233000_address_primary_rpc.sql` — pengelolaan alamat utama dan retur.
+4. `20261209234000_commerce_sync_operations.sql` — sinkronisasi cart/favorites dan operasi admin.
+5. `20261210001200_media_sync_storage.sql` — bucket serta kebijakan gambar/avatar.
+6. `20261210002400_order_payment_status.sql` — status pembayaran terpisah dari fulfillment.
+7. `20261210010000_promotions_recent_views_realtime_admin.sql` — promosi, voucher, riwayat, role admin, RLS, dan Realtime.
+8. `20261210013000_restrict_recent_views_rpc.sql` — membatasi RPC riwayat ke pengguna terautentikasi.
+9. `20261210020000_fullstack_notifications_shipping.sql` — notifikasi dan riwayat status pesanan, kategori/berat produk, kode pos alamat, kuota voucher, quote Biteship, read receipts/kartu produk chat, konfirmasi penerimaan, serta RPC checkout dan fulfillment terbaru.
+10. `20261210030000_variant_stock_biteship_automation.sql` — stok dan SKU varian, reservasi stok per varian, tabel pengiriman dan event webhook, RPC admin untuk stok/booking, trigger sinkronisasi stok agregat, dan preferensi tema.
+11. `20261210032000_seed_media_storage_paths.sql` — memperbarui path gambar produk, banner, serta item pesanan lama ke URL publik Supabase Storage.
+12. `20261210034000_biteship_rate_service_permissions.sql` — memberi Edge Function hak minimal service-role untuk membaca produk/varian dan menyimpan quote ongkir.
+13. `20261210035000_order_item_variant_insert_trigger.sql` — mengisi dan memvalidasi SKU aktif sebelum item pesanan dimasukkan, termasuk insert dari RPC checkout yang lebih lama.
+14. `20261210036000_public_reviews_read_access.sql` — memberikan hak baca kolom publik ulasan yang dipakai katalog kepada role `anon`, mengikuti policy RLS yang memang sudah mengizinkan ulasan dibaca publik.
+
+Atur `MIDTRANS_SERVER_KEY` Sandbox sebagai Edge Function secret di Supabase Dashboard (Project Settings → Edge Functions → Secrets). Nilai harus berawalan `SB-Mid-server-`; function menolak key live dan hanya memakai host Sandbox Midtrans. Jangan menaruh Server Key, `service_role`, atau secret key di aplikasi, file `.env` yang di-commit, maupun source control. Deploy Edge Functions:
+
+```sh
+supabase functions deploy create-snap-transaction
+supabase functions deploy sync-midtrans-status
+supabase functions deploy cancel-snap-transaction
+supabase functions deploy midtrans-notification
+supabase functions deploy refund-approved-return
+supabase functions deploy biteship-rates
+supabase functions deploy biteship-create-shipment
+supabase functions deploy biteship-webhook
+```
+
+Atur Payment Notification URL di dashboard Midtrans Sandbox ke:
+`https://rqvsmcxykcmwzepaumzu.supabase.co/functions/v1/midtrans-notification`
+
+Untuk konfirmasi email membuka aplikasi Android, tambahkan redirect URL berikut ke Supabase Dashboard → Authentication → URL Configuration → Redirect URLs:
+`id.tokokita.app://auth-callback`
+
+Jalankan aplikasi dengan URL dan publishable key Supabase (bukan secret):
+
+```sh
+flutter run \
+  --dart-define=SUPABASE_URL=https://rqvsmcxykcmwzepaumzu.supabase.co \
+  --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+```
+
+Atur `BITESHIP_API_KEY` dari **Biteship Testing Mode** dan pastikan nilainya berawalan `biteship_test.`. Function booking menolak API key live. Isi juga Edge Function secrets berikut dengan detail pickup gudang yang sesuai:
+
+- `BITESHIP_ORIGIN_POSTAL_CODE` — kode pos gudang 5 digit; samakan dengan asal yang digunakan untuk tarif.
+- `BITESHIP_ORIGIN_CONTACT_NAME`, `BITESHIP_ORIGIN_PHONE`, `BITESHIP_ORIGIN_ADDRESS`.
+- `BITESHIP_WEBHOOK_SECRET` — nilai acak kuat untuk mengautentikasi webhook.
+- `BITESHIP_COURIERS` opsional untuk membatasi kurir yang diminta.
+
+Tambahkan webhook pada dashboard Biteship **Testing Mode** untuk event `order.status`, `order.price`, dan `order.waybill_id`, dengan alamat:
+`https://rqvsmcxykcmwzepaumzu.supabase.co/functions/v1/biteship-webhook`
+
+Atur signature key/header `x-tokokita-biteship-secret` dan secret yang sama dengan `BITESHIP_WEBHOOK_SECRET`. Aktifkan retry webhook (disarankan 3 kali). Endpoint menerima ping verifikasi berbadan kosong dari Biteship. Jangan gunakan API key atau webhook live.
+
+Variabel yang perlu disiapkan:
+
+- Aplikasi Flutter: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`.
+- Supabase Edge Function secret: `MIDTRANS_SERVER_KEY` dari akun Midtrans **Sandbox**. Midtrans client key tidak digunakan oleh aplikasi ini.
+- Supabase Edge Function secrets Biteship Testing: `BITESHIP_API_KEY`, `BITESHIP_ORIGIN_POSTAL_CODE`, `BITESHIP_ORIGIN_CONTACT_NAME`, `BITESHIP_ORIGIN_PHONE`, `BITESHIP_ORIGIN_ADDRESS`, dan `BITESHIP_WEBHOOK_SECRET`; `BITESHIP_COURIERS` opsional.
+- `SUPABASE_URL`, `SUPABASE_ANON_KEY`, dan `SUPABASE_SERVICE_ROLE_KEY` untuk Edge Functions disediakan otomatis oleh Supabase; jangan menyalin service-role key ke aplikasi.
+
+Pembayaran GoPay/QRIS dan kartu dibuka melalui Snap Sandbox. Aplikasi tidak menandai pembayaran berhasil berdasarkan tombol pengguna: status diperbarui hanya setelah sinkronisasi status Midtrans atau webhook dengan signature valid. COD dicatat di Supabase tetapi penagihan tetap manual. Setelah admin mengemas pesanan, tombol pengiriman membuat booking Biteship Testing secara idempoten; status dan nomor resi disinkronkan lewat webhook.
+
+Setelah akun admin terdaftar dan diverifikasi di Supabase Auth, berikan akses hanya kepada akun yang ditunjuk dengan menambahkan UUID-nya ke `public.admin_users` melalui SQL Editor. Trigger akan menyinkronkan `profiles.role`; pengguna tidak dapat mengubah kolom role tersebut. Pemeriksaan akses tetap memakai `is_app_admin()`/`admin_users` dan RLS. Jangan memberi peran admin kepada seluruh pengguna. Panel kelola produk/banner/voucher tersedia dari inbox chat maupun operasional penjual.
+
+## Data lokal dan batas simulasi
+
+Tamu hanya dapat membaca katalog/promo; keranjang, favorit, riwayat dilihat, alamat, chat, notifikasi akun, dan pesanan memerlukan sesi Supabase. Saat login, versi aplikasi dapat mengimpor data keranjang/favorit/riwayat/alamat lokal lama sekali, lalu menyimpannya ke Supabase. Tampilan tema tersimpan di `profiles.theme_mode`. Pencarian foto membandingkan warna gambar di perangkat, bukan mengenali objek dengan AI. Gambar seed produk/banner telah diunggah ke bucket publik `product-images`; logo/asset untuk fixture offline masih menjadi bundle aplikasi. Admin juga dapat memakai URL Storage. Berbagi produk menyalin rincian karena URL publik belum tersedia.
+
+**Batas integrasi yang masih tersisa:** Modul demo lokal (`OrderStore`, `LocalChatStore`, dan data katalog fallback) masih ada untuk fixture/offline test, tetapi entry point menolak membuka aplikasi belanja tanpa konfigurasi Supabase dan jalur guest pada konfigurasi online tidak memakai penyimpanan bisnis lokal. FAQ/panduan bantuan dan daftar metode bayar juga masih berupa konten UI statis.
+
+Fixture offline/test masih memiliki ongkir simulasi Rp10.000 per pesanan; fixture tersebut bukan alur transaksi yang dapat dibuka dari entry point aplikasi. Untuk checkout online, tarif berasal dari quote Biteship; voucher bebas ongkir yang aktif dapat menghapus ongkir dan diskon lain dibatasi agar tidak melebihi subtotal. Klaim cashback, cicilan, Buy 1 Get 1, dan hadiah fisik tidak termasuk implementasi.
+
+Stok transaksi dikelola di Supabase: stok dicadangkan saat order dibuat, dilepas bila pembayaran ditolak/kedaluwarsa/dibatalkan, dan dikonsumsi saat pesanan dibayar atau COD dikonfirmasi. Midtrans Sandbox tidak memindahkan dana nyata. Refund penuh dapat diminta admin untuk metode pembayaran yang didukung Midtrans; metode pembayaran lain dan COD memerlukan pengembalian manual di luar aplikasi, lalu statusnya ditandai selesai oleh admin.
+
+Mode demo lokal di dalam beberapa widget hanya dipakai oleh test/offline fixture; `main()` tidak membuka aplikasi belanja tanpa Supabase publishable key. Midtrans tetap pada Sandbox (key `SB-Mid-server-` wajib) dan Biteship wajib memakai Testing Mode (`biteship_test.` wajib); Edge Functions menolak key live. Biteship Testing tidak memesan pickup kurir sungguhan. Checkout memerlukan akun Supabase dan alamat penerima dengan kode pos yang valid; guest checkout belum tersedia.
+
+## Menjalankan
+
+Persyaratan: Flutter SDK yang memenuhi versi di `pubspec.yaml` dan Android SDK untuk menjalankan aplikasi Android.
+
+```sh
 flutter pub get
-
-# Memeriksa perangkat yang terhubung
-flutter devices
-
-# Menjalankan aplikasi dalam mode debug
-flutter run
+flutter run --dart-define=SUPABASE_URL=https://rqvsmcxykcmwzepaumzu.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 ```
 
-## Membangun Berkas APK Debug
+## Pemeriksaan
 
-Untuk menghasilkan berkas APK debug secara mandiri, jalankan:
-
-```bash
-flutter build apk --debug
+```sh
+flutter analyze
+flutter test
 ```
 
-Berkas keluaran akan tersedia di:
-```text
-build/app/outputs/flutter-apk/app-debug.apk
+## Build Android
+
+```sh
+flutter build appbundle --release --dart-define=SUPABASE_URL=https://rqvsmcxykcmwzepaumzu.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 ```
 
-## Struktur Proyek
+File AAB dibuat di `build/app/outputs/bundle/release/app-release.aab`. Build ini memakai konfigurasi signing debug untuk pengujian lokal. Siapkan upload key sebelum distribusi ke Google Play.
 
-```text
-TokoKita/
-├── android/                   # Konfigurasi native Android & Splash
-├── assets/
-│   └── images/                # Aset gambar lokal produk & logo
-├── lib/
-│   ├── data/
-│   │   └── product_data.dart  # Sumber data katalog produk
-│   ├── models/
-│   │   └── product.dart       # Model data produk
-│   ├── screens/               # Kumpulan layar aplikasi
-│   ├── theme/                 # Token desain warna, tipografi, dan tema
-│   ├── widgets/               # Komponen UI modular (BounceButton, Card, dll)
-│   └── main.dart              # Titik masuk utama aplikasi
-├── pubspec.yaml               # Konfigurasi dependensi dan aset
-└── analysis_options.yaml      # Aturan analisis statis kode
-```
+## Struktur
 
-## Catatan Pengembangan
-
-- Seluruh data produk dikelola secara lokal pada `lib/data/product_data.dart`.
-- Tipografi utama menggunakan **Plus Jakarta Sans** untuk judul/harga dan **Roboto** untuk teks isi (*body*).
-- Desain tombol interaktif telah dilengkapi efek pantulan taktil (*BounceButton*) untuk kenyamanan navigasi pengguna.
+- `lib/data`: integrasi Supabase, penyimpanan domain, dan fitur lokal pendukung
+- `lib/models`: model data
+- `lib/screens`: layar aplikasi
+- `lib/theme`: warna, tipografi, dan tema
+- `lib/widgets`: komponen antarmuka bersama
+- `assets/images`: gambar produk, kategori, banner, dan logo
+- `assets/fonts`: font Plus Jakarta Sans dan lisensi OFL
+- `supabase/migrations`: skema dan kebijakan backend
+- `supabase/functions`: Edge Functions pembayaran dan pengiriman
+- `test`: pengujian widget dan fitur

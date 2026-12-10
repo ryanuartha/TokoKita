@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 class Product {
+  static const pendingImageAsset = '';
+
   const Product({
     required this.id,
     required this.name,
@@ -11,10 +15,12 @@ class Product {
     this.rating = 4.8,
     this.reviewCount = 50,
     this.soldCount = 100,
+    this.initialStock = 10,
     this.badge,
     this.isFavorite = false,
-    this.availableSizes = const ['S', 'M', 'L', 'XL'],
-    this.availableColors = const ['Hitam', 'Putih', 'Navy', 'Abu-abu'],
+    this.availableSizes = const [],
+    this.availableColors = const [],
+    this.variantStocks = const {},
   });
 
   final String id;
@@ -28,12 +34,22 @@ class Product {
   final double rating;
   final int reviewCount;
   final int soldCount;
+  final int initialStock;
   final String? badge;
   final bool isFavorite;
   final List<String> availableSizes;
   final List<String> availableColors;
+  final Map<String, int> variantStocks;
+
+  static String variantStockKey(String size, String color) =>
+      jsonEncode([size, color]);
+
+  int variantStockFor(String size, String color, {int fallback = 0}) =>
+      variantStocks[variantStockKey(size, color)] ?? fallback;
 
   String get formattedPrice => _formatRupiah(price);
+
+  bool get hasPendingImage => imageAsset.isEmpty;
 
   String? get formattedOriginalPrice =>
       originalPrice != null ? _formatRupiah(originalPrice!) : null;

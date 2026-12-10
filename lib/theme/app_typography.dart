@@ -1,86 +1,126 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'app_colors.dart';
 
-/// Skala Tipografi Berdasarkan PRD Section 3B
-/// Font Utama (Heading & Price): Plus Jakarta Sans / Montserrat
-/// Font Sekunder (Body & UI): Roboto
 class AppTypography {
   AppTypography._();
 
-  // Heading-1: Plus Jakarta Sans Bold (700) 20px / 28px
-  static const TextStyle heading1 = TextStyle(
-    fontFamily: 'PlusJakartaSans',
+  static const String fontFamily = 'PlusJakartaSans';
+
+  static TextStyle get heading1 => TextStyle(
+    fontFamily: fontFamily,
     color: AppColors.textPrimary,
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: FontWeight.w700,
     height: 1.4,
-    letterSpacing: -0.3,
   );
 
-  static const TextStyle heroTitle = heading1;
-  static const TextStyle screenTitle = heading1;
+  static TextStyle get heroTitle => heading1;
+  static TextStyle get screenTitle => heading1;
+  static TextStyle get appBarTitle => sectionTitle;
 
-  // Section Title
-  static const TextStyle sectionTitle = TextStyle(
-    fontFamily: 'PlusJakartaSans',
+  static TextStyle get sectionTitle => TextStyle(
+    fontFamily: fontFamily,
     color: AppColors.textPrimary,
     fontSize: 16,
     fontWeight: FontWeight.w700,
-    letterSpacing: -0.2,
   );
 
-  // Price-Tag: Plus Jakarta Sans SemiBold (600) 16px / 22px
-  static const TextStyle priceTag = TextStyle(
-    fontFamily: 'PlusJakartaSans',
-    color: AppColors.primary,
+  static TextStyle get priceTag => TextStyle(
+    fontFamily: fontFamily,
+    color: AppColors.priceText,
     fontSize: 16,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w700,
     height: 1.37,
   );
 
-  static const TextStyle price = priceTag;
-  static const TextStyle discountPrice = priceTag;
+  static TextStyle get price => priceTag;
+  static TextStyle get discountPrice => priceTag;
 
-  // Body-Regular: Roboto Regular (400) 14px / 20px
-  static const TextStyle bodyRegular = TextStyle(
-    fontFamily: 'Roboto',
+  static TextStyle get bodyRegular => TextStyle(
+    fontFamily: fontFamily,
     color: AppColors.textPrimary,
     fontSize: 14,
     fontWeight: FontWeight.w400,
     height: 1.42,
   );
 
-  static const TextStyle body = bodyRegular;
-  static const TextStyle cardTitle = TextStyle(
-    fontFamily: 'Roboto',
+  static TextStyle get body => bodyRegular;
+
+  static TextStyle get authHeading => TextStyle(
+    fontFamily: fontFamily,
     color: AppColors.textPrimary,
-    fontSize: 14,
+    fontSize: 18,
+    fontWeight: FontWeight.w700,
+  );
+
+  static TextStyle get authSupporting => TextStyle(
+    fontFamily: fontFamily,
+    color: AppColors.textSecondaryHighContrast,
+    fontSize: 12,
+    height: 1.4,
+  );
+
+  static TextStyle get authFieldLabel => TextStyle(
+    fontFamily: fontFamily,
+    color: AppColors.textPrimary,
+    fontSize: 12,
     fontWeight: FontWeight.w500,
+  );
+
+  static const TextStyle authButtonLabel = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 12,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0.3,
+  );
+
+  static TextStyle get authLink => TextStyle(
+    fontFamily: fontFamily,
+    color: AppColors.primaryText,
+    fontSize: 12,
+    fontWeight: FontWeight.w700,
+  );
+
+  static TextStyle get authSecondary => TextStyle(
+    fontFamily: fontFamily,
+    color: AppColors.textSecondaryHighContrast,
+    fontSize: 12,
+  );
+
+  static TextStyle get authFootnote => TextStyle(
+    fontFamily: fontFamily,
+    color: AppColors.textSecondaryHighContrast,
+    fontSize: 10,
+  );
+
+  static TextStyle get cardTitle => TextStyle(
+    fontFamily: fontFamily,
+    color: AppColors.textPrimary,
+    fontSize: 12,
+    fontWeight: FontWeight.w600,
     height: 1.3,
   );
 
-  // Subtitle Metadata
-  static const TextStyle subtitle = TextStyle(
-    fontFamily: 'Roboto',
+  static TextStyle get subtitle => TextStyle(
+    fontFamily: fontFamily,
     color: AppColors.textSecondary,
     fontSize: 12,
-    fontWeight: FontWeight.w400,
+    fontWeight: FontWeight.w500,
   );
 
-  // Caption-Badge: Roboto Medium (500) 11px / 14px
-  static const TextStyle captionBadge = TextStyle(
-    fontFamily: 'Roboto',
-    color: Colors.white,
-    fontSize: 11,
+  static TextStyle get captionBadge => TextStyle(
+    fontFamily: fontFamily,
+    color: AppColors.textPrimary,
+    fontSize: 10,
     fontWeight: FontWeight.w500,
     height: 1.27,
   );
 
-  static const TextStyle badge = captionBadge;
-  static const TextStyle originalPrice = TextStyle(
-    fontFamily: 'Roboto',
+  static TextStyle get badge => captionBadge;
+  static TextStyle get originalPrice => TextStyle(
+    fontFamily: fontFamily,
     color: AppColors.textSecondary,
-    fontSize: 11,
-    decoration: TextDecoration.lineThrough,
+    fontSize: 12,
   );
 }

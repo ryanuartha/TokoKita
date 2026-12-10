@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application")
-    // Flutter Gradle Plugin diterapkan setelah Android Gradle Plugin.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
@@ -24,14 +23,18 @@ android {
 
     buildTypes {
         release {
-            // Menggunakan debug signing agar build release lokal dapat diuji.
-            // Atur upload key sendiri sebelum publikasi ke Play Store.
             signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
+    applicationVariants.all {
+        outputs.all {
+            val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
+            output.outputFileName = "TokoKita.apk"
         }
     }
 }
 
-// Menyamakan target kompilasi Kotlin dengan Java, yaitu JVM 17.
 kotlin {
     compilerOptions {
         jvmTarget.set(

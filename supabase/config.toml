@@ -1,0 +1,29 @@
+project_id = "tokokita"
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[functions.create-snap-transaction]
+verify_jwt = true
+
+[functions.sync-midtrans-status]
+verify_jwt = true
+
+[functions.cancel-snap-transaction]
+verify_jwt = true
+
+[functions.midtrans-notification]
+verify_jwt = false
+
+[functions.refund-approved-return]
+verify_jwt = true
+
+[functions.biteship-rates]
+verify_jwt = true
+
+[functions.biteship-create-shipment]
+verify_jwt = true
+
+[functions.biteship-webhook]
+verify_jwt = false

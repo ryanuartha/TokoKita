@@ -10,7 +10,15 @@ build/
 .vscode/
 *.iml
 android/.gradle/
+android/.kotlin/
 android/local.properties
 android/key.properties
 android/app/*.jks
 ios/Flutter/Generated.xcconfig
+.env
+.env.*
+!.env.example
+supabase/functions/.env
+supabase/.temp/
+# Widget Preview related
+.widget_preview/

@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_motion.dart';
 
 class SliderIconIndicator extends StatelessWidget {
   const SliderIconIndicator({
@@ -33,34 +34,44 @@ class SliderIconIndicator extends StatelessWidget {
 
         if (isActive) {
           size = 18.0;
-          bgColor = isInsideBanner ? Colors.white : AppColors.primary;
-          iconColor = isInsideBanner ? AppColors.primary : Colors.white;
+          bgColor = isInsideBanner ? AppColors.cardSurface : AppColors.primary;
+          iconColor = isInsideBanner
+              ? AppColors.primary
+              : AppColors.primaryForeground;
         } else {
           size = 6.0;
           if (distance == 1) {
             bgColor = isInsideBanner
-                ? Colors.white.withValues(alpha: 0.5)
-                : const Color(0xFFCCCCCC);
+                ? AppColors.textPrimary.withValues(alpha: 0.5)
+                : AppColors.border;
           } else {
             bgColor = isInsideBanner
-                ? Colors.white.withValues(alpha: 0.25)
-                : const Color(0xFFE0E0E0);
+                ? AppColors.textPrimary.withValues(alpha: 0.25)
+                : AppColors.border;
           }
           iconColor = Colors.transparent;
         }
 
-        return GestureDetector(
-          onTap: onTap != null ? () => onTap!(index) : null,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 250),
-            curve: Curves.easeInOut,
-            width: size,
-            height: size,
-            margin: const EdgeInsets.symmetric(horizontal: 4.0),
-            decoration: BoxDecoration(color: bgColor, shape: BoxShape.circle),
-            child: isActive
-                ? Center(child: Icon(activeIcon, size: 12.0, color: iconColor))
-                : null,
+        return Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: onTap != null ? () => onTap!(index) : null,
+            customBorder: const CircleBorder(),
+            splashColor: Theme.of(context).colorScheme.onSurface
+                .withValues(alpha: 0.08),
+            child: AnimatedContainer(
+              duration: AppMotion.duration(context, AppMotion.bannerTransition),
+              curve: AppMotion.stateChangeCurve,
+              width: size,
+              height: size,
+              margin: const EdgeInsets.symmetric(horizontal: 4.0),
+              decoration: BoxDecoration(color: bgColor, shape: BoxShape.circle),
+              child: isActive
+                  ? Center(
+                      child: Icon(activeIcon, size: 12.0, color: iconColor),
+                    )
+                  : null,
+            ),
           ),
         );
       }),

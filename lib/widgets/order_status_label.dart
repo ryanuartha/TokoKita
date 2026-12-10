@@ -1,0 +1,32 @@
+String orderStatusLabel(String status) {
+  const labels = {
+    'Menunggu Pembayaran (Simulasi)': 'Menunggu pembayaran',
+    'Pembayaran Gagal (Simulasi)': 'Pembayaran gagal',
+    'Pembayaran Kedaluwarsa (Simulasi)': 'Pembayaran kedaluwarsa',
+    'Sedang Dikemas (Simulasi)': 'Sedang dikemas',
+    'Sedang Dikirim (Simulasi)': 'Sedang dikirim',
+    'Selesai (Simulasi)': 'Selesai',
+    'Dibatalkan (Simulasi)': 'Dibatalkan',
+    'Menunggu Peninjauan (Simulasi)': 'Menunggu peninjauan',
+    'Disetujui (Simulasi)': 'Disetujui',
+    'Ditolak (Simulasi)': 'Ditolak',
+    'Barang Diterima (Simulasi)': 'Barang diterima',
+    'Refund Selesai (Simulasi)': 'Pengembalian dana selesai',
+    'Menunggu Pembayaran': 'Menunggu pembayaran',
+    'Belum Bayar': 'Menunggu pembayaran',
+    'Pembayaran Gagal': 'Pembayaran gagal',
+    'Pembayaran Kedaluwarsa': 'Pembayaran kedaluwarsa',
+    'Kedaluwarsa': 'Pembayaran kedaluwarsa',
+    'Pembayaran Ditolak': 'Pembayaran ditolak',
+    'Dikemas': 'Sedang dikemas',
+    'Sedang Dikemas': 'Sedang dikemas',
+    'Sedang Dikirim': 'Sedang dikirim',
+    'Perlu Penanganan': 'Perlu penanganan manual',
+    'Menunggu Peninjauan': 'Menunggu peninjauan',
+    'Menunggu Tinjauan': 'Menunggu peninjauan',
+    'Disetujui (Menunggu Refund)': 'Disetujui, menunggu refund',
+    'Refund Selesai': 'Refund selesai',
+    'Barang Diterima': 'Barang diterima',
+  };
+  return labels[status] ?? status.replaceAll(' (Simulasi)', '');
+}

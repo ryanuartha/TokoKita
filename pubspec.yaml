@@ -1,18 +1,27 @@
 name: tokokita
 description: Aplikasi katalog produk TokoKita berbasis Flutter.
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
-  sdk: '>=3.10.0 <4.0.0'
-  flutter: '>=3.38.0'
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
 
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.8
-  google_fonts: ^8.2.1
-  flutter_svg: ^2.0.17
+  shared_preferences: ^2.3.5
+  image_picker: ^1.1.2
+  image_cropper: ^14.0.0
+  path_provider: ^2.1.5
+  material_ui: ^1.11.1
+  url_launcher: ^6.3.3
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
+  geolocator: ^14.1.2
+  share_plus: ^13.3.1
+  flutter_svg: ^2.5.1
+  supabase_flutter: ^2.18.4
 
 dev_dependencies:
   flutter_test:
@@ -23,7 +32,16 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/images/logo.png
-    - assets/images/logo_white.png
-    - assets/images/logo.svg
     - assets/images/
+
+  fonts:
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700

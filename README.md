@@ -11,9 +11,6 @@ TokoKita/
 └── README.md
 ```
 
-Petunjuk khusus ada di [Front-End/README.md](Front-End/README.md) dan
-[Back-End/README.md](Back-End/README.md).
-
 ## Fitur
 
 - Supabase Auth untuk sesi akun, pendaftaran, masuk, dan pemulihan kata sandi; nama, telepon, serta foto profil akun disimpan di Supabase.
@@ -64,6 +61,10 @@ Urutan seluruh migration SQL:
 13. `20261210035000_order_item_variant_insert_trigger.sql` — mengisi dan memvalidasi SKU aktif sebelum item pesanan dimasukkan, termasuk insert dari RPC checkout yang lebih lama.
 14. `20261210036000_public_reviews_read_access.sql` — memberikan hak baca kolom publik ulasan yang dipakai katalog kepada role `anon`, mengikuti policy RLS yang memang sudah mengizinkan ulasan dibaca publik.
 
+Migration ulasan tersebut sudah diterapkan melalui SQL Editor. Karena penerapan
+manual tidak tercatat dalam riwayat migration CLI, `supabase db push` dapat
+menampilkannya sebagai pending; perintah grant ini idempoten.
+
 Atur `MIDTRANS_SERVER_KEY` Sandbox sebagai Edge Function secret di Supabase Dashboard (Project Settings → Edge Functions → Secrets). Nilai harus berawalan `SB-Mid-server-`; function menolak key live dan hanya memakai host Sandbox Midtrans. Jangan menaruh Server Key, `service_role`, atau secret key di aplikasi, file `.env` yang di-commit, maupun source control. Deploy Edge Functions:
 
 ```sh
@@ -83,15 +84,6 @@ Atur Payment Notification URL di dashboard Midtrans Sandbox ke:
 
 Untuk konfirmasi email membuka aplikasi Android, tambahkan redirect URL berikut ke Supabase Dashboard → Authentication → URL Configuration → Redirect URLs:
 `id.tokokita.app://auth-callback`
-
-Jalankan aplikasi dengan URL dan publishable key Supabase (bukan secret):
-
-```sh
-cd Front-End
-flutter run \
-  --dart-define=SUPABASE_URL=https://rqvsmcxykcmwzepaumzu.supabase.co \
-  --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
-```
 
 Atur `BITESHIP_API_KEY` dari **Biteship Testing Mode** dan pastikan nilainya berawalan `biteship_test.`. Function booking menolak API key live. Isi juga Edge Function secrets berikut dengan detail pickup gudang yang sesuai:
 
@@ -132,15 +124,25 @@ Mode demo lokal di dalam beberapa widget hanya dipakai oleh test/offline fixture
 
 Persyaratan: Flutter SDK yang memenuhi versi di `Front-End/pubspec.yaml` dan Android SDK untuk menjalankan aplikasi Android.
 
+Salin template konfigurasi lokal dan isi dengan URL serta publishable key
+Supabase. File konfigurasi lokal sudah dikecualikan oleh `.gitignore`.
+
+```powershell
+Copy-Item Front-End/config/local.example.json Front-End/config/local.json
+```
+
+Jalankan dari folder `Front-End`:
+
 ```sh
 cd Front-End
 flutter pub get
-flutter run --dart-define=SUPABASE_URL=https://rqvsmcxykcmwzepaumzu.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+flutter run --dart-define-from-file=config/local.json
 ```
 
 ## Pemeriksaan
 
 ```sh
+cd Front-End
 flutter analyze
 flutter test
 ```
@@ -149,7 +151,7 @@ flutter test
 
 ```sh
 cd Front-End
-flutter build appbundle --release --dart-define=SUPABASE_URL=https://rqvsmcxykcmwzepaumzu.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+flutter build appbundle --release --dart-define-from-file=config/local.json
 ```
 
 File AAB dibuat di `Front-End/build/app/outputs/bundle/release/app-release.aab`. Build ini memakai konfigurasi signing debug untuk pengujian lokal. Siapkan upload key sebelum distribusi ke Google Play.

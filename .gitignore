@@ -11,14 +11,17 @@ build/
 *.iml
 android/.gradle/
 android/.kotlin/
-android/local.properties
-android/key.properties
-android/app/*.jks
+**/.gradle/
+**/.kotlin/
+**/local.properties
+**/key.properties
+**/*.jks
 ios/Flutter/Generated.xcconfig
 .env
 .env.*
 !.env.example
-supabase/functions/.env
-supabase/.temp/
+**/supabase/functions/.env
+**/supabase/.temp/
+Front-End/config/local.json
 # Widget Preview related
 .widget_preview/

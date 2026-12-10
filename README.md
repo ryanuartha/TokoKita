@@ -2,6 +2,18 @@
 
 Aplikasi katalog dan belanja berbasis Flutter dengan antarmuka Material 3. Aplikasi mencakup beranda, pencarian dan kategori produk, detail produk, favorit, keranjang, checkout, profil, riwayat pesanan, pelacakan, serta pusat bantuan.
 
+## Struktur repository
+
+```text
+TokoKita/
+├── Front-End/   # Aplikasi Flutter
+├── Back-End/    # Supabase migrations dan Edge Functions
+└── README.md
+```
+
+Petunjuk khusus ada di [Front-End/README.md](Front-End/README.md) dan
+[Back-End/README.md](Back-End/README.md).
+
 ## Fitur
 
 - Supabase Auth untuk sesi akun, pendaftaran, masuk, dan pemulihan kata sandi; nama, telepon, serta foto profil akun disimpan di Supabase.
@@ -27,12 +39,13 @@ Ongkir checkout dihitung oleh Edge Function `biteship-rates` dari kode pos gudan
 Project Supabase yang dikonfigurasi: `rqvsmcxykcmwzepaumzu`. Terapkan seluruh migration dalam urutan nama file melalui Supabase CLI atau SQL Editor. Migration varian terbaru wajib diterapkan sebelum versi aplikasi yang membacanya digunakan. Untuk CLI:
 
 ```sh
+cd Back-End
 supabase login
 supabase link --project-ref rqvsmcxykcmwzepaumzu
 supabase db push
 ```
 
-Migration `20261210010000_promotions_recent_views_realtime_admin.sql` membuat tabel `promotions`, `vouchers`, dan `recently_viewed_products`; menambahkan `profiles.role` yang hanya disinkronkan dari `admin_users`; menambahkan RLS admin produk/promosi/voucher; mendaftarkan tabel chat ke Supabase Realtime; dan mengganti validasi voucher checkout agar membaca konfigurasi voucher aktif di database. Migration `20261210013000_restrict_recent_views_rpc.sql` membatasi RPC riwayat produk ke pengguna terautentikasi. Voucher dan banner awal dimasukkan oleh migration. Setelah migration berhasil, jalankan isi `supabase/seed.sql` satu kali di SQL Editor untuk memasukkan katalog. Jangan mengulang seed tanpa menghapus katalog terlebih dahulu.
+Migration `20261210010000_promotions_recent_views_realtime_admin.sql` membuat tabel `promotions`, `vouchers`, dan `recently_viewed_products`; menambahkan `profiles.role` yang hanya disinkronkan dari `admin_users`; menambahkan RLS admin produk/promosi/voucher; mendaftarkan tabel chat ke Supabase Realtime; dan mengganti validasi voucher checkout agar membaca konfigurasi voucher aktif di database. Migration `20261210013000_restrict_recent_views_rpc.sql` membatasi RPC riwayat produk ke pengguna terautentikasi. Voucher dan banner awal dimasukkan oleh migration. Setelah migration berhasil, jalankan isi `Back-End/supabase/seed.sql` satu kali di SQL Editor untuk memasukkan katalog. Jangan mengulang seed tanpa menghapus katalog terlebih dahulu.
 
 Urutan seluruh migration SQL:
 
@@ -54,6 +67,7 @@ Urutan seluruh migration SQL:
 Atur `MIDTRANS_SERVER_KEY` Sandbox sebagai Edge Function secret di Supabase Dashboard (Project Settings → Edge Functions → Secrets). Nilai harus berawalan `SB-Mid-server-`; function menolak key live dan hanya memakai host Sandbox Midtrans. Jangan menaruh Server Key, `service_role`, atau secret key di aplikasi, file `.env` yang di-commit, maupun source control. Deploy Edge Functions:
 
 ```sh
+cd Back-End
 supabase functions deploy create-snap-transaction
 supabase functions deploy sync-midtrans-status
 supabase functions deploy cancel-snap-transaction
@@ -73,6 +87,7 @@ Untuk konfirmasi email membuka aplikasi Android, tambahkan redirect URL berikut 
 Jalankan aplikasi dengan URL dan publishable key Supabase (bukan secret):
 
 ```sh
+cd Front-End
 flutter run \
   --dart-define=SUPABASE_URL=https://rqvsmcxykcmwzepaumzu.supabase.co \
   --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
@@ -115,9 +130,10 @@ Mode demo lokal di dalam beberapa widget hanya dipakai oleh test/offline fixture
 
 ## Menjalankan
 
-Persyaratan: Flutter SDK yang memenuhi versi di `pubspec.yaml` dan Android SDK untuk menjalankan aplikasi Android.
+Persyaratan: Flutter SDK yang memenuhi versi di `Front-End/pubspec.yaml` dan Android SDK untuk menjalankan aplikasi Android.
 
 ```sh
+cd Front-End
 flutter pub get
 flutter run --dart-define=SUPABASE_URL=https://rqvsmcxykcmwzepaumzu.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 ```
@@ -132,20 +148,20 @@ flutter test
 ## Build Android
 
 ```sh
+cd Front-End
 flutter build appbundle --release --dart-define=SUPABASE_URL=https://rqvsmcxykcmwzepaumzu.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 ```
 
-File AAB dibuat di `build/app/outputs/bundle/release/app-release.aab`. Build ini memakai konfigurasi signing debug untuk pengujian lokal. Siapkan upload key sebelum distribusi ke Google Play.
+File AAB dibuat di `Front-End/build/app/outputs/bundle/release/app-release.aab`. Build ini memakai konfigurasi signing debug untuk pengujian lokal. Siapkan upload key sebelum distribusi ke Google Play.
 
 ## Struktur
 
-- `lib/data`: integrasi Supabase, penyimpanan domain, dan fitur lokal pendukung
-- `lib/models`: model data
-- `lib/screens`: layar aplikasi
-- `lib/theme`: warna, tipografi, dan tema
-- `lib/widgets`: komponen antarmuka bersama
-- `assets/images`: gambar produk, kategori, banner, dan logo
-- `assets/fonts`: font Plus Jakarta Sans dan lisensi OFL
-- `supabase/migrations`: skema dan kebijakan backend
-- `supabase/functions`: Edge Functions pembayaran dan pengiriman
-- `test`: pengujian widget dan fitur
+- `Front-End/lib/data`: integrasi Supabase dan penyimpanan domain
+- `Front-End/lib/models`: model data
+- `Front-End/lib/screens`: layar aplikasi
+- `Front-End/lib/theme`: warna, tipografi, dan tema
+- `Front-End/lib/widgets`: komponen antarmuka bersama
+- `Front-End/assets`: gambar dan font
+- `Back-End/supabase/migrations`: skema dan kebijakan backend
+- `Back-End/supabase/functions`: Edge Functions pembayaran dan pengiriman
+- `Front-End/test`: pengujian widget dan fitur

@@ -61,6 +61,9 @@ class AppColors {
   static const Color darkShippingIcon = Color(0xFF2ED5B3);
   static Color get freeShippingIcon =>
       _themeColor(lightShippingIcon, darkShippingIcon);
+  static Color get freeShippingSurface => _isDarkMode
+      ? darkSuccessSurface.withValues(alpha: 0.45)
+      : lightSuccessText.withValues(alpha: 0.10);
   static const Color lightVoucherIcon = Color(0xFF67428C);
   static const Color darkVoucherIcon = Color(0xFFD7C5EF);
   static Color get storeVoucherIcon =>

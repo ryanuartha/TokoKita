@@ -987,7 +987,7 @@ void main() {
         matching: find.byIcon(Icons.star_rounded),
       ),
     );
-    expect(ratingStar.size, 16);
+    expect(ratingStar.size, 13);
     expect(
       tester.getCenter(ratingText).dy,
       closeTo(
@@ -3552,6 +3552,7 @@ void main() {
           ),
         );
         expect(originalPrice.style?.decoration, TextDecoration.lineThrough);
+        expect(originalPrice.style?.fontSize, 11);
         expect(
           originalPrice.style?.decorationColor,
           AppColors.textSecondaryHighContrast,

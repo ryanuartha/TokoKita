@@ -138,6 +138,7 @@ class _ProductCardGridState extends State<ProductCardGrid> {
                                 overflow: TextOverflow.ellipsis,
                                 style: AppTypography.originalPrice.copyWith(
                                   color: AppColors.textSecondaryHighContrast,
+                                  fontSize: 11,
                                 ),
                                 lineColor: AppColors.textSecondaryHighContrast,
                               ),
@@ -150,35 +151,32 @@ class _ProductCardGridState extends State<ProductCardGrid> {
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.successSurface.withValues(
-                              alpha: 0.12,
-                            ),
+                            color: AppColors.freeShippingSurface,
                             borderRadius: BorderRadius.circular(AppRadii.badge),
                           ),
-                          child: Transform.translate(
-                            offset: const Offset(0, 1),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.local_shipping_outlined,
-                                  color: AppColors.freeShippingIcon,
-                                  size: 14,
-                                ),
-                                const SizedBox(width: 4),
-                                Flexible(
-                                  child: Text(
-                                    'Bebas ongkir',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: AppTypography.subtitle.copyWith(
-                                      color: AppColors.successText,
-                                      fontWeight: FontWeight.w500,
-                                    ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.local_shipping_outlined,
+                                color: AppColors.freeShippingIcon,
+                                size: 13,
+                              ),
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: Text(
+                                  'Bebas ongkir',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTypography.subtitle.copyWith(
+                                    color: AppColors.successText,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w500,
                                   ),
                                 ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
                         ),
                         const SizedBox(height: 2),

@@ -57,6 +57,11 @@ class ProductRatingSummary extends StatelessWidget {
       color: AppColors.textSecondaryHighContrast,
       fontSize: 11,
     );
+    final ratingStyle = AppTypography.subtitle.copyWith(
+      color: AppColors.textPrimary,
+      fontSize: 11,
+      fontWeight: FontWeight.w700,
+    );
 
     return FittedBox(
       alignment: Alignment.centerLeft,
@@ -66,15 +71,9 @@ class ProductRatingSummary extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           if (reviewCount > 0) ...[
-            Icon(Icons.star_rounded, color: starColor, size: 16),
+            Icon(Icons.star_rounded, color: starColor, size: 13),
             const SizedBox(width: 2),
-            Text(
-              rating.toStringAsFixed(1),
-              style: AppTypography.subtitle.copyWith(
-                color: AppColors.textPrimary,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
+            Text(rating.toStringAsFixed(1), style: ratingStyle),
             const SizedBox(width: 3),
             Text('($reviewCount ulasan)', style: detailStyle),
           ] else

@@ -74,11 +74,13 @@ class ProductDashboard extends StatefulWidget {
     required this.userName,
     this.userEmail = 'ravel@tokokita.id',
     this.isGuest = false,
+    this.initialProductId,
   });
 
   final String userName;
   final String userEmail;
   final bool isGuest;
+  final String? initialProductId;
 
   @override
   State<ProductDashboard> createState() => _ProductDashboardState();
@@ -187,9 +189,24 @@ class _ProductDashboardState extends State<ProductDashboard>
     _localProductStateLoad = _loadLocalProductState();
     _subscribeToBackendUpdates();
     unawaited(_loadRemotePromotions());
-    unawaited(_loadRemoteCatalog().then((_) => _loadLocalOrders()));
+    unawaited(
+      _loadRemoteCatalog().then((loaded) async {
+        await _loadLocalOrders();
+        if (loaded) await _openInitialProduct();
+      }),
+    );
     _startCountdownTimer();
     _startPromoTimer();
+  }
+
+  Future<void> _openInitialProduct() async {
+    final productId = widget.initialProductId;
+    if (productId == null || productId.isEmpty) return;
+    await _localProductStateLoad;
+    if (!mounted) return;
+    final product = _catalogProducts.where((item) => item.id == productId);
+    if (product.isEmpty) return;
+    await _openProductDetail(product.first);
   }
 
   void _subscribeToBackendUpdates() {

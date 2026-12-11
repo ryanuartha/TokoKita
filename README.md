@@ -15,7 +15,7 @@ TokoKita/
 
 - Supabase Auth untuk sesi akun, pendaftaran, masuk, dan pemulihan kata sandi; nama, telepon, serta foto profil akun disimpan di Supabase.
 - Pencarian teks, pencarian foto lokal berdasarkan kemiripan warna, filter kategori/harga/rating/stok, urutan produk, promo, dan produk favorit.
-- Berbagi detail produk melalui menu berbagi perangkat, WhatsApp, atau clipboard. Tautan halaman produk belum tersedia.
+- Berbagi produk melalui tautan publik yang membuka halaman produk di aplikasi, WhatsApp, atau clipboard.
 - Keranjang, favorit, riwayat dilihat, alamat, profil, dan preferensi tema tersimpan di Supabase per akun. Tamu dapat menjelajah katalog, tetapi harus masuk untuk menyimpan data atau membuat pesanan; data lokal lama hanya diimpor sekali saat login.
 - Katalog aktif dibaca dari Supabase untuk pelanggan masuk maupun tamu saat backend dikonfigurasi; gambar produk mendukung aset aplikasi dan URL Storage publik.
 - Checkout dengan ongkir Biteship yang divalidasi server, voucher, reservasi stok Supabase, dan pembayaran Midtrans Snap Sandbox.
@@ -23,10 +23,12 @@ TokoKita/
 - Chat Supabase pelanggan/admin memakai Realtime; tamu harus masuk sebelum membuka chat.
 - Banner promo dan voucher checkout dikelola di Supabase; diskon, minimum belanja, masa aktif, dan metode bayar divalidasi server.
 - Riwayat pesanan dari server, termasuk ulasan pembelian terverifikasi, rating produk, dan pengajuan retur untuk pesanan selesai.
+- Ulasan pembelian terverifikasi dapat memuat maksimal tiga foto produk yang disimpan pada bucket publik dengan aturan unggah terbatas kepada pemilik akun.
 - Operasional admin untuk produk, stok per varian/SKU, kategori, berat produk, banner, kuota voucher, pesanan, chat, pengiriman Biteship Testing, retur, dan refund Midtrans Sandbox yang didukung.
 - Dashboard penjual untuk pendapatan, pesanan, retur, refund, stok minimum, dan tren tujuh hari.
 - Pengaturan toko, kebijakan privasi, syarat layanan, kebijakan retur, FAQ dinamis, riwayat stok, audit admin, dan ekspor pesanan CSV.
 - Permintaan penghapusan akun yang ditinjau admin; akun dengan riwayat pesanan tidak dapat dihapus agar catatan transaksi tetap tersedia.
+- Pemantauan error aplikasi yang menyimpan jenis error dan lokasi sumber tanpa mencatat isi pesan atau data pribadi.
 - Tipografi Plus Jakarta Sans lokal dengan bobot Regular 400, Medium 500, SemiBold 600, dan Bold 700 pada kedua tema.
 - Tema terang dan gelap.
 
@@ -64,6 +66,7 @@ Urutan seluruh migration SQL:
 13. `20261210035000_order_item_variant_insert_trigger.sql` — mengisi dan memvalidasi SKU aktif sebelum item pesanan dimasukkan, termasuk insert dari RPC checkout yang lebih lama.
 14. `20261210036000_public_reviews_read_access.sql` — memberikan hak baca kolom publik ulasan yang dipakai katalog kepada role `anon`, mengikuti policy RLS yang memang sudah mengizinkan ulasan dibaca publik.
 15. `20261211000000_single_vendor_operations.sql` — pengaturan toko, FAQ, audit admin, riwayat stok, permintaan penghapusan akun, dan metrik dashboard single-vendor.
+16. `20261212000000_product_links_review_images_monitoring.sql` — tautan produk publik, foto ulasan, dan log error aplikasi.
 
 Migration ulasan tersebut sudah diterapkan melalui SQL Editor. Karena penerapan
 manual tidak tercatat dalam riwayat migration CLI, `supabase db push` dapat
@@ -82,6 +85,7 @@ supabase functions deploy biteship-rates
 supabase functions deploy biteship-create-shipment
 supabase functions deploy biteship-webhook
 supabase functions deploy process-account-deletion
+supabase functions deploy product-share
 ```
 
 Atur Payment Notification URL di dashboard Midtrans Sandbox ke:
@@ -117,7 +121,7 @@ Setelah akun admin terdaftar dan diverifikasi di Supabase Auth, berikan akses ha
 
 Tamu hanya dapat membaca katalog/promo; keranjang, favorit, riwayat dilihat, alamat, chat, notifikasi akun, dan pesanan memerlukan sesi Supabase. Saat login, versi aplikasi dapat mengimpor data keranjang/favorit/riwayat/alamat lokal lama sekali, lalu menyimpannya ke Supabase. Tampilan tema tersimpan di `profiles.theme_mode`. Pencarian foto membandingkan warna gambar di perangkat, bukan mengenali objek dengan AI. Gambar seed produk/banner telah diunggah ke bucket publik `product-images`; logo/asset untuk fixture offline masih menjadi bundle aplikasi. Admin juga dapat memakai URL Storage. Berbagi produk menyalin rincian karena URL publik belum tersedia.
 
-**Batas integrasi yang masih tersisa:** Modul demo lokal (`OrderStore`, `LocalChatStore`, dan data katalog fallback) masih ada untuk fixture/offline test, tetapi entry point menolak membuka aplikasi belanja tanpa konfigurasi Supabase dan jalur guest pada konfigurasi online tidak memakai penyimpanan bisnis lokal. Daftar metode bayar masih berupa konten UI statis.
+**Batas integrasi yang masih tersisa:** Modul demo lokal (`OrderStore`, `LocalChatStore`, dan data katalog fallback) masih ada untuk fixture/offline test, tetapi entry point menolak membuka aplikasi belanja tanpa konfigurasi Supabase dan jalur guest pada konfigurasi online tidak memakai penyimpanan bisnis lokal. Daftar metode bayar masih berupa konten UI statis. Tautan produk memakai custom scheme Android; domain publik dan App Links verification masih diperlukan untuk membuka aplikasi dari browser secara konsisten pada semua perangkat.
 
 Fixture offline/test masih memiliki ongkir simulasi Rp10.000 per pesanan; fixture tersebut bukan alur transaksi yang dapat dibuka dari entry point aplikasi. Untuk checkout online, tarif berasal dari quote Biteship; voucher bebas ongkir yang aktif dapat menghapus ongkir dan diskon lain dibatasi agar tidak melebihi subtotal. Klaim cashback, cicilan, Buy 1 Get 1, dan hadiah fisik tidak termasuk implementasi.
 

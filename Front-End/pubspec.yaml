@@ -22,6 +22,8 @@ dependencies:
   share_plus: ^13.3.1
   flutter_svg: ^2.5.1
   supabase_flutter: ^2.18.4
+  app_links: ^7.2.2
+  uuid: ^4.7.0
 
 dev_dependencies:
   flutter_test:

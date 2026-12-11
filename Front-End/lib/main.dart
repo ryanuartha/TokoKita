@@ -1,10 +1,13 @@
 import 'dart:async';
+import 'dart:ui';
 
+import 'package:app_links/app_links.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'data/supabase_client.dart';
+import 'data/app_error_reporter.dart';
 import 'screens/product_dashboard.dart';
 import 'theme/app_motion.dart';
 import 'theme/app_colors.dart';
@@ -13,6 +16,14 @@ import 'theme/app_theme_controller.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  FlutterError.onError = (details) {
+    FlutterError.presentError(details);
+    unawaited(AppErrorReporter.report('flutter', details.exception));
+  };
+  PlatformDispatcher.instance.onError = (error, stackTrace) {
+    unawaited(AppErrorReporter.report('platform', error));
+    return true;
+  };
   await SystemChrome.setPreferredOrientations(const [
     DeviceOrientation.portraitUp,
   ]);
@@ -140,20 +151,42 @@ class TokoKitaApp extends StatefulWidget {
 
 class _TokoKitaAppState extends State<TokoKitaApp> {
   StreamSubscription<AuthState>? _authSubscription;
+  StreamSubscription<Uri>? _linkSubscription;
+  late final AppLinks _appLinks;
   late bool _isLoggedIn = widget.isLoggedIn;
   late String _userName = widget.savedUserName;
   late String _userEmail = widget.savedUserEmail;
   String? _userId;
+  String? _initialProductId;
 
   @override
   void initState() {
     super.initState();
+    _appLinks = AppLinks();
+    unawaited(_handleInitialLink());
+    _linkSubscription = _appLinks.uriLinkStream.listen(_handleLink);
     if (isSupabaseConfigured) {
       _userId = supabaseClient.auth.currentUser?.id;
       _authSubscription = supabaseClient.auth.onAuthStateChange.listen(
         _onAuthStateChange,
       );
     }
+  }
+
+  Future<void> _handleInitialLink() async {
+    try {
+      final uri = await _appLinks.getInitialLink();
+      if (uri != null) _handleLink(uri);
+    } on Exception {
+      // A missing or invalid incoming link should not prevent app startup.
+    }
+  }
+
+  void _handleLink(Uri uri) {
+    if (uri.scheme != 'id.tokokita.app' || uri.host != 'product') return;
+    final productId = uri.pathSegments.isEmpty ? null : uri.pathSegments.first;
+    if (productId == null || productId.isEmpty) return;
+    setState(() => _initialProductId = Uri.decodeComponent(productId));
   }
 
   void _onAuthStateChange(AuthState authState) {
@@ -185,6 +218,7 @@ class _TokoKitaAppState extends State<TokoKitaApp> {
   @override
   void dispose() {
     unawaited(_authSubscription?.cancel());
+    unawaited(_linkSubscription?.cancel());
     super.dispose();
   }
 
@@ -194,7 +228,7 @@ class _TokoKitaAppState extends State<TokoKitaApp> {
     return AnimatedBuilder(
       animation: themeController,
       builder: (context, _) => MaterialApp(
-        key: ValueKey(_userId ?? 'guest'),
+        key: ValueKey('${_userId ?? 'guest'}-${_initialProductId ?? ''}'),
         title: 'TokoKita',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
@@ -204,11 +238,16 @@ class _TokoKitaAppState extends State<TokoKitaApp> {
         themeAnimationCurve: AppMotion.stateChangeCurve,
         scrollBehavior: const MaterialScrollBehavior(),
         home: _isLoggedIn
-            ? ProductDashboard(userName: _userName, userEmail: _userEmail)
-            : const ProductDashboard(
+            ? ProductDashboard(
+                userName: _userName,
+                userEmail: _userEmail,
+                initialProductId: _initialProductId,
+              )
+            : ProductDashboard(
                 userName: 'Pengunjung',
                 userEmail: '',
                 isGuest: true,
+                initialProductId: _initialProductId,
               ),
       ),
     );

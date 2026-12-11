@@ -6,6 +6,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/order_store.dart';
+import '../data/review_image_store.dart';
 import '../data/supabase_client.dart';
 import '../data/supabase_shipping_store.dart';
 import '../models/product.dart';
@@ -136,7 +137,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             .maybeSingle();
         final rows = await supabaseClient
             .from('reviews')
-            .select('rating, comment, created_at')
+            .select('rating, comment, image_paths, created_at')
             .eq('product_id', widget.product.id)
             .order('created_at', ascending: false)
             .limit(30);
@@ -145,6 +146,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             (row) => <String, dynamic>{
               'rating': (row['rating'] as num).toInt(),
               'comment': row['comment'] as String? ?? '',
+              'imagePaths':
+                  (row['image_paths'] as List?)?.whereType<String>().toList() ??
+                  const <String>[],
               'createdAt': row['created_at']?.toString(),
               'reviewerName': 'Pembeli terverifikasi',
               'isRemote': true,
@@ -1617,12 +1621,18 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     BuildContext sheetContext,
   ) async {
     final product = widget.product;
+    final productUrl = isSupabaseConfigured
+        ? '$supabaseUrl/functions/v1/product-share?id=${Uri.encodeComponent(product.id)}'
+        : '';
     final message = [
       product.name,
       product.formattedPrice,
       product.category,
       product.detailDescription,
-      'Produk ini dibagikan dari TokoKita. Tautan produk belum tersedia dalam mode demo.',
+      if (productUrl.isNotEmpty)
+        'Lihat produk: $productUrl'
+      else
+        'Produk ini dibagikan dari TokoKita dalam mode demo.',
     ].join('\n');
 
     Navigator.pop(sheetContext);
@@ -1669,6 +1679,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   Widget _buildCustomerReview(Map<String, dynamic> review) {
     final rating = review['rating'] as int? ?? 0;
     final comment = review['comment'] as String? ?? '';
+    final imagePaths =
+        (review['imagePaths'] as List?)?.whereType<String>().toList() ??
+        const <String>[];
     final createdAt = DateTime.tryParse(review['createdAt']?.toString() ?? '');
     final dateLabel = createdAt == null
         ? ''
@@ -1729,6 +1742,36 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 color: AppColors.textSecondary,
                 fontSize: 12,
                 height: 1.4,
+              ),
+            ),
+          ],
+          if (imagePaths.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            SizedBox(
+              height: 92,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: imagePaths.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
+                itemBuilder: (_, index) => ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadii.control),
+                  child: Image.network(
+                    ReviewImageStore.publicUrl(imagePaths[index]),
+                    width: 92,
+                    height: 92,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => Container(
+                      width: 92,
+                      height: 92,
+                      color: AppColors.inputSurface,
+                      alignment: Alignment.center,
+                      child: Icon(
+                        Icons.broken_image_outlined,
+                        color: AppColors.textMuted,
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
           ],

@@ -18,6 +18,7 @@ class _AdminActivityScreenState extends State<AdminActivityScreen> {
   List<Map<String, dynamic>> _auditLogs = [];
   List<Map<String, dynamic>> _stockHistory = [];
   List<Map<String, dynamic>> _deletionRequests = [];
+  List<Map<String, dynamic>> _errorLogs = [];
   bool _isLoading = true;
   String? _error;
 
@@ -51,6 +52,11 @@ class _AdminActivityScreenState extends State<AdminActivityScreen> {
             )
             .order('created_at', ascending: false)
             .limit(100),
+        supabaseClient
+            .from('app_error_logs')
+            .select('source, error_code, created_at')
+            .order('created_at', ascending: false)
+            .limit(100),
       ]);
       if (!mounted) return;
       setState(() {
@@ -61,6 +67,9 @@ class _AdminActivityScreenState extends State<AdminActivityScreen> {
             .map((row) => Map<String, dynamic>.from(row))
             .toList();
         _stockHistory = results[2]
+            .map((row) => Map<String, dynamic>.from(row))
+            .toList();
+        _errorLogs = results[3]
             .map((row) => Map<String, dynamic>.from(row))
             .toList();
         _isLoading = false;
@@ -77,7 +86,7 @@ class _AdminActivityScreenState extends State<AdminActivityScreen> {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(
@@ -103,6 +112,7 @@ class _AdminActivityScreenState extends State<AdminActivityScreen> {
               Tab(text: 'Admin'),
               Tab(text: 'Perubahan stok'),
               Tab(text: 'Hapus akun'),
+              Tab(text: 'Error aplikasi'),
             ],
           ),
         ),
@@ -131,10 +141,30 @@ class _AdminActivityScreenState extends State<AdminActivityScreen> {
                     _buildAuditList(),
                     _buildStockList(),
                     _buildDeletionList(),
+                    _buildErrorList(),
                   ],
                 ),
         ),
       ),
+    );
+  }
+
+  Widget _buildErrorList() {
+    if (_errorLogs.isEmpty) {
+      return const Center(child: Text('Belum ada error aplikasi.'));
+    }
+    return ListView.separated(
+      padding: const EdgeInsets.all(16),
+      itemCount: _errorLogs.length,
+      separatorBuilder: (_, _) => const SizedBox(height: 10),
+      itemBuilder: (_, index) {
+        final item = _errorLogs[index];
+        return _activityCard(
+          title: item['source']?.toString() ?? 'Aplikasi',
+          subtitle: item['error_code']?.toString() ?? 'Error',
+          timestamp: item['created_at'],
+        );
+      },
     );
   }
 

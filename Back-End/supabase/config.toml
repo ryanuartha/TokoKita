@@ -27,3 +27,6 @@ verify_jwt = true
 
 [functions.biteship-webhook]
 verify_jwt = false
+
+[functions.product-share]
+verify_jwt = false

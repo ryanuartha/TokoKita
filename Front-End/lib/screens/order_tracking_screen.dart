@@ -1,10 +1,13 @@
 import 'dart:async';
 
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:uuid/uuid.dart';
 
 import '../data/order_store.dart';
+import '../data/review_image_store.dart';
 import '../data/supabase_client.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_motion.dart';
@@ -248,6 +251,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
   Future<void> _writeProductReview(Map item) async {
     var selectedRating = 0;
     var comment = '';
+    final imagePaths = <String>[];
     final review = await showDialog<Map<String, dynamic>>(
       context: context,
       builder: (dialogContext) => StatefulBuilder(
@@ -294,6 +298,32 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                       : 'Ulasan demo tersimpan di perangkat.',
                   style: const TextStyle(fontSize: 12),
                 ),
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  onPressed: imagePaths.length >= 3
+                      ? null
+                      : () async {
+                          final images = await ImagePicker().pickMultiImage(
+                            imageQuality: 80,
+                            maxWidth: 1200,
+                          );
+                          if (images.isEmpty) return;
+                          setDialogState(() {
+                            imagePaths.addAll(
+                              images.map((image) => image.path),
+                            );
+                            if (imagePaths.length > 3) {
+                              imagePaths.removeRange(3, imagePaths.length);
+                            }
+                          });
+                        },
+                  icon: const Icon(Icons.add_photo_alternate_outlined),
+                  label: Text(
+                    imagePaths.isEmpty
+                        ? 'Tambah foto (maksimal 3)'
+                        : '${imagePaths.length}/3 foto dipilih',
+                  ),
+                ),
               ],
             ),
           ),
@@ -308,6 +338,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   : () => Navigator.pop(dialogContext, {
                       'rating': selectedRating,
                       'comment': comment,
+                      'imagePaths': List<String>.from(imagePaths),
                     }),
               child: const Text('Kirim ulasan'),
             ),
@@ -325,17 +356,32 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
       final productId = item['productId'] as String;
       final rating = review['rating'] as int;
       final comment = review['comment'] as String;
+      final reviewImagePaths =
+          (review['imagePaths'] as List?)?.whereType<String>().toList() ??
+          const <String>[];
       late Map<String, dynamic> updatedOrder;
       if (_isBackendOrder) {
         final user = supabaseClient.auth.currentUser;
         if (user == null) throw StateError('Sesi akun sudah berakhir.');
-        await supabaseClient.from('reviews').insert({
-          'order_id': _order['backendOrderId'],
-          'product_id': productId,
-          'user_id': user.id,
-          'rating': rating,
-          'comment': comment,
-        });
+        final reviewId = const Uuid().v4();
+        final uploadedPaths = await ReviewImageStore.upload(
+          reviewId: reviewId,
+          localPaths: reviewImagePaths,
+        );
+        try {
+          await supabaseClient.from('reviews').insert({
+            'id': reviewId,
+            'order_id': _order['backendOrderId'],
+            'product_id': productId,
+            'user_id': user.id,
+            'rating': rating,
+            'comment': comment,
+            'image_paths': uploadedPaths,
+          });
+        } catch (_) {
+          await ReviewImageStore.remove(uploadedPaths);
+          rethrow;
+        }
         final reviewedIds = [
           ...(_order['reviewedProductIds'] as List? ?? const [])
               .whereType<String>(),

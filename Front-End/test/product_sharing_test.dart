@@ -54,7 +54,7 @@ void main() {
     expect(copiedText, contains(product.formattedPrice));
     expect(
       copiedText,
-      contains('Tautan produk belum tersedia dalam mode demo.'),
+      contains('Produk ini dibagikan dari TokoKita dalam mode demo.'),
     );
     expect(tester.takeException(), isNull);
   });

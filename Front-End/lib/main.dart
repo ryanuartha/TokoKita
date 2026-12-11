@@ -2,12 +2,15 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:app_links/app_links.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'data/supabase_client.dart';
 import 'data/app_error_reporter.dart';
+import 'data/product_link.dart';
+import 'data/push_notification_service.dart';
 import 'screens/product_dashboard.dart';
 import 'theme/app_motion.dart';
 import 'theme/app_colors.dart';
@@ -35,6 +38,8 @@ void main() async {
 
   try {
     await initializeSupabase();
+    await Firebase.initializeApp();
+    await PushNotificationService.initialize();
   } on Exception catch (error) {
     runApp(SupabaseSetupApp(error: error.toString()));
     return;
@@ -183,10 +188,9 @@ class _TokoKitaAppState extends State<TokoKitaApp> {
   }
 
   void _handleLink(Uri uri) {
-    if (uri.scheme != 'id.tokokita.app' || uri.host != 'product') return;
-    final productId = uri.pathSegments.isEmpty ? null : uri.pathSegments.first;
-    if (productId == null || productId.isEmpty) return;
-    setState(() => _initialProductId = Uri.decodeComponent(productId));
+    final productId = ProductLink.productIdFromUri(uri);
+    if (productId == null) return;
+    setState(() => _initialProductId = productId);
   }
 
   void _onAuthStateChange(AuthState authState) {
@@ -213,6 +217,7 @@ class _TokoKitaAppState extends State<TokoKitaApp> {
           : 'Pengunjung';
       _userId = user.id;
     });
+    unawaited(PushNotificationService.syncToken());
   }
 
   @override

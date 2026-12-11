@@ -12,6 +12,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/order_store.dart';
+import '../data/push_notification_service.dart';
 import '../data/supabase_client.dart';
 import '../data/supabase_profile_avatar_store.dart';
 import '../data/supabase_promotion_store.dart';
@@ -6523,7 +6524,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                   height: 48,
                   child: ElevatedButton(
                     key: const ValueKey('cart-checkout-button'),
-                    onPressed: _cartItemChecked.isEmpty
+                    onPressed: widget.isGuest || _cartItemChecked.isEmpty
                         ? null
                         : _openCheckoutModal,
                     style: ElevatedButton.styleFrom(
@@ -7232,6 +7233,7 @@ class _ProductDashboardState extends State<ProductDashboard>
 
   Future<void> _endLocalSession() async {
     try {
+      await PushNotificationService.removeToken();
       await supabaseClient.auth.signOut();
       if (!mounted) return;
       Navigator.pushAndRemoveUntil(

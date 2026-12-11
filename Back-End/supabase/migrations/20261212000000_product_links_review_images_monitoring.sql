@@ -51,6 +51,9 @@ create table public.app_error_logs (
   created_at timestamptz not null default now()
 );
 
+create index app_error_logs_created_at
+  on public.app_error_logs (created_at desc);
+
 alter table public.app_error_logs enable row level security;
 
 grant insert on public.app_error_logs to authenticated;
@@ -90,3 +93,40 @@ $$;
 
 revoke execute on function public.report_app_error(text, text) from public, anon;
 grant execute on function public.report_app_error(text, text) to authenticated;
+
+create or replace function public.get_operational_alerts()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select case
+    when not public.is_app_admin() then
+      jsonb_build_object('error', 'Administrator access required')
+    else
+      jsonb_build_object(
+        'errors_last_hour',
+        (
+          select count(*)::integer
+          from public.app_error_logs
+          where created_at >= now() - interval '1 hour'
+        ),
+        'pending_orders',
+        (
+          select count(*)::integer
+          from public.orders
+          where status in ('Menunggu Pembayaran', 'Diproses', 'Dikemas')
+        ),
+        'pending_deletion_requests',
+        (
+          select count(*)::integer
+          from public.account_deletion_requests
+          where status in ('Menunggu Tinjauan', 'Diproses')
+        )
+      )
+  end;
+$$;
+
+revoke execute on function public.get_operational_alerts() from public, anon;
+grant execute on function public.get_operational_alerts() to authenticated;

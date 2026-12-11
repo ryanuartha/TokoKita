@@ -9,6 +9,7 @@ import '../widgets/app_back_button.dart';
 import 'admin_catalog_screen.dart';
 import 'admin_activity_screen.dart';
 import 'faq_admin_screen.dart';
+import 'review_moderation_screen.dart';
 import 'seller_operations_screen.dart';
 import 'store_settings_screen.dart';
 
@@ -42,6 +43,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           : Map<String, dynamic>.from(result as Map);
       if (metrics['error'] != null) {
         throw StateError(metrics['error'].toString());
+      }
+      final alerts = await supabaseClient.rpc('get_operational_alerts');
+      if (alerts is Map) {
+        metrics['alerts'] = Map<String, dynamic>.from(alerts);
       }
       if (!mounted) return;
       setState(() {
@@ -128,6 +133,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                         _buildRevenueChart(),
                         const SizedBox(height: 16),
                         _buildLowStock(),
+                        const SizedBox(height: 16),
+                        _buildOperationalAlerts(),
                         const SizedBox(height: 16),
                         _buildQuickActions(),
                       ],
@@ -355,6 +362,48 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     );
   }
 
+  Widget _buildOperationalAlerts() {
+    final alerts =
+        (_metrics?['alerts'] as Map?)?.cast<String, dynamic>() ??
+        const <String, dynamic>{};
+    final errors = alerts['errors_last_hour'] ?? 0;
+    final pendingOrders = alerts['pending_orders'] ?? 0;
+    final deletionRequests = alerts['pending_deletion_requests'] ?? 0;
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.cardSurface,
+        borderRadius: BorderRadius.circular(AppRadii.card),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Peringatan operasional',
+            style: TextStyle(
+              color: AppColors.textPrimary,
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '$errors error tercatat dalam satu jam terakhir.',
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+          ),
+          Text(
+            '$pendingOrders pesanan masih perlu diproses.',
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+          ),
+          Text(
+            '$deletionRequests permintaan penghapusan akun menunggu tindak lanjut.',
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildQuickActions() {
     return Wrap(
       spacing: 10,
@@ -395,6 +444,16 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           ),
           icon: const Icon(Icons.history_rounded),
           label: const Text('Riwayat aktivitas'),
+        ),
+        OutlinedButton.icon(
+          onPressed: () => Navigator.push<void>(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => const ReviewModerationScreen(),
+            ),
+          ),
+          icon: const Icon(Icons.rate_review_outlined),
+          label: const Text('Moderasi ulasan'),
         ),
       ],
     );

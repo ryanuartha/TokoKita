@@ -2552,6 +2552,7 @@ void main() {
             ),
           ),
         );
+
         await tester.pumpAndSettle();
         await tester.tap(find.text('Keranjang').last);
         await tester.pumpAndSettle();
@@ -2680,6 +2681,29 @@ void main() {
       }
     },
   );
+
+  testWidgets('Guest checkout always requires sign-in', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'guest_cart': '[{"id":"EL-001","qty":1}]',
+    });
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: ProductDashboard(userName: 'Pengunjung', isGuest: true),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Keranjang').last);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.byKey(const ValueKey('cart-guest-sign-in-card')),
+      findsOneWidget,
+    );
+    final checkoutButton = tester.widget<ElevatedButton>(
+      find.byKey(const ValueKey('cart-checkout-button')),
+    );
+    expect(checkoutButton.onPressed, isNull);
+  });
 
   testWidgets(
     'Cart updates subtotal, retains abandoned checkout, and clears on confirmation',

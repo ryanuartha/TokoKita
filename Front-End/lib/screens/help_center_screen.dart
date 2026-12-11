@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../data/supabase_client.dart';
@@ -6,34 +8,76 @@ import '../theme/app_radii.dart';
 import '../widgets/app_back_button.dart';
 import 'chat_admin_screen.dart';
 
-class HelpCenterScreen extends StatelessWidget {
+class HelpCenterScreen extends StatefulWidget {
   const HelpCenterScreen({super.key, this.accountScope = 'guest'});
 
   final String accountScope;
+
+  @override
+  State<HelpCenterScreen> createState() => _HelpCenterScreenState();
+}
+
+class _HelpCenterScreenState extends State<HelpCenterScreen> {
+  static const _fallbackFaqs = [
+    {
+      'q': 'Bagaimana cara melihat status pesanan?',
+      'a': 'Buka Profil, pilih Riwayat Pesanan, lalu ketuk pesanan yang ingin dilihat.',
+    },
+    {
+      'q': 'Metode pembayaran apa saja yang tersedia?',
+      'a': 'Kamu bisa membayar dengan GoPay/QRIS, transfer BCA, kartu, atau COD. Pembayaran online memakai Midtrans Sandbox.',
+    },
+    {
+      'q': 'Bagaimana cara mengajukan pengembalian barang?',
+      'a': 'Buka rincian pesanan, lalu ajukan retur maksimal 7 hari setelah pesanan diterima. Pengajuan akan ditinjau oleh tim toko.',
+    },
+    {
+      'q': 'Bagaimana mengetahui keaslian dan garansi produk?',
+      'a': 'Cek keterangan pada halaman produk. Jika masih ada yang ingin ditanyakan, hubungi tim toko lewat chat bantuan.',
+    },
+  ];
+
+  List<Map<String, String>> _faqs = _fallbackFaqs
+      .map((item) => Map<String, String>.from(item))
+      .toList();
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_loadFaqs());
+  }
+
+  Future<void> _loadFaqs() async {
+    if (!isSupabaseConfigured) return;
+    try {
+      final rows = await supabaseClient
+          .from('support_faqs')
+          .select('question, answer')
+          .eq('is_active', true)
+          .order('sort_order')
+          .order('created_at');
+      if (!mounted || rows.isEmpty) return;
+      setState(() {
+        _faqs = rows
+            .map(
+              (row) => {
+                'q': row['question']?.toString() ?? '',
+                'a': row['answer']?.toString() ?? '',
+              },
+            )
+            .where((item) => item['q']!.isNotEmpty && item['a']!.isNotEmpty)
+            .toList();
+      });
+    } on Exception catch (error, stackTrace) {
+      debugPrint('Unable to load support FAQs: $error\n$stackTrace');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final isAuthenticated =
         isSupabaseConfigured && supabaseClient.auth.currentUser != null;
     final remoteSupportAvailable = isAuthenticated;
-    final List<Map<String, String>> faqs = [
-      {
-        'q': 'Bagaimana cara melihat status pesanan?',
-        'a': 'Buka Profil, pilih Riwayat Pesanan, lalu ketuk pesanan yang ingin dilihat.',
-      },
-      {
-        'q': 'Metode pembayaran apa saja yang tersedia?',
-        'a': 'Kamu bisa membayar dengan GoPay/QRIS, transfer BCA, kartu, atau COD. Pembayaran online memakai Midtrans Sandbox.',
-      },
-      {
-        'q': 'Bagaimana cara mengajukan pengembalian barang?',
-        'a': 'Buka rincian pesanan, lalu ajukan retur maksimal 7 hari setelah pesanan diterima. Pengajuan akan ditinjau oleh tim toko.',
-      },
-      {
-        'q': 'Bagaimana mengetahui keaslian dan garansi produk?',
-        'a': 'Cek keterangan pada halaman produk. Jika masih ada yang ingin ditanyakan, hubungi tim toko lewat chat bantuan.',
-      },
-    ];
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -125,8 +169,9 @@ class HelpCenterScreen extends StatelessWidget {
                       : () => Navigator.push<void>(
                           context,
                           MaterialPageRoute<void>(
-                            builder: (context) =>
-                                ChatAdminScreen(accountScope: accountScope),
+                            builder: (context) => ChatAdminScreen(
+                              accountScope: widget.accountScope,
+                            ),
                           ),
                         ),
                   icon: const Icon(Icons.chat_bubble_outline_rounded),
@@ -148,7 +193,7 @@ class HelpCenterScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                ...faqs.asMap().entries.map(
+                ..._faqs.asMap().entries.map(
                   (entry) => Container(
                     key: ValueKey('help-faq-${entry.key}'),
                     margin: const EdgeInsets.only(bottom: 12),

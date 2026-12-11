@@ -10,6 +10,7 @@ import '../theme/app_typography.dart';
 import '../widgets/app_back_button.dart';
 import '../widgets/standard_tap_target.dart';
 import '../widgets/theme_stable_input.dart';
+import 'legal_information_screen.dart';
 
 class AccountSettingsScreen extends StatefulWidget {
   const AccountSettingsScreen({
@@ -101,6 +102,7 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
       );
       return;
     }
+
     if (phoneDigits.length < 9 || phoneDigits.length > 15) {
       AppMotion.showSnackBar(
         context,
@@ -161,8 +163,75 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
       setState(() => _isSaving = false);
       AppMotion.showSnackBar(
         context,
+        const SnackBar(content: Text('Perubahan belum tersimpan. Coba lagi.')),
+      );
+    }
+  }
+
+  Future<void> _requestAccountDeletion() async {
+    final reasonController = TextEditingController();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Minta penghapusan akun?'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Permintaan akan ditinjau oleh toko. Akun belum langsung dihapus dan data pesanan dapat dipertahankan untuk kewajiban pencatatan.',
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: reasonController,
+              maxLines: 3,
+              decoration: const InputDecoration(
+                labelText: 'Alasan penghapusan',
+                hintText: 'Tuliskan alasan singkat',
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Batal'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Kirim Permintaan'),
+          ),
+        ],
+      ),
+    );
+    final reason = reasonController.text.trim();
+    reasonController.dispose();
+    if (confirmed != true || !mounted) return;
+    if (reason.length < 5) {
+      AppMotion.showSnackBar(
+        context,
+        const SnackBar(content: Text('Tuliskan alasan minimal 5 karakter.')),
+      );
+      return;
+    }
+    try {
+      await supabaseClient.rpc(
+        'request_account_deletion',
+        params: {'p_reason': reason},
+      );
+      if (!mounted) return;
+      AppMotion.showSnackBar(
+        context,
         const SnackBar(
-          content: Text('Perubahan belum tersimpan. Coba lagi.'),
+          content: Text('Permintaan penghapusan akun telah dikirim.'),
+        ),
+      );
+    } on Exception {
+      if (!mounted) return;
+      AppMotion.showSnackBar(
+        context,
+        const SnackBar(
+          content: Text('Permintaan tidak bisa dikirim. Coba lagi.'),
         ),
       );
     }
@@ -300,8 +369,7 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
                                   decoration: InputDecoration(
                                     filled: true,
                                     fillColor: AppColors.inputSurface,
-                                    helperText:
-                                        'Alamat email tidak bisa diubah dari sini.',
+                                    helperText: 'Alamat email tidak bisa diubah dari sini.',
                                     contentPadding: const EdgeInsets.symmetric(
                                       horizontal: 14,
                                       vertical: 12,
@@ -409,6 +477,24 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
                                     ),
                                   ),
                                 ),
+                              ),
+                              const SizedBox(height: 16),
+                              OutlinedButton.icon(
+                                onPressed: () => Navigator.push<void>(
+                                  context,
+                                  MaterialPageRoute<void>(
+                                    builder: (_) =>
+                                        const LegalInformationScreen(),
+                                  ),
+                                ),
+                                icon: const Icon(Icons.policy_outlined),
+                                label: const Text('Privasi dan Kebijakan'),
+                              ),
+                              const SizedBox(height: 8),
+                              OutlinedButton.icon(
+                                onPressed: _requestAccountDeletion,
+                                icon: const Icon(Icons.delete_outline_rounded),
+                                label: const Text('Minta Penghapusan Akun'),
                               ),
                             ],
                           ),

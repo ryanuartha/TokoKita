@@ -1,6 +1,9 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../data/supabase_client.dart';
 import '../theme/app_colors.dart';
@@ -8,6 +11,7 @@ import '../theme/app_radii.dart';
 import '../widgets/app_back_button.dart';
 import '../widgets/order_status_label.dart';
 import 'admin_catalog_screen.dart';
+import 'admin_activity_screen.dart';
 
 class SellerOperationsScreen extends StatefulWidget {
   const SellerOperationsScreen({super.key});
@@ -37,14 +41,16 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
       if (!isSupabaseConfigured || supabaseClient.auth.currentUser == null) {
         throw StateError('Masuk ke akun penjual terlebih dahulu.');
       }
+
       final isAdmin = await supabaseClient.rpc('is_app_admin');
       if (isAdmin != true) {
         throw StateError('Akun ini belum diberi akses admin pada Supabase.');
       }
+
       final rows = await supabaseClient
           .from('orders')
           .select(
-            'id, order_code, status, payment_method, total, created_at, carrier, tracking_number, tracking_url, shipping_status, shipping_shipments(state, tracking_id, waybill_id, courier_company, tracking_url, error_message), return_requests(id, reason, status, created_at)',
+            'id, order_code, status, payment_status, payment_method, total, created_at, carrier, tracking_number, tracking_url, shipping_status, shipping_shipments(state, tracking_id, waybill_id, courier_company, tracking_url, error_message), return_requests(id, reason, status, created_at)',
           )
           .order('created_at', ascending: false)
           .limit(100);
@@ -79,6 +85,66 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
     }
   }
 
+  Future<void> _exportOrders() async {
+    if (_orders.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Belum ada pesanan untuk diekspor.')),
+      );
+      return;
+    }
+    try {
+      final rows = <List<String>>[
+        [
+          'Nomor Pesanan',
+          'Tanggal',
+          'Status',
+          'Pembayaran',
+          'Metode',
+          'Total',
+          'Kurir',
+          'Resi',
+        ],
+        for (final order in _orders)
+          [
+            order['order_code']?.toString() ?? '',
+            order['created_at']?.toString() ?? '',
+            order['status']?.toString() ?? '',
+            order['payment_status']?.toString() ?? '',
+            order['payment_method']?.toString() ?? '',
+            order['total']?.toString() ?? '',
+            order['carrier']?.toString() ?? '',
+            order['tracking_number']?.toString() ?? '',
+          ],
+      ];
+      final csv = rows.map(_csvRow).join('\n');
+      final directory = await getTemporaryDirectory();
+      final file = File(
+        '${directory.path}/tokokita-orders-${DateTime.now().toIso8601String().replaceAll(':', '-')}.csv',
+      );
+      await file.writeAsString(csv);
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path)],
+          subject: 'Data pesanan TokoKita',
+        ),
+      );
+    } on Exception {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Data pesanan tidak bisa diekspor.')),
+      );
+    }
+  }
+
+  String _csvRow(List<String> values) {
+    return values
+        .map((value) {
+          final escaped = value.replaceAll('"', '""');
+          return '"$escaped"';
+        })
+        .join(',');
+  }
+
   Future<void> _updateFulfillment(
     Map<String, dynamic> order, {
     required String status,
@@ -101,6 +167,12 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
           'p_tracking_url': trackingUrl,
         },
       );
+      await _recordAudit(
+        'Memperbarui status pesanan',
+        'orders',
+        order['id']?.toString(),
+        {'status': status},
+      );
       await _loadOrders();
     } on Exception {
       if (!mounted) return;
@@ -120,6 +192,11 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
       await supabaseClient.functions.invoke(
         'biteship-create-shipment',
         body: {'order_id': order['id']},
+      );
+      await _recordAudit(
+        'Membuat pengiriman',
+        'orders',
+        order['id']?.toString(),
       );
       await _loadOrders();
     } on Exception catch (error) {
@@ -143,6 +220,11 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
       await supabaseClient.rpc(
         'admin_resolve_return_request',
         params: {'p_return_request_id': request['id'], 'p_approved': approved},
+      );
+      await _recordAudit(
+        approved ? 'Menyetujui retur' : 'Menolak retur',
+        'return_requests',
+        request['id']?.toString(),
       );
       await _loadOrders();
     } on Exception {
@@ -184,6 +266,11 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
         'refund-approved-return',
         body: {'return_request_id': request['id']},
       );
+      await _recordAudit(
+        'Memproses refund',
+        'return_requests',
+        request['id']?.toString(),
+      );
       await _loadOrders();
     } on Exception {
       if (!mounted) return;
@@ -224,6 +311,11 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
         'admin_mark_return_refunded',
         params: {'p_return_request_id': request['id']},
       );
+      await _recordAudit(
+        'Menandai refund manual selesai',
+        'return_requests',
+        request['id']?.toString(),
+      );
       await _loadOrders();
     } on Exception {
       if (!mounted) return;
@@ -232,6 +324,23 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
         _error = 'Status pengembalian tidak bisa diperbarui.';
       });
     }
+  }
+
+  Future<void> _recordAudit(
+    String action,
+    String entityType,
+    String? entityId, [
+    Map<String, dynamic> details = const {},
+  ]) async {
+    final user = supabaseClient.auth.currentUser;
+    if (user == null) return;
+    await supabaseClient.from('admin_audit_logs').insert({
+      'actor_id': user.id,
+      'action': action,
+      'entity_type': entityType,
+      'entity_id': entityId,
+      'details': details,
+    });
   }
 
   @override
@@ -257,6 +366,27 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
           color: AppColors.appBarForeground,
         ),
         actions: [
+          IconButton(
+            tooltip: 'Ekspor pesanan',
+            onPressed: _isLoading || _isUpdating ? null : _exportOrders,
+            icon: Icon(
+              Icons.download_rounded,
+              color: AppColors.appBarForeground,
+            ),
+          ),
+          IconButton(
+            tooltip: 'Riwayat aktivitas',
+            onPressed: () => Navigator.push<void>(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => const AdminActivityScreen(),
+              ),
+            ),
+            icon: Icon(
+              Icons.history_rounded,
+              color: AppColors.appBarForeground,
+            ),
+          ),
           IconButton(
             tooltip: 'Kelola produk, banner, dan voucher',
             onPressed: () => Navigator.push<void>(

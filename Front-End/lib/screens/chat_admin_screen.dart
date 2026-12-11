@@ -8,6 +8,7 @@ import '../data/local_chat_store.dart';
 import '../data/local_support_responder.dart';
 import '../data/supabase_client.dart';
 import '../data/supabase_support_store.dart';
+import 'admin_dashboard_screen.dart';
 import 'seller_operations_screen.dart';
 import 'admin_catalog_screen.dart';
 import '../theme/app_colors.dart';
@@ -843,6 +844,16 @@ class _AdminChatInboxScreenState extends State<AdminChatInboxScreen> {
           color: AppColors.appBarForeground,
         ),
         actions: [
+          IconButton(
+            tooltip: 'Ringkasan toko',
+            onPressed: () => Navigator.push<void>(
+              context,
+              MaterialPageRoute<void>(
+                builder: (context) => const AdminDashboardScreen(),
+              ),
+            ),
+            icon: Icon(Icons.dashboard_outlined, color: AppColors.primary),
+          ),
           IconButton(
             tooltip: 'Kelola produk, banner, dan voucher',
             onPressed: () => Navigator.push<void>(

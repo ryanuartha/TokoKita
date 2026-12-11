@@ -516,7 +516,7 @@ class _AdminCatalogScreenState extends State<AdminCatalogScreen> {
                                       'Warna ${variants[index]['selected_color']}',
                                     variants[index]['sku'] as String,
                                   ].join(' • '),
-                                  style: const TextStyle(fontSize: 12),
+                                  style: const TextStyle(fontSize: 13),
                                 ),
                               ),
                               SizedBox(

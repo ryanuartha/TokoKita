@@ -891,7 +891,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   color: AppColors.primaryForeground,
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 0.5,
                                 ),
@@ -914,7 +914,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                               style: TextStyle(
                                 color: AppColors.primaryForeground,
                                 fontWeight: FontWeight.w700,
-                                fontSize: 12,
+                                fontSize: 13,
                               ),
                             ),
                           ],
@@ -973,7 +973,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                                     : 'Mode simulasi: tombol di bawah hanya mencatat pembayaran berhasil di perangkat. Tidak ada uang yang ditagihkan.',
                                 style: TextStyle(
                                   color: AppColors.textPrimary,
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   height: 1.4,
                                 ),
                               ),
@@ -1043,7 +1043,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                                         _recipientPhone,
                                         style: TextStyle(
                                           color: AppColors.textSecondary,
-                                          fontSize: 12,
+                                          fontSize: 13,
                                         ),
                                       ),
                                     ],
@@ -1052,7 +1052,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                                       _shippingAddress,
                                       style: TextStyle(
                                         color: AppColors.textSecondary,
-                                        fontSize: 12,
+                                        fontSize: 13,
                                         height: 1.4,
                                       ),
                                     ),
@@ -1062,7 +1062,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                                         'Kurir: $_shippingService',
                                         style: TextStyle(
                                           color: AppColors.textSecondary,
-                                          fontSize: 12,
+                                          fontSize: 13,
                                         ),
                                       ),
                                     ],
@@ -1092,7 +1092,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                                           'Ubah',
                                           style: TextStyle(
                                             color: AppColors.primaryText,
-                                            fontSize: 12,
+                                            fontSize: 13,
                                             fontWeight: FontWeight.w600,
                                           ),
                                         ),
@@ -1138,7 +1138,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                                     : 'Lanjutkan ke halaman Midtrans untuk membayar dengan ${widget.paymentMethod}. Status pesanan hanya berubah setelah dikonfirmasi server.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   height: 1.4,
                                   color: AppColors.textSecondary,
                                 ),
@@ -1196,7 +1196,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                               Text(
                                 'Pembayaran QRIS',
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   fontWeight: FontWeight.w500,
                                   color: AppColors.textSecondary,
                                 ),
@@ -1236,7 +1236,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                           'QR ini hanya ilustrasi dan tidak bisa dipindai. Gunakan tombol di bawah untuk mencoba alur pesanan.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 13,
                             color: AppColors.textSecondary,
                             height: 1.4,
                           ),
@@ -1276,7 +1276,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                               Text(
                                 'Nomor VA demo: ${_transactionId.substring(0, min(8, _transactionId.length))}. Jangan gunakan untuk transfer.',
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   height: 1.4,
                                   color: AppColors.textSecondary,
                                 ),
@@ -1289,7 +1289,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                           'Tidak ada rekening bank atau transaksi nyata yang dibuat.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 13,
                             color: AppColors.textSecondary,
                             height: 1.4,
                           ),
@@ -1329,7 +1329,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                               Text(
                                 'Kartu demo. Kami tidak meminta atau menyimpan data kartu.',
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   height: 1.4,
                                   color: AppColors.textSecondary,
                                 ),
@@ -1342,7 +1342,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                           'Gunakan tombol di bawah untuk mencoba alur pembayaran. Tidak ada tagihan yang dibuat.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 13,
                             color: AppColors.textSecondary,
                           ),
                         ),
@@ -1377,7 +1377,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                                 'Pesanan COD ini hanya simulasi. Tidak ada kurir yang menerima atau menagih pesanan.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   color: AppColors.textSecondary,
                                   height: 1.4,
                                 ),
@@ -1400,7 +1400,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 12,
+                                fontSize: 13,
                                 color: AppColors.textSecondary,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -1558,7 +1558,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
         message,
         style: TextStyle(
           color: isError ? AppColors.errorText : AppColors.textPrimary,
-          fontSize: 12,
+          fontSize: 13,
           height: 1.4,
         ),
       ),

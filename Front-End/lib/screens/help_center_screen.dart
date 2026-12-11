@@ -152,7 +152,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                                   : 'Mode demo: jawaban otomatis hanya membantu pertanyaan umum. Pesan belum diteruskan ke tim toko.',
                               style: TextStyle(
                                 color: AppColors.textSecondary,
-                                fontSize: 12,
+                                fontSize: 13,
                               ),
                             ),
                           ],
@@ -212,7 +212,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                         entry.value['q']!,
                         style: TextStyle(
                           color: AppColors.textPrimary,
-                          fontSize: 12,
+                          fontSize: 13,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -223,7 +223,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                             entry.value['a']!,
                             style: TextStyle(
                               color: AppColors.textSecondary,
-                              fontSize: 12,
+                              fontSize: 13,
                               height: 1.4,
                             ),
                           ),

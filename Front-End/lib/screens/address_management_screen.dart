@@ -323,7 +323,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
                         decoration: InputDecoration(
                           labelText: 'Label alamat',
                           hintText: 'Misalnya, Rumah',
-                          labelStyle: const TextStyle(fontSize: 12),
+                          labelStyle: const TextStyle(fontSize: 13),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(
                               AppRadii.control,
@@ -339,7 +339,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
                         controller: _nameController,
                         decoration: InputDecoration(
                           labelText: 'Nama penerima',
-                          labelStyle: const TextStyle(fontSize: 12),
+                          labelStyle: const TextStyle(fontSize: 13),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(
                               AppRadii.control,
@@ -356,7 +356,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
                         keyboardType: TextInputType.phone,
                         decoration: InputDecoration(
                           labelText: 'Nomor telepon',
-                          labelStyle: const TextStyle(fontSize: 12),
+                          labelStyle: const TextStyle(fontSize: 13),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(
                               AppRadii.control,
@@ -409,7 +409,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
                         ),
                         style: TextStyle(
                           color: AppColors.textSecondary,
-                          fontSize: 12,
+                          fontSize: 13,
                         ),
                       ),
                     ],
@@ -422,7 +422,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
                         decoration: InputDecoration(
                           labelText: 'Alamat lengkap',
                           hintText: 'Jalan, RT/RW, kecamatan, kota, kode pos',
-                          labelStyle: const TextStyle(fontSize: 12),
+                          labelStyle: const TextStyle(fontSize: 13),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(
                               AppRadii.control,
@@ -639,7 +639,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: AppColors.textSecondary,
-                          fontSize: 12,
+                          fontSize: 13,
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -677,7 +677,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
                             'Belum ada alamat tersimpan. Tambahkan alamat penerima untuk checkout.',
                             style: TextStyle(
                               color: AppColors.textSecondary,
-                              fontSize: 12,
+                              fontSize: 13,
                               height: 1.4,
                             ),
                           ),
@@ -807,7 +807,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
                               '${item['name']} • ${item['phone']}',
                               style: TextStyle(
                                 color: AppColors.textSecondary,
-                                fontSize: 12,
+                                fontSize: 13,
                               ),
                             ),
                             const SizedBox(height: 8),
@@ -815,7 +815,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
                               item['address']!,
                               style: TextStyle(
                                 color: AppColors.textPrimary,
-                                fontSize: 12,
+                                fontSize: 13,
                                 height: 1.4,
                               ),
                             ),
@@ -827,7 +827,7 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
                                 key: ValueKey('address-location-saved-$index'),
                                 style: TextStyle(
                                   color: AppColors.textSecondary,
-                                  fontSize: 12,
+                                  fontSize: 13,
                                 ),
                               ),
                             ],
@@ -866,17 +866,13 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
       if (!mounted) return;
       AppMotion.showSnackBar(
         context,
-        const SnackBar(
-          content: Text('Alamat belum tersimpan. Coba lagi.'),
-        ),
+        const SnackBar(content: Text('Alamat belum tersimpan. Coba lagi.')),
       );
     } on StateError {
       if (!mounted) return;
       AppMotion.showSnackBar(
         context,
-        const SnackBar(
-          content: Text('Alamat belum tersimpan. Coba lagi.'),
-        ),
+        const SnackBar(content: Text('Alamat belum tersimpan. Coba lagi.')),
       );
     }
   }
@@ -940,17 +936,13 @@ class _AddressManagementScreenState extends State<AddressManagementScreen> {
       if (!mounted) return;
       AppMotion.showSnackBar(
         context,
-        const SnackBar(
-          content: Text('Alamat tidak bisa dihapus. Coba lagi.'),
-        ),
+        const SnackBar(content: Text('Alamat tidak bisa dihapus. Coba lagi.')),
       );
     } on StateError {
       if (!mounted) return;
       AppMotion.showSnackBar(
         context,
-        const SnackBar(
-          content: Text('Alamat tidak bisa dihapus. Coba lagi.'),
-        ),
+        const SnackBar(content: Text('Alamat tidak bisa dihapus. Coba lagi.')),
       );
     }
   }

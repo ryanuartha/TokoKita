@@ -196,7 +196,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                         item.$1,
                         style: TextStyle(
                           color: AppColors.textSecondary,
-                          fontSize: 12,
+                          fontSize: 13,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -329,7 +329,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           if (items.isEmpty)
             Text(
               'Tidak ada varian dengan stok 5 unit atau kurang.',
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
             )
           else
             for (final item in items.take(8))
@@ -342,7 +342,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                         '${item['product_name']} • ${item['sku']}',
                         style: TextStyle(
                           color: AppColors.textPrimary,
-                          fontSize: 12,
+                          fontSize: 13,
                         ),
                       ),
                     ),
@@ -350,7 +350,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       '${item['stock']} unit',
                       style: TextStyle(
                         color: AppColors.errorText,
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -389,15 +389,15 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           const SizedBox(height: 8),
           Text(
             '$errors error tercatat dalam satu jam terakhir.',
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
           ),
           Text(
             '$pendingOrders pesanan masih perlu diproses.',
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
           ),
           Text(
             '$deletionRequests permintaan penghapusan akun menunggu tindak lanjut.',
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
           ),
         ],
       ),

@@ -400,7 +400,7 @@ class _ChatAdminScreenState extends State<ChatAdminScreen> {
                         : 'Asisten demo siap membantu. Pesan hanya tersimpan di perangkat.',
                     style: TextStyle(
                       color: AppColors.textPrimary,
-                      fontSize: 12,
+                      fontSize: 13,
                       height: 1.4,
                     ),
                   ),
@@ -436,7 +436,7 @@ class _ChatAdminScreenState extends State<ChatAdminScreen> {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   _error!,
-                  style: TextStyle(color: AppColors.errorText, fontSize: 12),
+                  style: TextStyle(color: AppColors.errorText, fontSize: 13),
                 ),
               ),
             ),
@@ -512,7 +512,7 @@ class _ChatAdminScreenState extends State<ChatAdminScreen> {
                               style: TextStyle(
                                 color: AppColors.textPrimary,
                                 fontWeight: FontWeight.w700,
-                                fontSize: 12,
+                                fontSize: 13,
                               ),
                             ),
                             const SizedBox(height: 3),
@@ -520,7 +520,7 @@ class _ChatAdminScreenState extends State<ChatAdminScreen> {
                               'Rp${product['price']}',
                               style: TextStyle(
                                 color: AppColors.priceText,
-                                fontSize: 12,
+                                fontSize: 13,
                               ),
                             ),
                           ],
@@ -538,7 +538,7 @@ class _ChatAdminScreenState extends State<ChatAdminScreen> {
                       color: isMine
                           ? AppColors.primaryForeground
                           : AppColors.textPrimary,
-                      fontSize: 12,
+                      fontSize: 13,
                       height: 1.4,
                     ),
                   ),
@@ -571,7 +571,7 @@ class _ChatAdminScreenState extends State<ChatAdminScreen> {
             Text(
               _error!,
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
             ),
             const SizedBox(height: 12),
             TextButton(
@@ -622,7 +622,7 @@ class _ChatAdminScreenState extends State<ChatAdminScreen> {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: AppColors.textSecondary,
-                        fontSize: 12,
+                        fontSize: 13,
                       ),
                     ),
                   ],
@@ -904,7 +904,7 @@ class _AdminChatInboxScreenState extends State<AdminChatInboxScreen> {
                           : 'Percakapan pelanggan tidak bisa dimuat.',
                       style: TextStyle(
                         color: AppColors.textSecondary,
-                        fontSize: 12,
+                        fontSize: 13,
                       ),
                     ),
                   )
@@ -935,7 +935,7 @@ class _AdminChatInboxScreenState extends State<AdminChatInboxScreen> {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: AppColors.textPrimary,
-                            fontSize: 12,
+                            fontSize: 13,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -945,7 +945,7 @@ class _AdminChatInboxScreenState extends State<AdminChatInboxScreen> {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: AppColors.textSecondary,
-                            fontSize: 12,
+                            fontSize: 13,
                           ),
                         ),
                         trailing: Icon(

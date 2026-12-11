@@ -102,7 +102,7 @@ class _LegalInformationScreenState extends State<LegalInformationScreen> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: AppColors.textSecondary,
-                      fontSize: 12,
+                      fontSize: 13,
                     ),
                   ),
                 ],
@@ -135,7 +135,7 @@ class _LegalInformationScreenState extends State<LegalInformationScreen> {
             text.isEmpty ? 'Kebijakan ini belum tersedia.' : text,
             style: TextStyle(
               color: AppColors.textSecondary,
-              fontSize: 12,
+              fontSize: 13,
               height: 1.5,
             ),
           ),

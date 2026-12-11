@@ -310,7 +310,7 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
                                 'Nama Lengkap',
                                 style: TextStyle(
                                   fontWeight: FontWeight.w500,
-                                  fontSize: 12,
+                                  fontSize: 13,
                                 ),
                               ),
                               const SizedBox(height: 6),
@@ -357,7 +357,7 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
                                 'Alamat Email',
                                 style: TextStyle(
                                   fontWeight: FontWeight.w500,
-                                  fontSize: 12,
+                                  fontSize: 13,
                                 ),
                               ),
                               const SizedBox(height: 6),
@@ -407,7 +407,7 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
                                 'Nomor Telepon',
                                 style: TextStyle(
                                   fontWeight: FontWeight.w500,
-                                  fontSize: 12,
+                                  fontSize: 13,
                                 ),
                               ),
                               const SizedBox(height: 6),

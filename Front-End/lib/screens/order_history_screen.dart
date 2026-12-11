@@ -284,7 +284,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: AppColors.textSecondary,
-                          fontSize: 12,
+                          fontSize: 13,
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -345,7 +345,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                                     fontWeight: isSelected
                                         ? FontWeight.w700
                                         : FontWeight.w500,
-                                    fontSize: 12,
+                                    fontSize: 13,
                                   ),
                                 ),
                               ),
@@ -370,7 +370,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                                       'Belum ada pesanan berstatus "$_selectedFilter".',
                                       style: TextStyle(
                                         color: AppColors.textSecondary,
-                                        fontSize: 12,
+                                        fontSize: 13,
                                       ),
                                     ),
                                   ],
@@ -475,7 +475,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                                                   style: TextStyle(
                                                     color:
                                                         AppColors.textPrimary,
-                                                    fontSize: 12,
+                                                    fontSize: 13,
                                                     fontWeight: FontWeight.w700,
                                                   ),
                                                 ),
@@ -503,7 +503,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                                                       TextOverflow.ellipsis,
                                                   style: TextStyle(
                                                     color: statusColor,
-                                                    fontSize: 12,
+                                                    fontSize: 13,
                                                     fontWeight: FontWeight.w700,
                                                   ),
                                                 ),
@@ -546,7 +546,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                                                       style: TextStyle(
                                                         color: AppColors
                                                             .textPrimary,
-                                                        fontSize: 12,
+                                                        fontSize: 13,
                                                         fontWeight:
                                                             FontWeight.w500,
                                                       ),
@@ -557,7 +557,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                                                       style: TextStyle(
                                                         color: AppColors
                                                             .textSecondary,
-                                                        fontSize: 12,
+                                                        fontSize: 13,
                                                       ),
                                                     ),
                                                   ],
@@ -585,7 +585,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                                                   style: TextStyle(
                                                     color:
                                                         AppColors.textSecondary,
-                                                    fontSize: 12,
+                                                    fontSize: 13,
                                                   ),
                                                 ),
                                               ),

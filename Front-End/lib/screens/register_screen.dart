@@ -299,9 +299,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                           onTap: _dismissFieldWarnings,
                                           style: AppTypography.bodyRegular,
                                           decoration: authInputDecoration(
-                                            hint:
-                                                _nameError ??
-                                                'Nama lengkap',
+                                            hint: _nameError ?? 'Nama lengkap',
                                             icon: Icons.person_outline_rounded,
                                             hasError: _nameError != null,
                                           ),

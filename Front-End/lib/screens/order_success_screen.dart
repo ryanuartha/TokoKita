@@ -39,7 +39,7 @@ class OrderSuccessScreen extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
           ),
         ),
         const SizedBox(width: 8),
@@ -124,7 +124,7 @@ class OrderSuccessScreen extends StatelessWidget {
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   color: AppColors.textSecondary,
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   height: 1.4,
                                 ),
                               ),

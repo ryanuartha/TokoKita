@@ -195,21 +195,21 @@ class _AdminActivityScreenState extends State<AdminActivityScreen> {
                 'Pengguna ${item['user_id']}',
                 style: TextStyle(
                   color: AppColors.textPrimary,
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 6),
               Text(
                 item['reason']?.toString() ?? '',
-                style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
               ),
               const SizedBox(height: 6),
               Text(
                 status,
                 style: TextStyle(
                   color: AppColors.primaryText,
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -338,14 +338,14 @@ class _AdminActivityScreenState extends State<AdminActivityScreen> {
             title,
             style: TextStyle(
               color: AppColors.textPrimary,
-              fontSize: 12,
+              fontSize: 13,
               fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 4),
           Text(
             subtitle,
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
           ),
           if (date != null) ...[
             const SizedBox(height: 6),

@@ -155,7 +155,7 @@ class _ReviewModerationScreenState extends State<ReviewModerationScreen> {
                                 '${review['product_id']} • ${review['rating']} bintang',
                                 style: TextStyle(
                                   color: AppColors.textPrimary,
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -172,7 +172,7 @@ class _ReviewModerationScreenState extends State<ReviewModerationScreen> {
                             review['comment'].toString(),
                             style: TextStyle(
                               color: AppColors.textSecondary,
-                              fontSize: 12,
+                              fontSize: 13,
                             ),
                           ),
                         if (imagePaths.isNotEmpty) ...[

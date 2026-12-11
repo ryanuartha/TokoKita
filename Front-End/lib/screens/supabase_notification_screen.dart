@@ -378,7 +378,7 @@ class _SupabaseNotificationScreenState
                                         notification['title']?.toString() ?? '',
                                         style: TextStyle(
                                           color: AppColors.textPrimary,
-                                          fontSize: 12,
+                                          fontSize: 13,
                                           fontWeight: FontWeight.w700,
                                         ),
                                       ),
@@ -388,7 +388,7 @@ class _SupabaseNotificationScreenState
                                         style: TextStyle(
                                           color: AppColors
                                               .textSecondaryHighContrast,
-                                          fontSize: 12,
+                                          fontSize: 13,
                                           height: 1.35,
                                         ),
                                       ),

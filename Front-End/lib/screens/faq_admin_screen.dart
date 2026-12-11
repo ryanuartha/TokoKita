@@ -256,7 +256,7 @@ class _FaqAdminScreenState extends State<FaqAdminScreen> {
                                 faq['question']?.toString() ?? '',
                                 style: TextStyle(
                                   color: AppColors.textPrimary,
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -277,7 +277,7 @@ class _FaqAdminScreenState extends State<FaqAdminScreen> {
                           faq['answer']?.toString() ?? '',
                           style: TextStyle(
                             color: AppColors.textSecondary,
-                            fontSize: 12,
+                            fontSize: 13,
                           ),
                         ),
                         const SizedBox(height: 6),

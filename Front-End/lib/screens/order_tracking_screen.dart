@@ -296,7 +296,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   _isBackendOrder
                       ? 'Ulasan tersimpan di akun dan diverifikasi berdasarkan pesanan.'
                       : 'Ulasan demo tersimpan di perangkat.',
-                  style: const TextStyle(fontSize: 12),
+                  style: const TextStyle(fontSize: 13),
                 ),
                 const SizedBox(height: 10),
                 OutlinedButton.icon(
@@ -447,7 +447,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
 
     return Container(
       key: const ValueKey('tracking-customer-reviews-card'),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.cardSurface,
         borderRadius: BorderRadius.circular(AppRadii.card),
@@ -470,7 +470,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 : 'Beri penilaian untuk produk yang Anda terima. Ulasan hanya tersimpan di perangkat dalam mode demo.',
             style: TextStyle(
               color: AppColors.textSecondary,
-              fontSize: 12,
+              fontSize: 13,
               height: 1.4,
             ),
           ),
@@ -500,7 +500,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                           ].join(' • '),
                           style: TextStyle(
                             color: AppColors.textSecondary,
-                            fontSize: 12,
+                            fontSize: 13,
                           ),
                         ),
                     ],
@@ -511,7 +511,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                     'Sudah diulas',
                     style: TextStyle(
                       color: AppColors.successText,
-                      fontSize: 12,
+                      fontSize: 13,
                       fontWeight: FontWeight.w700,
                     ),
                   )
@@ -863,29 +863,29 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
               fontWeight: FontWeight.w700,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           Text(
             _isBackendOrder
                 ? 'Ajukan retur maksimal 7 hari setelah pesanan selesai. Tim toko akan meninjau pengajuan dan memproses pengembalian dana.'
                 : 'Ajukan retur maksimal 7 hari setelah pesanan diterima. Proses retur di halaman ini hanya simulasi.',
             style: TextStyle(
               color: AppColors.textSecondary,
-              fontSize: 12,
+              fontSize: 13,
               height: 1.4,
             ),
           ),
           if (request != null) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             Text(
               'Status: ${orderStatusLabel(status ?? '')}',
               style: TextStyle(
                 color: AppColors.primaryText,
-                fontSize: 12,
+                fontSize: 13,
                 fontWeight: FontWeight.w700,
               ),
             ),
             if (reason != null) ...[
-              const SizedBox(height: 4),
+              const SizedBox(height: 2),
               ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 36),
                 child: Text(
@@ -894,50 +894,62 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: AppColors.textSecondary,
-                    fontSize: 12,
+                    fontSize: 13,
                     height: 1.4,
                   ),
                 ),
               ),
             ],
             if (status == 'Menunggu Peninjauan (Simulasi)') ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               Text(
                 'Perubahan status ini hanya tersimpan pada perangkat.',
                 style: TextStyle(
                   color: AppColors.textSecondary,
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 8),
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton(
-                  onPressed: _isUpdating
-                      ? null
-                      : () => _runReturnAction(
-                          () => OrderStore.resolveReturnRequest(
-                            widget.orderId,
-                            approved: true,
-                          ),
-                        ),
-                  child: const Text('Simulasikan persetujuan retur'),
-                ),
-              ),
-              TextButton(
-                onPressed: _isUpdating
-                    ? null
-                    : () => _runReturnAction(
-                        () => OrderStore.resolveReturnRequest(
-                          widget.orderId,
-                          approved: false,
-                        ),
+              const SizedBox(height: 6),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        textStyle: const TextStyle(fontSize: 13),
                       ),
-                child: const Text('Simulasikan penolakan retur'),
+                      onPressed: _isUpdating
+                          ? null
+                          : () => _runReturnAction(
+                              () => OrderStore.resolveReturnRequest(
+                                widget.orderId,
+                                approved: true,
+                              ),
+                            ),
+                      child: const Text('Setujui retur'),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: TextButton(
+                      style: TextButton.styleFrom(
+                        textStyle: const TextStyle(fontSize: 13),
+                      ),
+                      onPressed: _isUpdating
+                          ? null
+                          : () => _runReturnAction(
+                              () => OrderStore.resolveReturnRequest(
+                                widget.orderId,
+                                approved: false,
+                              ),
+                            ),
+                      child: const Text('Tolak retur'),
+                    ),
+                  ),
+                ],
               ),
             ] else if (status == 'Disetujui (Simulasi)') ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton(
@@ -951,7 +963,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 ),
               ),
             ] else if (status == 'Barang Diterima (Simulasi)') ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton(
@@ -965,7 +977,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
               ),
             ],
           ] else if (canRequest) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             SizedBox(
               width: double.infinity,
               child: OutlinedButton(
@@ -977,7 +989,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
             const SizedBox(height: 8),
             Text(
               'Batas pengajuan retur telah lewat.',
-              style: TextStyle(color: AppColors.textMuted, fontSize: 12),
+              style: TextStyle(color: AppColors.textMuted, fontSize: 13),
             ),
           ],
         ],
@@ -1090,7 +1102,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                               style: TextStyle(
                                 color: AppColors.textPrimary,
                                 fontWeight: FontWeight.w700,
-                                fontSize: 12,
+                                fontSize: 13,
                               ),
                             );
                             final orderStatus = Text(
@@ -1101,7 +1113,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                               textAlign: TextAlign.end,
                               style: TextStyle(
                                 color: statusColor,
-                                fontSize: 12,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w700,
                               ),
                             );
@@ -1172,7 +1184,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                         'Alamat Tujuan Pengiriman',
                         style: TextStyle(
                           color: AppColors.textPrimary,
-                          fontSize: 12,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -1183,7 +1195,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                             : _order['recipientName'] as String? ??
                                   widget.recipientName,
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: AppColors.textPrimary,
                         ),
@@ -1195,7 +1207,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                         Text(
                           _order['recipientPhone'] as String,
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 13,
                             color: AppColors.textSecondary,
                           ),
                         ),
@@ -1207,7 +1219,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                             : _order['shippingAddress'] as String? ??
                                   widget.shippingAddress,
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 13,
                           color: AppColors.textSecondary,
                           height: 1.3,
                         ),
@@ -1231,7 +1243,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                           'Status kurir: ${_order['shippingStatus']}',
                           style: TextStyle(
                             color: AppColors.textSecondary,
-                            fontSize: 12,
+                            fontSize: 13,
                           ),
                         ),
                       ],
@@ -1275,7 +1287,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   ),
                 ),
                 if (_isLocalOrder) ...[
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 8),
                   _buildNotice(
                     'Mode simulasi: status pengiriman bisa diubah manual. Pesanan belum diteruskan ke kurir.',
                   ),
@@ -1323,7 +1335,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                           'Belum ada pembaruan status.',
                           style: TextStyle(
                             color: AppColors.textSecondary,
-                            fontSize: 12,
+                            fontSize: 13,
                           ),
                         )
                       else
@@ -1371,7 +1383,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                           color: isFirst
                                               ? AppColors.primary
                                               : AppColors.textPrimary,
-                                          fontSize: 12,
+                                          fontSize: 13,
                                           fontWeight: isFirst
                                               ? FontWeight.w700
                                               : FontWeight.w500,
@@ -1383,7 +1395,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                           step['description'] as String,
                                           style: TextStyle(
                                             color: AppColors.textSecondary,
-                                            fontSize: 12,
+                                            fontSize: 13,
                                           ),
                                         ),
                                       ],
@@ -1497,7 +1509,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
         message,
         style: TextStyle(
           color: AppColors.textPrimary,
-          fontSize: 12,
+          fontSize: 13,
           height: 1.4,
         ),
       ),

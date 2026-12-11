@@ -483,7 +483,7 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
                 orderStatusLabel(status),
                 style: TextStyle(
                   color: AppColors.primaryText,
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -492,34 +492,34 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
           const SizedBox(height: 4),
           Text(
             '${order['payment_method'] ?? ''} • Rp ${order['total'] ?? 0}',
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
           ),
           if (order['tracking_number']?.toString().isNotEmpty == true) ...[
             const SizedBox(height: 6),
             Text(
               'Resi: ${order['carrier'] ?? ''} ${order['tracking_number']}',
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
             ),
           ],
           if (order['shipping_status']?.toString().isNotEmpty == true) ...[
             const SizedBox(height: 4),
             Text(
               'Status kurir: ${order['shipping_status']}',
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
             ),
           ],
           if (shipmentState != null) ...[
             const SizedBox(height: 4),
             Text(
               'Booking Biteship: $shipmentState',
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
             ),
           ],
           if (shipment?['error_message']?.toString().isNotEmpty == true) ...[
             const SizedBox(height: 4),
             Text(
               shipment!['error_message'].toString(),
-              style: TextStyle(color: AppColors.errorText, fontSize: 12),
+              style: TextStyle(color: AppColors.errorText, fontSize: 13),
             ),
           ],
           if (canBookShipment || isShipped) ...[
@@ -574,7 +574,7 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
         const SizedBox(height: 4),
         Text(
           request['reason'] as String? ?? '',
-          style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
         ),
         if (canReview) ...[
           const SizedBox(height: 8),
@@ -614,7 +614,7 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
                   'Metode pembayaran ini tidak mendukung refund otomatis. Selesaikan pengembalian di luar aplikasi terlebih dahulu.',
                   style: TextStyle(
                     color: AppColors.textSecondary,
-                    fontSize: 12,
+                    fontSize: 13,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -657,7 +657,7 @@ class _SellerOperationsScreenState extends State<SellerOperationsScreen> {
     ),
     child: Text(
       _error!,
-      style: TextStyle(color: AppColors.errorText, fontSize: 12),
+      style: TextStyle(color: AppColors.errorText, fontSize: 13),
     ),
   );
 }

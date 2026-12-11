@@ -1058,7 +1058,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: AppColors.textSecondary,
-                  fontSize: 12,
+                  fontSize: 13,
                   height: 1.4,
                 ),
               ),
@@ -1782,7 +1782,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                     style: TextStyle(
                       color: AppColors.textPrimary,
                       fontWeight: FontWeight.w500,
-                      fontSize: 12,
+                      fontSize: 13,
                     ),
                   ),
                   onTap: () {
@@ -1800,7 +1800,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                     style: TextStyle(
                       color: AppColors.textPrimary,
                       fontWeight: FontWeight.w500,
-                      fontSize: 12,
+                      fontSize: 13,
                     ),
                   ),
                   onTap: () {
@@ -1818,7 +1818,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                       'Hapus Foto Profil',
                       style: TextStyle(
                         fontWeight: FontWeight.w500,
-                        fontSize: 12,
+                        fontSize: 13,
                         color: AppColors.accent,
                       ),
                     ),
@@ -2265,7 +2265,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                   'Tanpa voucher',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 12),
+                  style: TextStyle(fontSize: 13),
                 ),
               ),
             ];
@@ -2278,7 +2278,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                       '${voucher['code']} • ${voucher['description']}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 12),
+                      style: const TextStyle(fontSize: 13),
                     ),
                   ),
                 ),
@@ -2291,7 +2291,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                     'DISKON50 • Hemat Rp15.000',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 12),
+                    style: TextStyle(fontSize: 13),
                   ),
                 ),
                 DropdownMenuItem(
@@ -2300,7 +2300,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                     'BEBASONGKIR • Gratis ongkir',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 12),
+                    style: TextStyle(fontSize: 13),
                   ),
                 ),
                 DropdownMenuItem(
@@ -2309,7 +2309,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                     'PROMOAKHIRTAHUN • Hemat Rp25.000',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 12),
+                    style: TextStyle(fontSize: 13),
                   ),
                 ),
               ]);
@@ -2424,7 +2424,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                                     '${_selectedAddress?['name'] ?? ''} • ${_selectedAddress?['phone'] ?? ''}',
                                     style: TextStyle(
                                       color: AppColors.textPrimary,
-                                      fontSize: 12,
+                                      fontSize: 13,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),
@@ -2433,7 +2433,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                                     _selectedShippingAddress,
                                     style: TextStyle(
                                       color: AppColors.textSecondary,
-                                      fontSize: 12,
+                                      fontSize: 13,
                                       height: 1.4,
                                     ),
                                   ),
@@ -2514,7 +2514,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                         'Pilih metode pembayaran',
                         style: TextStyle(
                           color: AppColors.textPrimary,
-                          fontSize: 12,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -2604,7 +2604,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                                                   style: TextStyle(
                                                     color:
                                                         AppColors.textSecondary,
-                                                    fontSize: 12,
+                                                    fontSize: 13,
                                                   ),
                                                 ),
                                               ],
@@ -2637,7 +2637,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                           'Pilih kurir dan layanan:',
                           style: TextStyle(
                             color: AppColors.textPrimary,
-                            fontSize: 12,
+                            fontSize: 13,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -2693,7 +2693,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                         'Pilih Voucher:',
                         style: TextStyle(
                           color: AppColors.textPrimary,
-                          fontSize: 12,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -2734,7 +2734,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                             : 'Ongkir simulasi Rp10.000 per pesanan.',
                         style: TextStyle(
                           color: AppColors.textSecondary,
-                          fontSize: 12,
+                          fontSize: 13,
                           height: 1.4,
                         ),
                       ),
@@ -2744,7 +2744,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                           shippingRateError!,
                           style: TextStyle(
                             color: AppColors.errorText,
-                            fontSize: 12,
+                            fontSize: 13,
                           ),
                         ),
                       ],
@@ -2759,7 +2759,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                           '${selectedVoucher['applicable_payment_method']}.',
                           style: TextStyle(
                             color: AppColors.warningText,
-                            fontSize: 12,
+                            fontSize: 13,
                           ),
                         ),
                       ],
@@ -2773,7 +2773,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                           '${_formatRupiah((selectedVoucher['minimum_subtotal'] as num).toInt())}.',
                           style: TextStyle(
                             color: AppColors.warningText,
-                            fontSize: 12,
+                            fontSize: 13,
                           ),
                         ),
                       ],
@@ -3077,7 +3077,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTypography.authSupporting.copyWith(
-                            fontSize: 12,
+                            fontSize: 13,
                             height: 1.2,
                             color: AppColors.appBarForeground.withValues(
                               alpha: 0.82,
@@ -3228,7 +3228,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                 '${_favoriteProducts.length} produk tersimpan',
                 style: TextStyle(
                   color: AppColors.appBarForeground.withValues(alpha: 0.82),
-                  fontSize: 12,
+                  fontSize: 13,
                 ),
               ),
             ],
@@ -3275,7 +3275,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                 '$_totalCartCount barang di keranjang',
                 style: TextStyle(
                   color: AppColors.appBarForeground.withValues(alpha: 0.82),
-                  fontSize: 12,
+                  fontSize: 13,
                 ),
               ),
             ],
@@ -4123,7 +4123,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                                   promo['badgeBg'] == AppColors.successSurface
                                   ? AppColors.successTextHighContrast
                                   : AppColors.primaryText,
-                              fontSize: 12,
+                              fontSize: 13,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -4146,7 +4146,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                       promo['sub'] as String,
                       style: TextStyle(
                         color: AppColors.primaryForeground,
-                        fontSize: 12,
+                        fontSize: 13,
                       ),
                     ),
                   ],
@@ -4156,7 +4156,7 @@ class _ProductDashboardState extends State<ProductDashboard>
               Text(
                 'Kode Voucher Promo',
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: AppColors.textSecondaryHighContrast,
                 ),
@@ -4256,7 +4256,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                               'Salin Kode',
                               style: TextStyle(
                                 color: AppColors.primaryForeground,
-                                fontSize: 12,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -4271,7 +4271,7 @@ class _ProductDashboardState extends State<ProductDashboard>
               Text(
                 'Syarat & Ketentuan',
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: AppColors.textPrimary,
                 ),
@@ -4281,7 +4281,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                 promo['terms'] as String,
                 key: const ValueKey('promo-voucher-terms'),
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 13,
                   color: AppColors.textSecondaryHighContrast,
                   height: 1.45,
                 ),
@@ -4290,7 +4290,7 @@ class _ProductDashboardState extends State<ProductDashboard>
               Text(
                 'Potongan akan terlihat pada ringkasan pembayaran setelah voucher digunakan.',
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 13,
                   color: AppColors.textSecondaryHighContrast,
                   height: 1.45,
                 ),
@@ -4560,7 +4560,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                                             ? AppColors.primary
                                             : AppColors.textPrimary)
                                       : AppColors.textSecondaryHighContrast,
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   fontWeight: isSelected
                                       ? FontWeight.w700
                                       : FontWeight.w500,
@@ -4723,7 +4723,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                               color: isSelected
                                   ? activeColor
                                   : inactiveLabelColor,
-                              fontSize: 12,
+                              fontSize: 13,
                               fontWeight: isSelected
                                   ? FontWeight.w700
                                   : FontWeight.w500,
@@ -4789,7 +4789,7 @@ class _ProductDashboardState extends State<ProductDashboard>
           child: Text(
             keyword,
             style: AppTypography.cardTitle.copyWith(
-              fontSize: 12,
+              fontSize: 13,
               color: isSelected
                   ? AppColors.textPrimary
                   : AppColors.textSecondaryHighContrast,
@@ -4836,7 +4836,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                   'Dikirim ke',
                   style: AppTypography.authSecondary.copyWith(
                     color: colorScheme.onSurfaceVariant,
-                    fontSize: 12,
+                    fontSize: 13,
                     height: 1.2,
                   ),
                 ),
@@ -4848,7 +4848,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.cardTitle.copyWith(
                       color: colorScheme.onSurface,
-                      fontSize: 12,
+                      fontSize: 13,
                       fontWeight: FontWeight.w500,
                       height: 1.2,
                     ),
@@ -4935,7 +4935,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                       textAlign: TextAlign.center,
                       style: AppTypography.cardTitle.copyWith(
                         color: AppColors.textPrimary,
-                        fontSize: 12,
+                        fontSize: 13,
                         height: 1.15,
                       ),
                     ),
@@ -5468,7 +5468,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                       : 'Hasil pencarian foto lokal',
                   style: TextStyle(
                     color: AppColors.textPrimary,
-                    fontSize: 12,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -5479,7 +5479,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                       : '$resultCount produk ditemukan berdasarkan kemiripan warna. Pencarian dilakukan di perangkat, bukan dengan AI.',
                   style: TextStyle(
                     color: AppColors.textSecondary,
-                    fontSize: 12,
+                    fontSize: 13,
                     height: 1.35,
                   ),
                 ),
@@ -5585,7 +5585,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                             'Katalog server belum tersinkron. Checkout dinonaktifkan sampai data harga dan stok terbaru tersedia.',
                             style: TextStyle(
                               color: AppColors.textPrimary,
-                              fontSize: 12,
+                              fontSize: 13,
                               height: 1.35,
                             ),
                           ),
@@ -5700,7 +5700,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                               Text(
                                 'Populer:',
                                 style: AppTypography.cardTitle.copyWith(
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   color: AppColors.textSecondaryHighContrast,
                                 ),
                               ),
@@ -6100,7 +6100,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                     key: ValueKey('cart-variant-${line.displayKey}'),
                     style: TextStyle(
                       color: AppColors.textSecondaryHighContrast,
-                      fontSize: 12,
+                      fontSize: 13,
                     ),
                   ),
                   if (_hasProductVariants(product))
@@ -6116,7 +6116,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                       icon: const Icon(Icons.edit_outlined, size: 14),
                       label: const Text(
                         'Ubah varian',
-                        style: TextStyle(fontSize: 12),
+                        style: TextStyle(fontSize: 13),
                       ),
                     ),
                 ],
@@ -6130,7 +6130,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                   'Stok tersisa ${_availableStock(product.id, initialStock: product.initialStock, size: line.size, color: line.color)} unit',
                   style: TextStyle(
                     color: AppColors.textSecondaryHighContrast,
-                    fontSize: 12,
+                    fontSize: 13,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -6547,7 +6547,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                             'Checkout (${_cartItemChecked.length})',
                             style: const TextStyle(
                               fontWeight: FontWeight.w700,
-                              fontSize: 12,
+                              fontSize: 13,
                             ),
                           ),
                   ),
@@ -6935,7 +6935,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                             Text(
                               'Riwayat',
                               style: TextStyle(
-                                fontSize: 12,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),

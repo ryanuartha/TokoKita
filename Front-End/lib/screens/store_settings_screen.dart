@@ -248,7 +248,7 @@ class _StoreSettingsScreenState extends State<StoreSettingsScreen> {
                                     : 'Simpan Pengaturan',
                                 style: TextStyle(
                                   color: AppColors.primaryForeground,
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -305,7 +305,7 @@ class _StoreSettingsScreenState extends State<StoreSettingsScreen> {
           label,
           style: TextStyle(
             color: AppColors.textPrimary,
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: FontWeight.w500,
           ),
         ),

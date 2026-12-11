@@ -141,7 +141,7 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
                                 method['desc'] as String,
                                 style: TextStyle(
                                   color: AppColors.textSecondary,
-                                  fontSize: 12,
+                                  fontSize: 13,
                                 ),
                               ),
                             ],
@@ -163,7 +163,7 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
                               'Aktif',
                               style: TextStyle(
                                 color: AppColors.primaryText,
-                                fontSize: 12,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),

@@ -147,7 +147,7 @@ class NotificationScreen extends StatelessWidget {
                                         orderStatusLabel(status),
                                         style: TextStyle(
                                           color: AppColors.textPrimary,
-                                          fontSize: 12,
+                                          fontSize: 13,
                                           fontWeight: FontWeight.w700,
                                         ),
                                       ),
@@ -159,7 +159,7 @@ class NotificationScreen extends StatelessWidget {
                                         style: TextStyle(
                                           color: AppColors
                                               .textSecondaryHighContrast,
-                                          fontSize: 12,
+                                          fontSize: 13,
                                           height: 1.35,
                                         ),
                                       ),

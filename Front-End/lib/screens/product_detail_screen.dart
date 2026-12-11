@@ -233,7 +233,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           value,
           style: isTotal
               ? AppTypography.priceTag
-              : TextStyle(color: AppColors.textPrimary, fontSize: 12),
+              : TextStyle(color: AppColors.textPrimary, fontSize: 13),
         ),
       ],
     );
@@ -410,7 +410,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                   'Alamat: ${widget.userName}',
                                   style: TextStyle(
                                     color: AppColors.textPrimary,
-                                    fontSize: 12,
+                                    fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
@@ -421,7 +421,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     color: AppColors.textSecondary,
-                                    fontSize: 12,
+                                    fontSize: 13,
                                   ),
                                 ),
                               ],
@@ -463,7 +463,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       'Pilih Cara Bayar:',
                       style: TextStyle(
                         color: AppColors.textPrimary,
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -530,7 +530,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                               overflow: TextOverflow.ellipsis,
                                               style: TextStyle(
                                                 color: AppColors.textPrimary,
-                                                fontSize: 12,
+                                                fontSize: 13,
                                                 fontWeight: isSelected
                                                     ? FontWeight.w700
                                                     : FontWeight.w500,
@@ -681,7 +681,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               title,
               style: TextStyle(
                 color: AppColors.textPrimary,
-                fontSize: 12,
+                fontSize: 13,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -689,7 +689,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               'Dipilih: $selected',
               style: TextStyle(
                 color: AppColors.primaryText,
-                fontSize: 12,
+                fontSize: 13,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -747,7 +747,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 label,
                 style: TextStyle(
                   color: isSelected ? AppColors.primary : AppColors.textPrimary,
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                 ),
               ),
@@ -905,7 +905,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           semanticsLabel: 'Foto 1 dari 1',
                           style: TextStyle(
                             color: AppColors.textPrimary,
-                            fontSize: 12,
+                            fontSize: 13,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -941,7 +941,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               text: product.formattedOriginalPrice!,
                               style: TextStyle(
                                 color: AppColors.textSecondary,
-                                fontSize: 12,
+                                fontSize: 13,
                               ),
                               lineColor: AppColors.textSecondary,
                             ),
@@ -961,7 +961,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                   'Hemat ${product.discountPercentage}%',
                                   style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 12,
+                                    fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
@@ -982,7 +982,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               'Stok varian: $_selectedVariantStock unit',
                               style: TextStyle(
                                 color: AppColors.textSecondary,
-                                fontSize: 12,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -1015,7 +1015,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                   style: TextStyle(
                                     color: AppColors.textPrimary,
                                     fontWeight: FontWeight.w700,
-                                    fontSize: 12,
+                                    fontSize: 13,
                                   ),
                                 ),
                               ],
@@ -1024,7 +1024,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               '($_displayReviewCount ulasan)',
                               style: TextStyle(
                                 color: AppColors.textSecondary,
-                                fontSize: 12,
+                                fontSize: 13,
                               ),
                             ),
                           ] else
@@ -1032,7 +1032,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               'Belum ada ulasan',
                               style: TextStyle(
                                 color: AppColors.textSecondary,
-                                fontSize: 12,
+                                fontSize: 13,
                               ),
                             ),
                           Text(
@@ -1045,7 +1045,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                 : 'Belum terjual',
                             style: TextStyle(
                               color: AppColors.textSecondary,
-                              fontSize: 12,
+                              fontSize: 13,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -1107,7 +1107,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: AppColors.textSecondary,
-                                fontSize: 12,
+                                fontSize: 13,
                               ),
                             ),
                           ],
@@ -1149,7 +1149,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                   'Informasi Pengiriman',
                                   style: TextStyle(
                                     color: AppColors.textPrimary,
-                                    fontSize: 12,
+                                    fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
@@ -1158,7 +1158,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                   'Perkiraan ongkir Rp10.000. Pilihan kurir dan biaya sebenarnya belum tersedia dalam mode demo.',
                                   style: TextStyle(
                                     color: AppColors.textSecondary,
-                                    fontSize: 12,
+                                    fontSize: 13,
                                   ),
                                 ),
                               ],
@@ -1193,7 +1193,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                   'Perlindungan Produk',
                                   style: TextStyle(
                                     color: AppColors.textPrimary,
-                                    fontSize: 12,
+                                    fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
@@ -1202,7 +1202,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                   'Ajukan retur maksimal 7 hari setelah pesanan diterima. Pengajuan dari aplikasi belum diteruskan ke tim toko.',
                                   style: TextStyle(
                                     color: AppColors.textSecondary,
-                                    fontSize: 12,
+                                    fontSize: 13,
                                   ),
                                 ),
                               ],
@@ -1264,7 +1264,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: AppColors.textPrimary,
-                                fontSize: 12,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -1383,7 +1383,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         product.detailDescription,
                         style: TextStyle(
                           color: AppColors.textSecondary,
-                          fontSize: 12,
+                          fontSize: 13,
                           height: 1.6,
                         ),
                       ),
@@ -1418,7 +1418,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           'Memuat ulasan...',
                           style: TextStyle(
                             color: AppColors.textSecondary,
-                            fontSize: 12,
+                            fontSize: 13,
                           ),
                         )
                       else if (_customerReviewsError != null)
@@ -1426,7 +1426,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           _customerReviewsError!,
                           style: TextStyle(
                             color: AppColors.warningText,
-                            fontSize: 12,
+                            fontSize: 13,
                           ),
                         )
                       else if (_customerReviews.isEmpty)
@@ -1434,7 +1434,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           'Belum ada ulasan untuk produk ini.',
                           style: TextStyle(
                             color: AppColors.textSecondary,
-                            fontSize: 12,
+                            fontSize: 13,
                             height: 1.4,
                           ),
                         )
@@ -1517,7 +1517,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                           ? AppColors.stockAvailableText
                                           : AppColors.primary,
                                       fontWeight: FontWeight.w700,
-                                      fontSize: 12,
+                                      fontSize: 13,
                                     ),
                                   ),
                                 ],
@@ -1605,7 +1605,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             Text(
               label,
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 13,
                 fontWeight: FontWeight.w500,
                 color: AppColors.textPrimary,
               ),
@@ -1740,7 +1740,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               comment,
               style: TextStyle(
                 color: AppColors.textSecondary,
-                fontSize: 12,
+                fontSize: 13,
                 height: 1.4,
               ),
             ),

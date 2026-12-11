@@ -184,7 +184,7 @@ class _AddressLocationPickerScreenState
                   'Geser peta untuk memilih titik alamat, lalu lengkapi alamat jalan sebelum menyimpan.',
                   style: TextStyle(
                     color: AppColors.textSecondary,
-                    fontSize: 12,
+                    fontSize: 13,
                     height: 1.4,
                   ),
                 ),
@@ -288,7 +288,7 @@ class _AddressLocationPickerScreenState
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       color: AppColors.textPrimary,
-                                      fontSize: 12,
+                                      fontSize: 13,
                                     ),
                                   ),
                                   const SizedBox(height: 8),
@@ -310,7 +310,7 @@ class _AddressLocationPickerScreenState
                                     'Memuat peta…',
                                     style: TextStyle(
                                       color: AppColors.textPrimary,
-                                      fontSize: 12,
+                                      fontSize: 13,
                                     ),
                                   ),
                                 ],
@@ -363,7 +363,7 @@ class _AddressLocationPickerScreenState
                           key: const ValueKey('address-selected-coordinates'),
                           style: TextStyle(
                             color: AppColors.textSecondary,
-                            fontSize: 12,
+                            fontSize: 13,
                           ),
                         ),
                         const SizedBox(height: 10),

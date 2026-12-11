@@ -34,23 +34,9 @@ class ProductCardGrid extends StatefulWidget {
 
 class _ProductCardGridState extends State<ProductCardGrid> {
   static const double _cardRadius = AppRadii.card;
-  static const double _controlWidth = 28;
-  static const double _controlHeight = 22;
   static const double _imageAspectRatio = 1;
   static const double _spaceSmall = 4;
   static const double _spaceMedium = 8;
-
-  bool _isCartAdded = false;
-
-  void _triggerAddToCartAnimation() {
-    final onAddToCart = widget.onAddToCart;
-    if (onAddToCart == null || !onAddToCart()) return;
-
-    setState(() => _isCartAdded = true);
-    Future.delayed(const Duration(milliseconds: 1500), () {
-      if (mounted) setState(() => _isCartAdded = false);
-    });
-  }
 
   Widget _buildProductImage(BuildContext context) {
     return ProductImageView(
@@ -124,17 +110,6 @@ class _ProductCardGridState extends State<ProductCardGrid> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          widget.product.category.toUpperCase(),
-                          style: AppTypography.subtitle.copyWith(
-                            color: AppColors.categoryForeground(
-                              widget.product.category,
-                            ),
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.5,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
                           widget.product.name,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -169,85 +144,53 @@ class _ProductCardGridState extends State<ProductCardGrid> {
                           ],
                         ),
                         const SizedBox(height: 2),
-                        Wrap(
-                          spacing: _spaceSmall,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.local_shipping_outlined,
-                              color: AppColors.freeShippingIcon,
-                              size: 14,
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.successSurface.withValues(
+                              alpha: 0.12,
                             ),
-                            Text(
-                              'Bebas ongkir',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTypography.subtitle.copyWith(
-                                color: AppColors.textSecondaryHighContrast,
-                                fontWeight: FontWeight.w500,
-                              ),
+                            borderRadius: BorderRadius.circular(AppRadii.badge),
+                          ),
+                          child: Transform.translate(
+                            offset: const Offset(0, 1),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.local_shipping_outlined,
+                                  color: AppColors.freeShippingIcon,
+                                  size: 14,
+                                ),
+                                const SizedBox(width: 4),
+                                Flexible(
+                                  child: Text(
+                                    'Bebas ongkir',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppTypography.subtitle.copyWith(
+                                      color: AppColors.successText,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
                         const SizedBox(height: 2),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Expanded(
-                              child: Transform.translate(
-                                offset: const Offset(0, -3),
-                                child: ProductRatingSummary(
-                                  product: widget.product,
-                                  starColor: AppColors.ratingStar,
-                                ),
+                              child: ProductRatingSummary(
+                                product: widget.product,
+                                starColor: AppColors.ratingStar,
                               ),
                             ),
-                            if (widget.onAddToCart != null) ...[
-                              const SizedBox(width: _spaceSmall),
-                              Tooltip(
-                                message:
-                                    'Tambah ${widget.product.name} ke keranjang',
-                                child: Material(
-                                  type: MaterialType.transparency,
-                                  child: InkWell(
-                                    customBorder: const CircleBorder(),
-                                    onTap: _triggerAddToCartAnimation,
-                                    child: SizedBox(
-                                      width: _controlWidth,
-                                      height: _controlHeight,
-                                      child: Center(
-                                        child: AnimatedSwitcher(
-                                          duration: AppMotion.duration(
-                                            context,
-                                            AppMotion.cartFeedback,
-                                          ),
-                                          switchInCurve:
-                                              AppMotion.stateChangeCurve,
-                                          switchOutCurve:
-                                              AppMotion.stateChangeCurve,
-                                          transitionBuilder:
-                                              AppMotion.iconTransition,
-                                          child: Transform.translate(
-                                            key: ValueKey(_isCartAdded),
-                                            offset: const Offset(0, -6),
-                                            child: Icon(
-                                              _isCartAdded
-                                                  ? Icons.check_rounded
-                                                  : Icons
-                                                        .add_shopping_cart_rounded,
-                                              color: _isCartAdded
-                                                  ? AppColors.successText
-                                                  : AppColors.primary,
-                                              size: 20,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
                           ],
                         ),
                       ],

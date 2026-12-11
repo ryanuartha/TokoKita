@@ -66,7 +66,7 @@ class ProductRatingSummary extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           if (reviewCount > 0) ...[
-            Icon(Icons.star_rounded, color: starColor, size: 12),
+            Icon(Icons.star_rounded, color: starColor, size: 16),
             const SizedBox(width: 2),
             Text(
               rating.toStringAsFixed(1),

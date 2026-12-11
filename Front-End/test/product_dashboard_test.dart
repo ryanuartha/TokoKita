@@ -946,14 +946,9 @@ void main() {
       find.descendant(of: productCard, matching: find.text(product.badge!)),
       findsNothing,
     );
-    final addToCartAction = find
-        .byTooltip('Tambah ${product.name} ke keranjang')
-        .first;
-    expect(tester.getSize(addToCartAction), const Size(28, 22));
-    final cardRect = tester.getRect(productCard);
-    final cartActionRect = tester.getRect(addToCartAction);
-    expect(cartActionRect.right, closeTo(cardRect.right - 8, 0.1));
-    expect(cartActionRect.bottom, closeTo(cardRect.bottom - 4, 0.1));
+    expect(find.byTooltip('Tambah ${product.name} ke keranjang'), findsNothing);
+    expect(find.byIcon(Icons.add_shopping_cart_rounded), findsNothing);
+    expect(find.text(product.category.toUpperCase()), findsNothing);
     final price = find.descendant(
       of: productCard,
       matching: find.text(product.formattedPrice),
@@ -976,71 +971,36 @@ void main() {
           .color,
       AppColors.freeShippingIcon,
     );
-    final shippingRow = find
-        .ancestor(of: shippingLabel, matching: find.byType(Wrap))
-        .first;
+    final shippingLabelWidget = tester.widget<Text>(shippingLabel);
+    expect(shippingLabelWidget.style?.color, AppColors.successText);
     expect(
       tester.getRect(priceRow).top - tester.getRect(productName).bottom,
       closeTo(2, 0.1),
-    );
-    expect(
-      tester.getRect(shippingRow).top - tester.getRect(priceRow).bottom,
-      closeTo(2, 0.1),
-    );
-    expect(
-      cartActionRect.top - tester.getRect(shippingRow).bottom,
-      closeTo(2, 0.1),
-    );
-    expect(
-      tester.getSize(
-        find.descendant(
-          of: addToCartAction,
-          matching: find.byIcon(Icons.add_shopping_cart_rounded),
-        ),
-      ),
-      const Size(20, 20),
     );
     final ratingText = find.descendant(
       of: productCard,
       matching: find.text('${product.rating}'),
     );
-    final cartIcon = find.descendant(
-      of: addToCartAction,
-      matching: find.byIcon(Icons.add_shopping_cart_rounded),
+    final ratingStar = tester.widget<Icon>(
+      find.descendant(
+        of: productCard,
+        matching: find.byIcon(Icons.star_rounded),
+      ),
     );
-    await tester.ensureVisible(cartIcon);
-    await tester.pumpAndSettle();
+    expect(ratingStar.size, 16);
     expect(
       tester.getCenter(ratingText).dy,
-      closeTo(tester.getCenter(cartIcon).dy + 3, 0.1),
-    );
-    expect(
-      tester.getCenter(ratingText).dy,
-      closeTo(tester.getCenter(addToCartAction).dy - 3, 0.1),
-    );
-    expect(
-      tester.getCenter(cartIcon).dy,
-      closeTo(tester.getCenter(addToCartAction).dy - 6, 0.1),
-    );
-
-    final cartIconOffset =
-        tester.getCenter(cartIcon) - tester.getCenter(addToCartAction);
-    await tester.tap(addToCartAction);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 250));
-    final addedCheckIcon = find.descendant(
-      of: addToCartAction,
-      matching: find.byIcon(Icons.check_rounded),
-    );
-    expect(addedCheckIcon, findsOneWidget);
-    final addedActionCenter = tester.getCenter(addToCartAction);
-    expect(
-      tester.getCenter(addedCheckIcon).dx,
-      closeTo(addedActionCenter.dx + cartIconOffset.dx, 0.1),
-    );
-    expect(
-      tester.getCenter(addedCheckIcon).dy,
-      closeTo(addedActionCenter.dy + cartIconOffset.dy, 0.1),
+      closeTo(
+        tester
+            .getCenter(
+              find.descendant(
+                of: productCard,
+                matching: find.byIcon(Icons.star_rounded),
+              ),
+            )
+            .dy,
+        0.1,
+      ),
     );
 
     await tester.ensureVisible(productName);
@@ -1121,7 +1081,6 @@ void main() {
 
         final card = find.byKey(ValueKey('product-card-${product.id}'));
         for (final label in [
-          'Bebas ongkir',
           '(${product.reviewCount} ulasan)',
           '1,5 rb terjual',
           product.formattedOriginalPrice!,
@@ -1134,6 +1093,18 @@ void main() {
                 .style
                 ?.color,
             AppColors.textSecondaryHighContrast,
+          );
+          expect(
+            tester
+                .widget<Text>(
+                  find.descendant(
+                    of: card,
+                    matching: find.text('Bebas ongkir'),
+                  ),
+                )
+                .style
+                ?.color,
+            AppColors.successText,
           );
         }
         expect(
@@ -2408,15 +2379,19 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.ensureVisible(
-      find.byIcon(Icons.add_shopping_cart_rounded).first,
+      find.byKey(ValueKey('product-card-${products.first.id}')),
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Icons.add_shopping_cart_rounded).first);
+    await tester.tap(find.byKey(ValueKey('product-card-${products.first.id}')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('+ Keranjang'));
     await tester.pump();
 
-    expect(find.textContaining('ditambah ke keranjang'), findsOneWidget);
+    expect(find.textContaining('ditambahkan ke keranjang'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 300));
+    Navigator.of(tester.element(find.text('Rincian Produk'))).pop();
+    await tester.pumpAndSettle();
     final cartBadge = find.byKey(const ValueKey('cart-badge-1'));
     expect(cartBadge, findsOneWidget);
     final badgeRect = tester.getRect(cartBadge);
@@ -2470,34 +2445,6 @@ void main() {
       findsOneWidget,
     );
     expect(find.byTooltip('Buka keranjang, 100 barang'), findsOneWidget);
-  });
-
-  testWidgets('Rejected product-card additions do not show a check icon', (
-    tester,
-  ) async {
-    final product = products.first;
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: Center(
-            child: SizedBox(
-              width: 200,
-              child: ProductCardGrid(
-                product: product,
-                onTap: () {},
-                onAddToCart: () => false,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-
-    await tester.tap(find.byTooltip('Tambah ${product.name} ke keranjang'));
-    await tester.pumpAndSettle();
-
-    expect(find.byIcon(Icons.check_rounded), findsNothing);
-    expect(find.byIcon(Icons.add_shopping_cart_rounded), findsOneWidget);
   });
 
   testWidgets('Product image Hero connects the home card to detail', (

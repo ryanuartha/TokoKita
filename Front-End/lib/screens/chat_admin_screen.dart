@@ -551,7 +551,7 @@ class _ChatAdminScreenState extends State<ChatAdminScreen> {
                   color: isMine
                       ? AppColors.primaryForeground
                       : AppColors.textMuted,
-                  fontSize: 10,
+                  fontSize: 11,
                 ),
               ),
             ],

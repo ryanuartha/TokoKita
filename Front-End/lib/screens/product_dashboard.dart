@@ -3183,7 +3183,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(
                                     color: AppColors.logoutForeground,
-                                    fontSize: 10,
+                                    fontSize: 11,
                                     fontWeight: FontWeight.w700,
                                     height: 1,
                                   ),
@@ -4099,7 +4099,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: AppColors.primaryText,
-                                fontSize: 10,
+                                fontSize: 11,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -7032,7 +7032,7 @@ class _ProductDashboardState extends State<ProductDashboard>
                                                       style: TextStyle(
                                                         color: AppColors
                                                             .primaryForeground,
-                                                        fontSize: 10,
+                                                        fontSize: 11,
                                                         fontWeight:
                                                             FontWeight.w700,
                                                         height: 1,

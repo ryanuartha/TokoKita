@@ -287,7 +287,7 @@ class _FaqAdminScreenState extends State<FaqAdminScreen> {
                               : 'Nonaktif • Urutan ${faq['sort_order']}',
                           style: TextStyle(
                             color: AppColors.textMuted,
-                            fontSize: 10,
+                            fontSize: 11,
                           ),
                         ),
                       ],

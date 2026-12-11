@@ -57,20 +57,20 @@ class AppTypography {
   static TextStyle get authSupporting => TextStyle(
     fontFamily: fontFamily,
     color: AppColors.textSecondaryHighContrast,
-    fontSize: 12,
+    fontSize: 14,
     height: 1.4,
   );
 
   static TextStyle get authFieldLabel => TextStyle(
     fontFamily: fontFamily,
     color: AppColors.textPrimary,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: FontWeight.w500,
   );
 
   static const TextStyle authButtonLabel = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: FontWeight.w600,
     letterSpacing: 0.3,
   );
@@ -78,7 +78,7 @@ class AppTypography {
   static TextStyle get authLink => TextStyle(
     fontFamily: fontFamily,
     color: AppColors.primaryText,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: FontWeight.w700,
   );
 
@@ -91,13 +91,13 @@ class AppTypography {
   static TextStyle get authFootnote => TextStyle(
     fontFamily: fontFamily,
     color: AppColors.textSecondaryHighContrast,
-    fontSize: 10,
+    fontSize: 11,
   );
 
   static TextStyle get cardTitle => TextStyle(
     fontFamily: fontFamily,
     color: AppColors.textPrimary,
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: FontWeight.w600,
     height: 1.3,
   );
@@ -105,14 +105,14 @@ class AppTypography {
   static TextStyle get subtitle => TextStyle(
     fontFamily: fontFamily,
     color: AppColors.textSecondary,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: FontWeight.w500,
   );
 
   static TextStyle get captionBadge => TextStyle(
     fontFamily: fontFamily,
     color: AppColors.textPrimary,
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: FontWeight.w500,
     height: 1.27,
   );
@@ -121,6 +121,6 @@ class AppTypography {
   static TextStyle get originalPrice => TextStyle(
     fontFamily: fontFamily,
     color: AppColors.textSecondary,
-    fontSize: 12,
+    fontSize: 13,
   );
 }

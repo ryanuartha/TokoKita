@@ -385,7 +385,7 @@ void main() {
       final productTitle = tester.widget<Text>(
         find.text(products.first.name).first,
       );
-      expect(productTitle.style?.fontSize, 12);
+      expect(productTitle.style?.fontSize, 14);
       expect(productTitle.style?.fontWeight, FontWeight.w600);
 
       final productPrice = tester.widget<Text>(
@@ -395,7 +395,7 @@ void main() {
       expect(productPrice.style?.fontWeight, FontWeight.w700);
 
       final buyNowLabel = tester.widget<Text>(find.text('Beli Sekarang'));
-      expect(buyNowLabel.style?.fontSize, 12);
+      expect(buyNowLabel.style?.fontSize, 14);
       expect(buyNowLabel.style?.fontWeight, FontWeight.w600);
       expect(tester.takeException(), isNull);
     },
@@ -702,7 +702,7 @@ void main() {
       );
       expect(
         tester.widget<Text>(find.text('Lanjutkan Pembayaran')).style?.fontSize,
-        12,
+        14,
       );
 
       await tester.ensureVisible(find.text('Lanjutkan Pembayaran'));

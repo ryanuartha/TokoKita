@@ -228,7 +228,7 @@ void main() {
       expect(ctaDecoration.boxShadow, isNull);
       expect(
         tester.widget<Text>(find.text('Kembali ke Beranda')).style?.fontSize,
-        12,
+        14,
       );
       expect(tester.takeException(), isNull);
     }
@@ -322,7 +322,7 @@ void main() {
             .widget<Text>(find.text('Tandai pembayaran berhasil (demo)'))
             .style
             ?.fontSize,
-        12,
+        14,
       );
       expect(
         tester

@@ -272,7 +272,7 @@ class _ProductCardGridState extends State<ProductCardGrid> {
                       'Baru dilihat',
                       style: TextStyle(
                         color: AppColors.textPrimary,
-                        fontSize: 10,
+                        fontSize: 11,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -295,7 +295,7 @@ class _ProductCardGridState extends State<ProductCardGrid> {
                       'Hemat ${widget.product.discountPercentage}%',
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 10,
+                        fontSize: 11,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.1,
                       ),

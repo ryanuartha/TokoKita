@@ -169,7 +169,7 @@ class NotificationScreen extends StatelessWidget {
                                         style: TextStyle(
                                           color: AppColors
                                               .textSecondaryHighContrast,
-                                          fontSize: 10,
+                                          fontSize: 11,
                                         ),
                                       ),
                                     ],

@@ -542,7 +542,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                               overflow: TextOverflow.ellipsis,
                                               style: TextStyle(
                                                 color: AppColors.textSecondary,
-                                                fontSize: 10,
+                                                fontSize: 11,
                                               ),
                                             ),
                                           ],
@@ -1706,7 +1706,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               if (dateLabel.isNotEmpty)
                 Text(
                   dateLabel,
-                  style: TextStyle(color: AppColors.textMuted, fontSize: 10),
+                  style: TextStyle(color: AppColors.textMuted, fontSize: 11),
                 ),
             ],
           ),
@@ -1728,7 +1728,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 'Pembelian terverifikasi',
                 style: TextStyle(
                   color: AppColors.successText,
-                  fontSize: 10,
+                  fontSize: 11,
                   fontWeight: FontWeight.w600,
                 ),
               ),

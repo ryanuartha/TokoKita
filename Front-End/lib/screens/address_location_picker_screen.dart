@@ -91,10 +91,10 @@ class _AddressLocationPickerScreenState
         }
 
         if (permission == LocationPermission.deniedForever) {
-          errorMessage = 'Izin lokasi diblokir. Aktifkan izin TokoKita di Pengaturan.';
-        } else if (permission == LocationPermission.denied) {
           errorMessage =
-              'TokoKita memerlukan izin lokasi untuk menemukan posisi perangkat.';
+              'Izin lokasi diblokir. Aktifkan izin TokoKita di Pengaturan.';
+        } else if (permission == LocationPermission.denied) {
+          errorMessage = 'TokoKita memerlukan izin lokasi untuk menemukan posisi perangkat.';
         } else {
           final position = await Geolocator.getCurrentPosition(
             locationSettings: const LocationSettings(
@@ -117,10 +117,12 @@ class _AddressLocationPickerScreenState
       errorMessage =
           'Lokasi perangkat sedang mati. Aktifkan lokasi, lalu coba lagi.';
     } on PermissionDeniedException {
-      errorMessage = 'Izin lokasi belum diberikan. Aktifkan izin TokoKita di Pengaturan.';
+      errorMessage =
+          'Izin lokasi belum diberikan. Aktifkan izin TokoKita di Pengaturan.';
     } on Exception catch (error, stackTrace) {
       debugPrint('Unable to get the current location: $error\n$stackTrace');
-      errorMessage = 'Lokasi perangkat tidak terbaca. Pilih titik secara manual di peta.';
+      errorMessage =
+          'Lokasi perangkat tidak terbaca. Pilih titik secara manual di peta.';
     }
 
     if (!mounted) return;
@@ -257,7 +259,7 @@ class _AddressLocationPickerScreenState
                         ),
                         child: Text(
                           '© OpenStreetMap contributors · © CARTO',
-                          style: TextStyle(fontSize: 10),
+                          style: TextStyle(fontSize: 11),
                         ),
                       ),
                     ),

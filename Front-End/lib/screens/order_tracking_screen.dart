@@ -1219,7 +1219,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                         Text(
                           'Titik peta: ${latitude.toStringAsFixed(6)}, ${longitude.toStringAsFixed(6)}',
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 11,
                             color: AppColors.textSecondary,
                           ),
                         ),
@@ -1242,7 +1242,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                           '${_isBackendOrder ? 'Nomor resi' : 'Nomor resi simulasi'}: ${_order['trackingNumber']} • ${_order['carrier'] ?? 'Kurir Demo'}',
                           style: TextStyle(
                             color: AppColors.textSecondary,
-                            fontSize: 10,
+                            fontSize: 11,
                           ),
                         ),
                         if (_order['trackingUrl'] is String &&
@@ -1392,7 +1392,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                         _formatStatusTime(step['timestamp']),
                                         style: TextStyle(
                                           color: AppColors.textMuted,
-                                          fontSize: 10,
+                                          fontSize: 11,
                                         ),
                                       ),
                                     ],

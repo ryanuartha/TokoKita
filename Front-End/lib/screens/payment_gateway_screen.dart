@@ -1184,7 +1184,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                                     child: Text(
                                       'STANDAR',
                                       style: TextStyle(
-                                        fontSize: 10,
+                                        fontSize: 11,
                                         fontWeight: FontWeight.w700,
                                         color: AppColors.textPrimary,
                                       ),
@@ -1222,7 +1222,7 @@ class _PaymentGatewayScreenState extends State<PaymentGatewayScreen> {
                               Text(
                                 'QR SIMULASI',
                                 style: TextStyle(
-                                  fontSize: 10,
+                                  fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.primaryText,
                                   letterSpacing: 0.5,

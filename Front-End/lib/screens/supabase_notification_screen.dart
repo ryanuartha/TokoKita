@@ -398,7 +398,7 @@ class _SupabaseNotificationScreenState
                                           date,
                                           style: TextStyle(
                                             color: AppColors.textMuted,
-                                            fontSize: 10,
+                                            fontSize: 11,
                                           ),
                                         ),
                                       ],

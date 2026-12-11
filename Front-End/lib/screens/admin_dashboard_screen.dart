@@ -283,7 +283,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                             _shortDate(item['date']),
                             style: TextStyle(
                               color: AppColors.textSecondary,
-                              fontSize: 10,
+                              fontSize: 11,
                             ),
                           ),
                         ],

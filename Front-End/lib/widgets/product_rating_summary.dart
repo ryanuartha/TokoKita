@@ -55,7 +55,7 @@ class ProductRatingSummary extends StatelessWidget {
           );
     final detailStyle = AppTypography.subtitle.copyWith(
       color: AppColors.textSecondaryHighContrast,
-      fontSize: 10,
+      fontSize: 11,
     );
 
     return FittedBox(

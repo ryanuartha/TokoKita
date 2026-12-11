@@ -351,7 +351,7 @@ class _AdminActivityScreenState extends State<AdminActivityScreen> {
             const SizedBox(height: 6),
             Text(
               '${date.toLocal().day.toString().padLeft(2, '0')}/${date.toLocal().month.toString().padLeft(2, '0')}/${date.toLocal().year} • ${date.toLocal().hour.toString().padLeft(2, '0')}:${date.toLocal().minute.toString().padLeft(2, '0')}',
-              style: TextStyle(color: AppColors.textMuted, fontSize: 10),
+              style: TextStyle(color: AppColors.textMuted, fontSize: 11),
             ),
           ],
         ],

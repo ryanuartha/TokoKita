@@ -230,10 +230,10 @@ void main() {
       expect(theme.textTheme.titleLarge?.fontSize, 18);
       expect(theme.textTheme.titleMedium?.fontSize, 16);
       expect(theme.textTheme.bodyLarge?.fontSize, 14);
-      expect(theme.textTheme.bodyMedium?.fontSize, 12);
-      expect(theme.textTheme.bodySmall?.fontSize, 10);
-      expect(theme.textTheme.labelLarge?.fontSize, 12);
-      expect(theme.textTheme.labelMedium?.fontSize, 12);
+      expect(theme.textTheme.bodyMedium?.fontSize, 14);
+      expect(theme.textTheme.bodySmall?.fontSize, 11);
+      expect(theme.textTheme.labelLarge?.fontSize, 14);
+      expect(theme.textTheme.labelMedium?.fontSize, 13);
       expect(
         theme.pageTransitionsTheme.builders.values.every(
           (builder) => builder.transitionDuration == Duration.zero,
@@ -429,14 +429,14 @@ void main() {
     expect(AppTypography.sectionTitle.fontFamily, AppTypography.fontFamily);
     expect(AppTypography.priceTag.fontSize, 16);
     expect(AppTypography.priceTag.fontWeight, FontWeight.w700);
-    expect(AppTypography.cardTitle.fontSize, 12);
+    expect(AppTypography.cardTitle.fontSize, 14);
     expect(AppTypography.cardTitle.fontWeight, FontWeight.w600);
     expect(AppTypography.bodyRegular.fontSize, 14);
-    expect(AppTypography.subtitle.fontSize, 12);
-    expect(AppTypography.authSupporting.fontSize, 12);
-    expect(AppTypography.authFieldLabel.fontSize, 12);
-    expect(AppTypography.originalPrice.fontSize, 12);
-    expect(AppTypography.authButtonLabel.fontSize, 12);
+    expect(AppTypography.subtitle.fontSize, 13);
+    expect(AppTypography.authSupporting.fontSize, 14);
+    expect(AppTypography.authFieldLabel.fontSize, 13);
+    expect(AppTypography.originalPrice.fontSize, 13);
+    expect(AppTypography.authButtonLabel.fontSize, 14);
     expect(AppTypography.authButtonLabel.fontFamily, AppTypography.fontFamily);
     expect(AppTypography.authButtonLabel.fontWeight, FontWeight.w600);
   });
@@ -598,7 +598,7 @@ void main() {
         .where((file) => file.path.endsWith('.dart'));
 
     final forbiddenPatterns = <RegExp>[
-      RegExp(r'fontSize:\s*(8|9|11|13)(?:\.\d+)?\b'),
+      RegExp(r'fontSize:\s*(8|9|10)(?:\.\d+)?\b'),
       RegExp(r'FontWeight\.w(100|200|300|800|900)\b'),
       RegExp(r'FontWeight\.(bold|normal)\b'),
     ];

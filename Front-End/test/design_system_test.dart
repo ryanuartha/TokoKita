@@ -599,6 +599,7 @@ void main() {
 
     final forbiddenPatterns = <RegExp>[
       RegExp(r'fontSize:\s*(8|9|10)(?:\.\d+)?\b'),
+      RegExp(r'fontSize:\s*12(?:\.\d+)?\b'),
       RegExp(r'FontWeight\.w(100|200|300|800|900)\b'),
       RegExp(r'FontWeight\.(bold|normal)\b'),
     ];

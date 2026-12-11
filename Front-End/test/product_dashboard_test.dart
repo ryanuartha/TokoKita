@@ -2761,7 +2761,7 @@ void main() {
             .widget<Text>(find.textContaining('produk dipilih'))
             .style
             ?.fontSize,
-        12,
+        13,
       );
       expect(
         tester.widget<Text>(find.textContaining('Stok tersisa ')).style?.color,

@@ -170,9 +170,9 @@ InputDecoration authInputDecoration({
       color: hasError
           ? AppColors.errorTextHighContrast
           : AppColors.textSecondaryHighContrast,
-      fontSize: 12,
+      fontSize: 13,
     ),
-    errorStyle: TextStyle(color: AppColors.errorTextHighContrast, fontSize: 12),
+    errorStyle: TextStyle(color: AppColors.errorTextHighContrast, fontSize: 13),
     prefixIcon: Icon(icon, size: 18, color: AppColors.textSecondary),
     suffixIcon: suffixIcon == null
         ? null

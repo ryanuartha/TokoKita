@@ -253,13 +253,13 @@ class AppTheme {
             return TextStyle(
               color: primaryText,
               fontWeight: FontWeight.w700,
-              fontSize: 12,
+              fontSize: 13,
             );
           }
           return TextStyle(
             color: textSecondary,
             fontWeight: FontWeight.w500,
-            fontSize: 12,
+            fontSize: 13,
           );
         }),
       ),

@@ -85,7 +85,7 @@ class AppTypography {
   static TextStyle get authSecondary => TextStyle(
     fontFamily: fontFamily,
     color: AppColors.textSecondaryHighContrast,
-    fontSize: 12,
+    fontSize: 13,
   );
 
   static TextStyle get authFootnote => TextStyle(

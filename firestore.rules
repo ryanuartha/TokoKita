@@ -1,0 +1,187 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
+    }
+
+    function owns(field) {
+      return signedIn() && resource.data[field] == request.auth.uid;
+    }
+
+    function createsForSelf(field) {
+      return signedIn() && request.resource.data[field] == request.auth.uid;
+    }
+
+    match /admins/{uid} {
+      allow read: if signedIn() && uid == request.auth.uid;
+      allow write: if false;
+    }
+
+    match /profiles/{uid} {
+      allow read, write: if isAdmin() || (signedIn() && uid == request.auth.uid);
+    }
+
+    match /products/{productId} {
+      allow read: if resource.data.is_active == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /product_variants/{variantId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /promotions/{promotionId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /vouchers/{voucherId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /support_faqs/{faqId} {
+      allow read: if resource.data.is_active != false || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /store_settings/{settingId} {
+      allow read: if settingId == 'public' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if resource.data.is_visible != false || isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.user_id == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    match /addresses/{addressId} {
+      allow read: if isAdmin() || owns('user_id');
+      allow create: if isAdmin() || createsForSelf('user_id');
+      allow update, delete: if isAdmin() || owns('user_id');
+    }
+
+    match /cart_items/{itemId} {
+      allow read: if isAdmin() || owns('user_id');
+      allow create: if isAdmin() || createsForSelf('user_id');
+      allow update, delete: if isAdmin() || owns('user_id');
+    }
+
+    match /favorites/{favoriteId} {
+      allow read: if isAdmin() || owns('user_id');
+      allow create: if isAdmin() || createsForSelf('user_id');
+      allow update, delete: if isAdmin() || owns('user_id');
+    }
+
+    match /recently_viewed_products/{viewId} {
+      allow read: if isAdmin() || owns('user_id');
+      allow create, update: if isAdmin() || createsForSelf('user_id');
+      allow delete: if isAdmin() || owns('user_id');
+    }
+
+    match /orders/{orderId} {
+      allow read: if isAdmin() || owns('user_id');
+      allow create: if signedIn() && request.resource.data.user_id == request.auth.uid;
+      allow update: if isAdmin()
+        || (owns('user_id')
+          && resource.data.status == 'Belum Bayar'
+          && request.resource.data.status in ['Dikemas', 'Dibatalkan']
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'payment_status', 'updated_at']))
+        || (owns('user_id')
+          && resource.data.status in ['Diterima', 'Terkirim', 'Sampai Tujuan']
+          && request.resource.data.status == 'Selesai'
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'completed_at', 'updated_at']))
+        || (owns('user_id')
+          && resource.data.status == 'Selesai'
+          && !('return_requests' in resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['return_requests', 'updated_at']));
+      allow delete: if isAdmin();
+    }
+
+    match /support_conversations/{conversationId} {
+      allow read: if isAdmin() || owns('user_id');
+      allow create: if signedIn() && request.resource.data.user_id == request.auth.uid;
+      allow update: if isAdmin() || owns('user_id');
+      allow delete: if isAdmin();
+    }
+
+    match /support_messages/{messageId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.sender_id == request.auth.uid)
+        || (signedIn()
+          && get(/databases/$(database)/documents/support_conversations/$(resource.data.conversation_id)).data.user_id == request.auth.uid);
+      allow create: if isAdmin()
+        || (signedIn()
+          && request.resource.data.sender_id == request.auth.uid
+          && request.resource.data.author_role == 'customer');
+      allow update: if isAdmin()
+        || (signedIn()
+          && get(/databases/$(database)/documents/support_conversations/$(resource.data.conversation_id)).data.user_id == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read_at']));
+      allow delete: if isAdmin();
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if isAdmin() || owns('user_id');
+      allow update: if isAdmin()
+        || (owns('user_id')
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read_at']));
+      allow create: if isAdmin();
+      allow delete: if isAdmin() || owns('user_id');
+    }
+
+    match /push_tokens/{tokenId} {
+      allow read: if isAdmin() || owns('user_id');
+      allow create: if isAdmin() || createsForSelf('user_id');
+      allow update: if isAdmin()
+        || (owns('user_id') && request.resource.data.user_id == request.auth.uid);
+      allow delete: if isAdmin() || owns('user_id');
+    }
+
+    match /account_deletion_requests/{requestId} {
+      allow read: if isAdmin() || owns('user_id');
+      allow create: if signedIn() && request.resource.data.user_id == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    match /return_requests/{requestId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.user_id == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.user_id == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    match /admin_audit_logs/{logId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /stock_history/{historyId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /app_error_logs/{errorId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        || (signedIn() && request.resource.data.user_id == request.auth.uid);
+    }
+  }
+}

@@ -20,9 +20,7 @@ ios/Flutter/Generated.xcconfig
 .env
 .env.*
 !.env.example
-**/supabase/functions/.env
-**/supabase/.temp/
 **/google-services.json
-Front-End/config/local.json
-# Widget Preview related
+config/local.json
 .widget_preview/
+dist/

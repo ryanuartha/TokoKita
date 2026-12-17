@@ -4,5 +4,24 @@
   },
   "storage": {
     "rules": "storage.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "tokokita-2ff89",
+          "appId": "1:18044663902:android:b1bc47c6f47357daed1ccf",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "tokokita-2ff89",
+          "configurations": {
+            "android": "1:18044663902:android:b1bc47c6f47357daed1ccf"
+          }
+        }
+      }
+    }
   }
 }

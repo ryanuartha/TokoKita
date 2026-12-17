@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 
+import '../firebase_options.dart';
 import 'product_data.dart' as catalog_seed;
 
 const firebaseAuthCallbackUrl = 'id.tokokita.app://auth-callback';
@@ -13,7 +14,11 @@ const firebaseAuthCallbackUrl = 'id.tokokita.app://auth-callback';
 bool get isFirebaseConfigured => Firebase.apps.isNotEmpty;
 
 Future<void> initializeFirebase() async {
-  if (Firebase.apps.isEmpty) await Firebase.initializeApp();
+  if (Firebase.apps.isEmpty) {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  }
 }
 
 extension FirebaseUserMetadata on firebase_auth.User {
